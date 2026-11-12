@@ -1501,7 +1501,10 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
   // e, no Trocar, o webhook da conexão antiga que ficou no provedor (decisão 10 das lacunas)
   const avisosSalva = salva
     ? [
-        ...salva.avisos.map((a) => textoAvisoConexao(a, salva.gateway)),
+        ...salva.avisos.map((a) => a === "webhook_nao_configurado" && salva.gateway === "zernio"
+          ? "Não foi possível configurar a URL e o segredo automaticamente. Conecte novamente após resolver a recusa abaixo; colar só a URL na Zernio não resolve."
+          : textoAvisoConexao(a, salva.gateway)),
+        salva.webhookErro ?? "",
         salva.anterior ? textoWebhookAnterior(salva.anterior.aviso, salva.anterior.gateway) : "",
       ].filter(Boolean)
     : [];
@@ -1523,7 +1526,7 @@ export function Fluxo({ abertura, w, cer, esc, voz, acoes, modo: modoDados, aoFe
         ))}
         {geradosSalva.length > 0 && (
           <p className={lista.meta}>
-            {salva!.gateway === "meta" ? "Cole no painel da Meta, no campo do webhook." : `Cole no painel da ${prov?.curto ?? "provedora"}.`}
+            {salva?.gateway === "meta" ? "Cole no painel da Meta, no campo do webhook." : salva?.gateway === "zernio" ? "Endereço para conferir na Zernio. A URL e o segredo precisam ser configurados juntos pelo app." : `Cole no painel da ${prov?.curto ?? "provedora"}.`}
           </p>
         )}
         {geradosSalva.map((g) => {

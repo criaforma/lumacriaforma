@@ -75,6 +75,7 @@ interface SucessoConexao {
   url: string;
   verifyToken: string | null;
   avisos: readonly AvisoConexao[];
+  webhookErro?: string;
 }
 
 /** O aviso da prévia (decisão 14c): o webhook gravado aponta para o endereço da prévia. */
@@ -488,7 +489,7 @@ export function EtapaConexao({ avancar }: PropsEtapa) {
         if (d.tipo === "resposta" && d.valor.ok) {
           const r = d.valor;
           setRotulo(r.nome);
-          setSucesso({ gateway, url: r.url_webhook, verifyToken: r.verifyToken ?? null, avisos: r.avisos });
+          setSucesso({ gateway, url: r.url_webhook, verifyToken: r.verifyToken ?? null, avisos: r.avisos, ...(r.webhook_erro ? { webhookErro: r.webhook_erro } : {}) });
           definirConexao({ modo: PROVS[gateway].modo, gateway, rotulo: r.nome });
           // sucesso: as credenciais saem da tela e da memória do componente (de todos os gateways,
           // inclusive os abandonados por "Voltar")
@@ -702,8 +703,8 @@ export function EtapaConexao({ avancar }: PropsEtapa) {
         />
       ) : desteGateway?.avisos.includes("webhook_nao_configurado") ? (
         <FaltaUmPasso
-          titulo={`Falta 1 passo: cole no painel da ${PROVS[desteGateway.gateway].curto}`}
-          texto="Não conseguimos configurar o webhook sozinhos. Cole este endereço no campo do webhook."
+          titulo={desteGateway.gateway === "zernio" ? "O webhook da Zernio não foi configurado" : `Falta 1 passo: cole no painel da ${PROVS[desteGateway.gateway].curto}`}
+          texto={desteGateway.gateway === "zernio" ? `${desteGateway.webhookErro ?? "Falha no cadastro automático."} Conecte novamente após resolver a recusa; colar só a URL não configura o segredo.` : "Não conseguimos configurar o webhook sozinhos. Cole este endereço no campo do webhook."}
           valores={[{ id: "ok-url", rotulo: "URL do webhook", valor: desteGateway.url }]}
           copiado={copiado}
           aoCopiar={copiar}

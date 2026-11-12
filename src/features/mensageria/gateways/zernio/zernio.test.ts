@@ -1007,6 +1007,24 @@ describe("configurarWebhook", () => {
     falso(401);
     await expect(a.configurarWebhook!(conexao, url)).rejects.toBeInstanceOf(ErroGateway);
   });
+  it("preserva HTTP e motivo na recusa de criação, sem ecoar credenciais", async () => {
+    const configurar = a.configurarWebhook;
+    if (!configurar) throw new Error("sem configuração de webhook");
+    vi.stubGlobal("fetch", vi.fn(async (_u: string, init?: RequestInit) => new Response(
+      JSON.stringify(init?.method === "GET" ? { webhooks: [] } : {
+        code: "account_not_found", error: `eco ${CHAVE} ${SEGREDO}`,
+      }), { status: init?.method === "GET" ? 200 : 404 },
+    )));
+    await expect(configurar(conexao, url)).rejects.toMatchObject({
+      diagnostico: { etapa: "criar", status: 404, codigo: "account_not_found" },
+    });
+    try {
+      await configurar(conexao, url);
+    } catch (erro) {
+      expect(JSON.stringify(erro)).not.toContain(CHAVE);
+      expect(JSON.stringify(erro)).not.toContain(SEGREDO);
+    }
+  });
 });
 
 describe("desligarWebhook", () => {

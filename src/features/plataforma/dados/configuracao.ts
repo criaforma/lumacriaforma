@@ -111,6 +111,7 @@ export interface ConexaoSalva {
   /** Só a Meta: o token de verificação para colar no painel dela. */
   verifyToken: string | null;
   avisos: AvisoConexao[];
+  webhookErro?: string;
   /**
    * O Trocar (decisão 10 das lacunas): o webhook da conexão que saiu ficou no provedor (Meta e Z-API:
    * tirar no painel; ou o desligar falhou). Ausente = não havia outra, desligou ou é o exemplo.
@@ -466,6 +467,7 @@ export function criarAcoesConfiguracaoBanco(servidor: ServidorConfiguracao, quer
         urlWebhook: texto(ok, "url_webhook"),
         verifyToken: texto(ok, "verifyToken") || null,
         avisos,
+        ...(texto(ok, "webhook_erro") ? { webhookErro: texto(ok, "webhook_erro") } : {}),
         ...(anterior ? { anterior } : {}),
       };
     },

@@ -30,6 +30,7 @@ import {
 import type { Database } from "@/integrations/supabase/types";
 
 import { adaptadorDe } from "./gateways";
+import { ErroCadastroWebhook, textoDiagnosticoWebhook } from "./gateways/zernio/webhook-erro";
 import { camposParaGuardarEvolution } from "./gateways/evolution/chave.server";
 import { MODELO_ESCUTA_ELEVENLABS } from "./ia/fala";
 import { gerarSegredo } from "./nucleo/cifra";
@@ -95,6 +96,7 @@ export type ResultadoSalvarConexao =
       url_webhook: string;
       verifyToken?: string;
       avisos: AvisoConexao[];
+      webhook_erro?: string;
       /**
        * O Trocar (decisão 10 da spec-lacunas-mensageria): o webhook da conexão que saiu ficou no
        * provedor, como no Desconectar. Ausente = não havia outra ativa, ou desligou.
@@ -377,6 +379,7 @@ export async function salvarConexaoLogica(
 
   const url_webhook = montarUrlWebhook(origem, gateway, conexaoId, gerados.tokenUrl);
   const avisos: AvisoConexao[] = [];
+  let webhookErro: string | undefined;
   if (ehOrigemDePrevia(origem)) avisos.push("url_de_previa");
 
   if (adaptador.configurarWebhook) {
@@ -390,8 +393,18 @@ export async function salvarConexaoLogica(
     };
     try {
       await adaptador.configurarWebhook(conexao, url_webhook);
-    } catch {
+    } catch (erro) {
       avisos.push("webhook_nao_configurado");
+      if (gateway === "zernio") {
+        webhookErro = erro instanceof ErroCadastroWebhook
+          ? textoDiagnosticoWebhook(erro.diagnostico)
+          : erro instanceof ErroGateway && erro.codigo === "tempo_esgotado"
+            ? "Webhook Zernio: a chamada excedeu o tempo de espera."
+            : erro instanceof ErroGateway && erro.codigo === "falha_de_rede"
+              ? "Webhook Zernio: não foi possível alcançar a Zernio."
+              : "Webhook Zernio: falha interna ao configurar o cadastro automático.";
+        console.error("zernio_webhook", webhookErro);
+      }
     }
   }
 
@@ -404,6 +417,7 @@ export async function salvarConexaoLogica(
     avisos,
   };
   if (gateway === "meta" && gerados.verifyToken) resultado.verifyToken = gerados.verifyToken;
+  if (webhookErro) resultado.webhook_erro = webhookErro;
   if (gravada.anterior) resultado.conexao_anterior = gravada.anterior;
   return resultado;
 }

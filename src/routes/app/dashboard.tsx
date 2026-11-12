@@ -1,3 +1,4 @@
+import { metadadosNina } from "../-metadados";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { CarregandoArea, ESPERA_ESQUELETO_MS } from "@/features/plataforma/AreaVazia";
@@ -6,6 +7,7 @@ import { TelaDashboard } from "@/features/plataforma/dashboard/TelaDashboard";
 // O Dashboard com dados de exemplo (docs/spec-dashboard-final.md). Um `?v=` dos links da revisão das
 // versões é ignorado.
 export const Route = createFileRoute("/app/dashboard")({
+  head: () => metadadosNina("Resultados", "Acompanhe os resultados do atendimento da Nina."),
   component: TelaDashboard,
   // 1ª visita, com o código da área ainda baixando: o esqueleto dela no lugar da área anterior.
   pendingComponent: () => <CarregandoArea area="dashboard" />,

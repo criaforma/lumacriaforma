@@ -1,3 +1,4 @@
+import { metadadosNina } from "../-metadados";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ConviteConta } from "@/features/plataforma/equipe/ConviteConta";
@@ -6,6 +7,7 @@ import { ConviteConta } from "@/features/plataforma/equipe/ConviteConta";
 // sessão do Supabase fica no navegador (o link a cria nele), então a rota roda só no navegador.
 // A tela e as regras ficam em src/features/plataforma/equipe/ConviteConta.tsx.
 export const Route = createFileRoute("/_conta/convite")({
+  head: () => metadadosNina("Convite", "Aceite seu convite para a equipe da Nina."),
   ssr: false,
   component: ConviteConta,
 });

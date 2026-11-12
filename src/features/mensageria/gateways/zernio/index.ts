@@ -22,6 +22,7 @@ import {
 import { tempoAte, tempoEnvio } from "../../nucleo/prazo";
 import { CODIGOS_TRANSITORIOS } from "../meta/api";
 import { BASE_ZERNIO, traduzirZernio } from "./traduzir";
+import { ErroCadastroWebhook, textoDiagnosticoWebhook } from "./webhook-erro";
 
 const PRAZO_CHAMADA_MS = 15_000;
 const PRAZO_MIDIA_MS = 30_000;
@@ -177,6 +178,7 @@ async function chamar(
     if (corpo !== undefined) init.body = JSON.stringify(corpo);
     return await pedir(undefined, prazo, `${BASE_ZERNIO}${caminho}`, init, [
       c.segredos["apiKey"] ?? "",
+      c.segredos["webhookSecret"] ?? "",
     ]);
   } catch (e) {
     throw erroDeRede(e);
@@ -400,6 +402,9 @@ export const adaptadorZernio: AdaptadorGateway = {
     const sobras: string[] = [];
     try {
       const lista = await chamar(c, "GET", "/webhooks/settings");
+      if (lista.status < 200 || lista.status >= 300) {
+        console.error("zernio_webhook", textoDiagnosticoWebhook(new ErroCadastroWebhook("listar", lista).diagnostico));
+      }
       if (lista.status >= 200 && lista.status < 300) {
         const nossos = itensDaLista(lista.corpo).filter((i) => ehWebhookNosso(i, url));
         // a de outra conexão não se reaproveita (ehWebhookDeOutraConexao): vira sobra
@@ -430,7 +435,7 @@ export const adaptadorZernio: AdaptadorGateway = {
           isActive: true,
         })
       : await chamar(c, "POST", "/webhooks/settings", base);
-    if (r.status < 200 || r.status >= 300) throw erroDeStatus(r.status);
+    if (r.status < 200 || r.status >= 300) throw new ErroCadastroWebhook(existente ? "atualizar" : "criar", r);
     for (const id of sobras) {
       try {
         await chamar(c, "PUT", "/webhooks/settings", { webhookId: id, isActive: false });

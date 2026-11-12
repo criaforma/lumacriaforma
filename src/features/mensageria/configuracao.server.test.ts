@@ -4,6 +4,7 @@ import { validarConexaoLogica } from "@/features/servidor/conexao";
 import type { Fetch } from "@/features/servidor/http";
 
 import type { AdaptadorGateway, ConexaoServidor } from "./nucleo/tipos";
+import { ErroCadastroWebhook } from "./gateways/zernio/webhook-erro";
 
 const dubles = vi.hoisted(() => ({
   gravarConexao: vi.fn(),
@@ -159,6 +160,28 @@ describe("salvarConexao: Zernio", () => {
     dubles.adaptadorDe.mockReturnValue({ ...real, configurarWebhook });
     return configurarWebhook;
   }
+
+  it("devolve o diagnóstico seguro do cadastro recusado junto ao aviso", async () => {
+    const configurar = zernioComWebhookFalso();
+    configurar.mockRejectedValue(new ErroCadastroWebhook("atualizar", {
+      status: 403, corpo: { code: "insufficient_permissions", error: CHAVE_ZERNIO },
+    }));
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const { ctx } = contexto();
+      const { fetch } = fetchFalso({ status: 200, corpo: contas });
+      const r = await salvarConexaoLogica(ctx,
+        { gateway: "zernio", campos: { apiKey: CHAVE_ZERNIO, accountId: "acc_7" } },
+        { origem: ORIGEM, fetch });
+      expect(r).toMatchObject({ ok: true, avisos: ["webhook_nao_configurado"],
+        webhook_erro: "Webhook Zernio: atualizar, HTTP 403, insufficient_permissions. A chave da Zernio não tem permissão para cadastrar esse webhook ou seus eventos.",
+      });
+      semCredenciais(r, CHAVE_ZERNIO);
+      expect(JSON.stringify(log.mock.calls)).not.toContain(CHAVE_ZERNIO);
+    } finally {
+      log.mockRestore();
+    }
+  });
 
   it("sem accountId usa a primeira conta de WhatsApp (a mesma regra da validação)", async () => {
     zernioComWebhookFalso();

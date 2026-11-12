@@ -9,6 +9,9 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
+- Zernio webhook failures use allowlisted provider codes and fixed Portuguese messages with HTTP status; never forward provider response bodies, to protect connection credentials.
+- Content routes define their own social metadata through the shared route metadata helper, so each area has an explicit title and description without exposing private content.
+
 ## Login
 
 - O acesso é só e-mail e senha (Supabase Auth do Lovable Cloud), sem tabela de perfil nesta fase. As telas são as do onboarding da Nina, desenhadas no quadro de design: `/entrar` e `/criar-conta`, em `src/features/conta/`. Não crie outra tela de login (`/auth`) nem a pasta `src/routes/_authenticated/`.
