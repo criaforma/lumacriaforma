@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient, useSuspenseQuery, type QueryClient } from "@tanstack/react-query";
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type Context } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 
@@ -61,7 +61,11 @@ interface ValorDados {
   cliente: ClienteSupabase | null;
 }
 
-const DadosContexto = createContext<ValorDados | null>(null);
+// Guardado no globalThis para sobreviver ao recarregamento a quente do Vite: sem isso,
+// o Layout antigo e o módulo novo ficam com contextos diferentes e a tela quebra.
+const chaveContexto = "__lumaDadosContexto";
+const globalDados = globalThis as unknown as Record<string, Context<ValorDados | null> | undefined>;
+const DadosContexto = (globalDados[chaveContexto] ??= createContext<ValorDados | null>(null));
 
 interface PropsBanco {
   fonte: "banco";
