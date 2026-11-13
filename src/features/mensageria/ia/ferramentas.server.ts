@@ -1,4 +1,4 @@
-// Ferramentas da Nina numa rodada. As que gravam chamam as funções nina_* do banco, que
+// Ferramentas da Luma numa rodada. As que gravam chamam as funções nina_* do banco, que
 // conferem que a rodada ainda está rodando. Erro do banco vira resultado { erro: "<código>" }
 // para o modelo, nunca exceção: a rodada segue. A trava da decisão 3 (etapa_travada) volta como
 // recusa com orientação, e as chamadas seguintes de mover_etapa na rodada nem vão ao banco.
@@ -20,7 +20,7 @@ export type ResultadoFerramenta =
 
 /**
  * Recusa de nina_mover_etapa (decisão 3): o lead está em Ganho ou Perdido, ou numa etapa que uma
- * pessoa escolheu e a conversa ainda não foi devolvida à Nina. Não é falha da rodada: volta ao
+ * pessoa escolheu e a conversa ainda não foi devolvida à Luma. Não é falha da rodada: volta ao
  * modelo como resultado, com a orientação de não insistir e seguir a conversa.
  */
 export const ETAPA_TRAVADA = "etapa_travada";

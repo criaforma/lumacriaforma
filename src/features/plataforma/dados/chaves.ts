@@ -95,7 +95,7 @@ export const POR_TABELA: Readonly<Record<Tabela, readonly ChaveRaiz[]>> = {
   contatos: ["contatos", "conversas", "quadro", "dashboard"],
   contato_etapa_historico: ["historico", "quadro", "dashboard"],
   conversa_eventos: ["eventos", "dashboard"],
-  // o custo; e o motivo do movimento da Nina, que o histórico lê pela rodada (rodada_id)
+  // o custo; e o motivo do movimento da Luma, que o histórico lê pela rodada (rodada_id)
   rodadas: ["custos", "dashboard", "historico"],
   ia_chamadas: ["custos", "dashboard"],
   ia_chaves: ["chaves"],
@@ -107,7 +107,7 @@ export const POR_TABELA: Readonly<Record<Tabela, readonly ChaveRaiz[]>> = {
 export const TABELAS_DA_ACAO: Readonly<Record<NomeAcao, readonly Tabela[]>> = {
   // a mensagem; a conversa (prévia, modo, responsável) e o evento "assumiu" pelo tg_mensagens_apos_inserir
   enviarMensagem: ["mensagens", "conversas", "conversa_eventos"],
-  // a conversa; o que a Nina tinha na fila vira cancelada; o evento "assumiu"
+  // a conversa; o que a Luma tinha na fila vira cancelada; o evento "assumiu"
   assumir: ["conversas", "mensagens", "conversa_eventos"],
   devolverParaNina: ["conversas", "conversa_eventos"],
   marcarLida: ["conversas"],

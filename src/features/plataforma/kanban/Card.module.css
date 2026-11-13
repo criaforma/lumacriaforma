@@ -58,7 +58,7 @@
   animation: kc-pousa 0.9s var(--sb-ease-assentar) both;
 }
 
-/* Nas mãos da Nina: o contorno azul e o símbolo dela no canto, como um colega levando o card. */
+/* Nas mãos da Luma: o contorno azul e o símbolo dela no canto, como um colega levando o card. */
 .kcCard[data-voando] {
   z-index: 4;
   box-shadow:
@@ -432,14 +432,14 @@
   }
 }
 
-/* No celular, o menu rola até ficar acima da barra de baixo (~84 px) e do botão da Nina (até 152 px). */
+/* No celular, o menu rola até ficar acima da barra de baixo (~84 px) e do botão da Luma (até 152 px). */
 @media (max-width: 899px) {
   .kcMenu {
     scroll-margin-bottom: 168px;
   }
 }
 
-/* ---------- a decisão da Nina: por 3 s o card vira o momento dela, com tempo para vetar ---------- */
+/* ---------- a decisão da Luma: por 3 s o card vira o momento dela, com tempo para vetar ---------- */
 
 .kcDecisao {
   position: relative;
@@ -476,7 +476,7 @@
   line-height: 20px;
 }
 
-/* O símbolo da Nina (navy) sobre o fundo navy: um anel branco translúcido, como no protótipo. */
+/* O símbolo da Luma (navy) sobre o fundo navy: um anel branco translúcido, como no protótipo. */
 .kcDecTitulo > :first-child {
   border-radius: 50%;
   box-shadow: 0 0 0 1.5px color-mix(in srgb, #fff 40%, transparent);

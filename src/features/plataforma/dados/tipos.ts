@@ -36,7 +36,7 @@ export type Erro =
 
 /**
  * O resultado de toda ação. Nunca lança: a recusada devolve o erro.
- * `id` é o da linha criada (a mensagem enviada); `assumiu` diz que a ação tirou a conversa da Nina,
+ * `id` é o da linha criada (a mensagem enviada); `assumiu` diz que a ação tirou a conversa da Luma,
  * da espera ou do celular; `valor` é o que a função devolveu (o "visto em" de `marcarVisto`).
  */
 export type Resultado<T = undefined> =
@@ -80,7 +80,7 @@ export type ConfiguracaoDados = Configuracao & { worker_visto_em: string | null 
 
 /**
  * A regra dos 3 min (spec-motor-acordado, decisão 3): trabalho esperando há mais que isto (o
- * `atrasado_desde` do motor_pendencias), a Saúde avisa que a Nina está atrasada. Um lugar só para a
+ * `atrasado_desde` do motor_pendencias), a Saúde avisa que a Luma está atrasada. Um lugar só para a
  * Configuração e o Dashboard contarem igual.
  */
 export const MOTOR_ATRASADO_APOS_MS = 3 * 60_000;
@@ -158,13 +158,13 @@ export type MensagemDados = Mensagem &
   Partial<Pick<Tables<"mensagens">, "id_externo" | "id_gateway">>;
 
 /**
- * Um contato, com o resumo da Nina datado e as anotações dela. No modo banco, `fatosNina` e
+ * Um contato, com o resumo da Luma datado e as anotações dela. No modo banco, `fatosNina` e
  * `proximoPasso` (os extras de tela do exemplo) saem de `anotacoes_nina`, para a tela ler igual nos
  * dois modos (decisão 12: só para ler).
  */
 export type ContatoDados = Contato & Partial<Pick<Tables<"contatos">, "resumo_nina_em" | "anotacoes_nina">>;
 
-/** Uma linha do histórico de etapas, com a rodada da Nina que moveu (nula quando foi uma pessoa ou o sistema). */
+/** Uma linha do histórico de etapas, com a rodada da Luma que moveu (nula quando foi uma pessoa ou o sistema). */
 export type HistoricoContato = HistoricoEtapa & { rodada_id: string | null };
 
 /** Uma linha de `conversa_eventos` (as passagens do bastão, decisão 8), com as colunas que a tela usa. */

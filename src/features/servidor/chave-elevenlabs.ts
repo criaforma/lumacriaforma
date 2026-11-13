@@ -1,4 +1,4 @@
-// Validação da chave da ElevenLabs (a voz da Nina). Lógica pura: monta o pedido e traduz a
+// Validação da chave da ElevenLabs (a voz da Luma). Lógica pura: monta o pedido e traduz a
 // resposta para o contrato da spec (docs/spec-voz-elevenlabs.md, seção 2). Quem salva a chave
 // (salvarChaveIALogica, em mensageria/configuracao.server.ts) só chama validarChaveElevenLabs.
 //
@@ -58,7 +58,7 @@ export const msgElevenLabs = {
   semAcessos: () =>
     falhaVoz(
       "sem_permissao",
-      "A chave existe, mas não tem os acessos que a Nina usa. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices.",
+      "A chave existe, mas não tem os acessos que a Luma usa. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices.",
     ),
   bloqueada: () =>
     falhaVoz(

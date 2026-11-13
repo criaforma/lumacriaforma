@@ -52,7 +52,7 @@ const recusou = (r: ResultadoExemplo, erro: string) => {
 describe("dados de exemplo", () => {
   const e = inicial();
 
-  it("as 6 etapas da migration 0001, na ordem, com o que a Nina pode mover", () => {
+  it("as 6 etapas da migration 0001, na ordem, com o que a Luma pode mover", () => {
     expect(e.etapas.map((x) => [x.chave, x.nome, x.ordem, x.tipo, x.nina_pode_mover])).toEqual([
       ["novo", "Novo", 10, "aberta", false],
       ["em_qualificacao", "Em qualificação", 20, "aberta", true],
@@ -88,7 +88,7 @@ describe("dados de exemplo", () => {
     expect(e.conexao?.nome).toBe("(11) 90000-0000");
   });
 
-  it("conversas em todos os estados: Nina, aguardando (nina_passou e sem_credito), Marina, celular, esfriando, não lidas", () => {
+  it("conversas em todos os estados: Luma, aguardando (nina_passou e sem_credito), Marina, celular, esfriando, não lidas", () => {
     const situacoes = new Set(e.conversas.map((c) => seloDaConversa(c)));
     expect([...situacoes].sort()).toEqual(["aguardando", "celular", "falha", "membro", "nina"]);
     expect(e.conversas.some((c) => c.motivo_humano === "nina_passou" && c.aguardando_humano_desde)).toBe(true);
@@ -157,7 +157,7 @@ describe("dados de exemplo", () => {
     const tempos = linha.map((i) => new Date(i.em).getTime());
     expect([...tempos].sort((a, b) => a - b)).toEqual(tempos);
     expect(linha.filter((i) => i.k === "passagem").map((i) => (i.k === "passagem" ? i.evento.tipo : ""))).toEqual(["passou"]);
-    // a entrada em Novo pelo sistema não aparece; as mudanças da Nina, sim
+    // a entrada em Novo pelo sistema não aparece; as mudanças da Luma, sim
     expect(linha.filter((i) => i.k === "etapa")).toHaveLength(2);
   });
 
@@ -166,9 +166,9 @@ describe("dados de exemplo", () => {
   });
 
   // O "de" de uma passagem (de onde a conversa veio) não pode confundir o evento com uma mensagem: o
-  // "assumiu" da Patrícia e o da Beatriz já viraram um balão vazio da Nina, com custo de IA (achado
+  // "assumiu" da Patrícia e o da Beatriz já viraram um balão vazio da Luma, com custo de IA (achado
   // nos prints do Chat, 30/10).
-  it("passagem com origem continua passagem: nenhum balão vazio da Nina e custo só nas respostas dela", () => {
+  it("passagem com origem continua passagem: nenhum balão vazio da Luma e custo só nas respostas dela", () => {
     const passagens = (lead: string) =>
       e.eventos.filter((x) => x.conversa_id === idConversa(lead)).map((x) => [x.tipo, x.de, x.membro_id]);
     expect(passagens("patricia")).toEqual([["assumiu", "nina", IDS.marina]]);
@@ -183,7 +183,7 @@ describe("dados de exemplo", () => {
   // Os extras dos Contatos (spec de Contatos, decisões 6 e 7, pedido da sessão dos Contatos em 30/10):
   // cada fato aponta para uma mensagem da conversa do próprio contato, nunca para uma passagem. O
   // índice na semente conta mensagens e passagens juntas: mudar a ordem dos itens quebra aqui.
-  it("fatos da Nina apontam para mensagens do próprio contato; a Ana Clara fica sem nada e Perdido sem próximo passo", () => {
+  it("fatos da Luma apontam para mensagens do próprio contato; a Ana Clara fica sem nada e Perdido sem próximo passo", () => {
     const porId = new Map(e.mensagens.map((m) => [m.id, m]));
     for (const c of e.contatos) {
       const conversa = idConversa(c.id.replace(/^ct-/, ""));
@@ -200,9 +200,9 @@ describe("dados de exemplo", () => {
 });
 
 describe("reducer: conversa", () => {
-  it("responder sem assumir: a mensagem tira a Nina, fica comigo, gera o evento e cancela a fila dela", () => {
+  it("responder sem assumir: a mensagem tira a Luma, fica comigo, gera o evento e cancela a fila dela", () => {
     let e = inicial();
-    // a Nina tinha uma resposta na fila do Fernando
+    // a Luma tinha uma resposta na fila do Fernando
     e = {
       ...e,
       mensagens: e.mensagens.map((m) => (m.id === "msg-fernando-2" ? { ...m, status: "na_fila" as const } : m)),
@@ -252,7 +252,7 @@ describe("reducer: conversa", () => {
     expect(r.estado.eventos).toHaveLength(e.eventos.length);
   });
 
-  it("texto vazio e sem anexo: nada sai e a Nina continua", () => {
+  it("texto vazio e sem anexo: nada sai e a Luma continua", () => {
     const e = inicial();
     const r = rodar(e, { tipo: "enviarMensagem", conversaId: idConversa("aline"), mensagem: { tipo: "texto", texto: "   " } });
     expect(r.resultado).toEqual({ ok: true });
@@ -319,7 +319,7 @@ describe("reducer: conversa", () => {
     expect(d.estado).toBe(b.estado);
   });
 
-  it("devolver para a Nina: qualquer membro; limpa o motivo, a espera e o responsável", () => {
+  it("devolver para a Luma: qualquer membro; limpa o motivo, a espera e o responsável", () => {
     const e = inicial();
     const r = rodar(e, { tipo: "devolverParaNina", conversaId: idConversa("patricia") }, IDS.marina);
     expect(r.resultado).toEqual({ ok: true });
@@ -331,11 +331,11 @@ describe("reducer: conversa", () => {
       devolvida_em: DEPOIS,
     });
     expect(r.estado.eventos[r.estado.eventos.length - 1]).toMatchObject({ tipo: "devolveu", membro_id: IDS.marina });
-    // devolver o que já está com a Nina não muda nada
+    // devolver o que já está com a Luma não muda nada
     expect(rodar(e, { tipo: "devolverParaNina", conversaId: idConversa("aline") }).estado).toBe(e);
   });
 
-  it("marcar lida zera as não lidas; reagir põe e tira o emoji sem tirar a Nina", () => {
+  it("marcar lida zera as não lidas; reagir põe e tira o emoji sem tirar a Luma", () => {
     const e = inicial();
     expect(cv(rodar(e, { tipo: "marcarLida", conversaId: idConversa("aline") }).estado, "aline").nao_lidas).toBe(0);
     const r = rodar(e, { tipo: "reagir", mensagemId: "msg-aline-1", emoji: "👍" });
@@ -384,7 +384,7 @@ describe("reducer: etapas e contatos", () => {
     expect(rodar(e, { tipo: "moverEtapa", contatoId: idContato("aline"), etapaId: IDS.etapa.novo, ator: "membro" }).estado).toBe(e);
   });
 
-  it("mover pela Nina: só para as etapas que ela pode; o histórico fica com ator nina", () => {
+  it("mover pela Luma: só para as etapas que ela pode; o histórico fica com ator nina", () => {
     const e = inicial();
     const ok = rodar(e, { tipo: "moverEtapa", contatoId: idContato("aline"), etapaId: IDS.etapa.qualificado, ator: "nina" });
     expect(ok.estado.historico[ok.estado.historico.length - 1]).toMatchObject({ ator: "nina", membro_id: null });
@@ -398,7 +398,7 @@ describe("reducer: etapas e contatos", () => {
     recusou(rodar(arq, { tipo: "moverEtapa", contatoId: idContato("aline"), etapaId: IDS.etapa.ganho, ator: "membro" }).resultado, "sem_permissao");
   });
 
-  it("editar etapa: só o admin; nome aparado e com até 32 caracteres, cor e 'Nina pode mover'", () => {
+  it("editar etapa: só o admin; nome aparado e com até 32 caracteres, cor e 'Luma pode mover'", () => {
     const e = inicial();
     const negado = rodar(e, { tipo: "editarEtapa", etapaId: IDS.etapa.qualificado, campos: { nome: "Quente" } }, IDS.marina);
     recusou(negado.resultado, "sem_permissao");
@@ -407,7 +407,7 @@ describe("reducer: etapas e contatos", () => {
     const r = rodar(e, { tipo: "editarEtapa", etapaId: IDS.etapa.qualificado, campos: { nome: "  Lead quente  ", cor: "#ff8800", nina_pode_mover: false } });
     expect(r.resultado).toEqual({ ok: true });
     expect(r.estado.etapas.find((x) => x.id === IDS.etapa.qualificado)).toMatchObject({ nome: "Lead quente", cor: "#ff8800", nina_pode_mover: false });
-    // a Nina deixa de poder mover para ela
+    // a Luma deixa de poder mover para ela
     recusou(rodar(r.estado, { tipo: "moverEtapa", contatoId: idContato("aline"), etapaId: IDS.etapa.qualificado, ator: "nina" }).resultado, "sem_permissao");
 
     const longo = rodar(e, { tipo: "editarEtapa", etapaId: IDS.etapa.novo, campos: { nome: "x".repeat(40) } });
@@ -621,7 +621,7 @@ describe("reducer: simulações", () => {
     expect(cv(r.estado, "fernando")).toMatchObject({ nao_lidas: 1, ultima_do_lead_em: DEPOIS, ultima_mensagem_preview: "Mais para oficina." });
   });
 
-  it("a Nina responde só nas conversas dela", () => {
+  it("a Luma responde só nas conversas dela", () => {
     const e = inicial();
     const ok = rodar(e, { tipo: "simularNina", evento: { tipo: "nina_responde", conversaId: idConversa("fernando"), texto: "Perfeito." } });
     expect(ok.resultado.ok).toBe(true);
@@ -631,20 +631,20 @@ describe("reducer: simulações", () => {
     expect(negado.estado).toBe(e);
   });
 
-  it("a Nina passa para a equipe: aguardando desde agora, com o motivo e o evento", () => {
+  it("a Luma passa para a equipe: aguardando desde agora, com o motivo e o evento", () => {
     const r = rodar(inicial(), { tipo: "simularNina", evento: { tipo: "nina_passa", conversaId: idConversa("aline"), motivo: "audio_sem_transcricao" } });
     expect(cv(r.estado, "aline")).toMatchObject({ modo: "humano", motivo_humano: "audio_sem_transcricao", aguardando_humano_desde: DEPOIS, responsavel_id: null });
     expect(seloDaConversa(cv(r.estado, "aline"))).toBe("falha");
     expect(r.estado.eventos[r.estado.eventos.length - 1]).toMatchObject({ tipo: "passou", motivo: "audio_sem_transcricao" });
   });
 
-  it("o celular da empresa responde: a Nina sai, sem responsável", () => {
+  it("o celular da empresa responde: a Luma sai, sem responsável", () => {
     const r = rodar(inicial(), { tipo: "simularNina", evento: { tipo: "celular_responde", conversaId: idConversa("aline"), texto: "Oi, Aline" } });
     expect(cv(r.estado, "aline")).toMatchObject({ modo: "humano", motivo_humano: "humano_celular", responsavel_id: null });
     expect(seloDaConversa(cv(r.estado, "aline"))).toBe("celular");
   });
 
-  it("a Nina passou e o celular respondeu: o selo é 'celular' e ninguém mais espera (regra do banco)", () => {
+  it("a Luma passou e o celular respondeu: o selo é 'celular' e ninguém mais espera (regra do banco)", () => {
     const e = inicial();
     expect(seloDaConversa(cv(e, "ricardo"))).toBe("aguardando");
     const r = rodar(e, { tipo: "simularNina", evento: { tipo: "celular_responde", conversaId: idConversa("ricardo"), texto: "Oi, Ricardo" } });
@@ -657,15 +657,15 @@ describe("reducer: simulações", () => {
     expect(a.estado.eventos[a.estado.eventos.length - 1]).toMatchObject({ tipo: "assumiu", de: "celular" });
   });
 
-  it("'ativa agora': a Nina falou nos últimos 5 minutos ou está digitando", () => {
+  it("'ativa agora': a Luma falou nos últimos 5 minutos ou está digitando", () => {
     const e = inicial();
     expect(ninaAtivaAgora(e, idConversa("fernando"), AGORA)).toBe(true); // digitando
     expect(ninaAtivaAgora(e, idConversa("aline"), AGORA)).toBe(true); // falou às 14:43
     expect(ninaAtivaAgora(e, idConversa("vinicius"), AGORA)).toBe(false);
-    // logo depois de assumir, deixa de ser da Nina
+    // logo depois de assumir, deixa de ser da Luma
     const a = rodar(e, { tipo: "assumir", conversaId: idConversa("aline") }).estado;
     expect(ninaAtivaAgora(a, idConversa("aline"), AGORA)).toBe(false);
-    // o lead que acabou de escrever para a Nina também conta; Ganho e Perdido, não
+    // o lead que acabou de escrever para a Luma também conta; Ganho e Perdido, não
     const aberta = new Set(e.etapas.filter((x) => x.tipo === "aberta").map((x) => x.id));
     const quieta = e.conversas.find(
       (c) => c.modo === "nina" && aberta.has(e.contatos.find((x) => x.id === c.contato_id)!.etapa_id) && !ninaAtivaAgora(e, c.id, AGORA),
@@ -674,7 +674,7 @@ describe("reducer: simulações", () => {
     expect(ninaAtivaAgora(lead, quieta.id, AGORA)).toBe(true);
     const ganho = rodar(e, { tipo: "moverEtapa", contatoId: idContato("aline"), etapaId: IDS.etapa.ganho, ator: "membro" }).estado;
     expect(ninaAtivaAgora(ganho, idConversa("aline"), AGORA)).toBe(false);
-    // mensagem da Nina que falhou ou foi cancelada não conta
+    // mensagem da Luma que falhou ou foi cancelada não conta
     const falhou = { ...e, mensagens: e.mensagens.map((m) => (m.conversa_id === idConversa("aline") && m.origem === "nina" ? { ...m, status: "falhou" as const } : m)) };
     const semLead = { ...falhou, mensagens: falhou.mensagens.filter((m) => !(m.conversa_id === idConversa("aline") && m.origem === "lead")) };
     expect(ninaAtivaAgora(semLead, idConversa("aline"), AGORA)).toBe(false);

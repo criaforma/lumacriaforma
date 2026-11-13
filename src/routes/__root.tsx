@@ -82,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nina" },
-      { name: "description", content: "Nina, a SDR com IA que atende seus leads no WhatsApp." },
-      { property: "og:title", content: "Nina" },
-      { property: "og:description", content: "Nina, a SDR com IA que atende seus leads no WhatsApp." },
+      { title: "Luma" },
+      { name: "description", content: "Luma, a SDR com IA que atende seus leads no WhatsApp." },
+      { property: "og:title", content: "Luma" },
+      { property: "og:description", content: "Luma, a SDR com IA que atende seus leads no WhatsApp." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -142,7 +142,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* O símbolo da Nina em trânsito fica acima das rotas: continua na tela quando a rota troca. */}
+      {/* O símbolo da Luma em trânsito fica acima das rotas: continua na tela quando a rota troca. */}
       <VooNinaProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />

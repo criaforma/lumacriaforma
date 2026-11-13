@@ -1,7 +1,7 @@
 import { AREAS, areaVisivelPara, type AreaId } from "./areas";
 import type { PapelMembro } from "./exemplo/tipos";
 
-// O tour da Nina (o PARADAS, ITEM_TOP, posGuia e molduraDe do F), recalculado para as 7 áreas.
+// O tour da Luma (o PARADAS, ITEM_TOP, posGuia e molduraDe do F), recalculado para as 7 áreas.
 
 export interface Parada {
   rotulo: string;
@@ -89,7 +89,7 @@ export function paradasDoTour(papel: PapelMembro): readonly Parada[] {
 
 // Geometria da barra lateral (px, a partir do topo da plataforma): recheio 16, marca 40, vão 16,
 // título de grupo 36 + 8, item 40 com vão 2, 16 entre grupos. "Atendimento" tem 5 itens
-// (116 a 284, termina em 324); "Sua Nina" começa em 324 + 16 + 44 = 384. A posição de cada item é a
+// (116 a 284, termina em 324); "Sua Luma" começa em 324 + 16 + 44 = 384. A posição de cada item é a
 // do índice da área em AREAS (o menu do atendente só perde o último item).
 export const ITEM_TOP = [116, 158, 200, 242, 284, 384, 426] as const;
 
@@ -110,7 +110,7 @@ function topoDoItem(p: Parada | undefined): number | null {
 
 export type EstadoTour = "ativo" | "casa" | "fora";
 
-/** Onde fica o guia (a bolinha da Nina, 44 px). A casa dela é o canto inferior esquerdo. */
+/** Onde fica o guia (a bolinha da Luma, 44 px). A casa dela é o canto inferior esquerdo. */
 export function posGuia(
   parada: number,
   tour: EstadoTour,

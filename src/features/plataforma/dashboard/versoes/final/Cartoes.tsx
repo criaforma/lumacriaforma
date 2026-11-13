@@ -27,8 +27,8 @@ import estilos from "./Topo.module.css";
 import { abrirFaleComANina } from "./voo";
 
 // Os cartões da dobra 1 da versão final (spec 5.3 e docs/spec-dashboard-final.md): o anel do "No
-// Kanban agora" com a Nina no centro (o lugar dela na composição, 5.2) e os 4 números vêm da D; o
-// "Precisa de você" (meia altura, no azul da Nina), o cartão do Contexto embaixo dele e a Saúde em
+// Kanban agora" com a Luma no centro (o lugar dela na composição, 5.2) e os 4 números vêm da D; o
+// "Precisa de você" (meia altura, no azul da Luma), o cartão do Contexto embaixo dele e a Saúde em
 // medidor de meio círculo são as mudanças da final. Tudo lido de usePainelDashboard(); nenhum número
 // nasce aqui (as proporções do anel, do medidor e da barrinha do Contexto são só a geometria do desenho).
 
@@ -135,9 +135,9 @@ export function corDaEtapaAgora(tipo: "aberta" | "ganho" | "perdido", indiceAber
 export const COMO_CONTAMOS = {
   kanban: "Os leads em cada etapa do Kanban agora, a mesma contagem do quadro. Não muda com o período.",
   conversas: "Leads com pelo menos 1 mensagem, de qualquer lado, no período, pela data da mensagem. É uma conversa por lead. \"Novas\" são os leads cuja 1ª mensagem caiu no período.",
-  mensagens: "Recebidas: as mensagens do lead. Enviadas: a Nina, a equipe pela plataforma e o celular da empresa. As duas pela data da mensagem.",
-  tempo: "1ª resposta: a mediana, nos leads novos, do 1º contato até a 1ª resposta enviada, de qualquer origem. A Nina: a mediana, por resposta dela, da última mensagem do lead até a 1ª bolha sair.",
-  custo: "A soma do custo das chamadas de IA pela data do gasto, em US$. É um piso: a OpenRouter tem taxa à parte e há chamadas sem preço. Por conversa: o custo das respostas da Nina dividido pelas conversas que ela respondeu.",
+  mensagens: "Recebidas: as mensagens do lead. Enviadas: a Luma, a equipe pela plataforma e o celular da empresa. As duas pela data da mensagem.",
+  tempo: "1ª resposta: a mediana, nos leads novos, do 1º contato até a 1ª resposta enviada, de qualquer origem. A Luma: a mediana, por resposta dela, da última mensagem do lead até a 1ª bolha sair.",
+  custo: "A soma do custo das chamadas de IA pela data do gasto, em US$. É um piso: a OpenRouter tem taxa à parte e há chamadas sem preço. Por conversa: o custo das respostas da Luma dividido pelas conversas que ela respondeu.",
   autonomia: "A porcentagem das conversas do período sem nenhuma mensagem humana e sem passagem para a equipe.",
 } as const;
 
@@ -151,18 +151,18 @@ export function rotuloMotivo(motivoCurto: string, admin: boolean): string {
   return motivoCurto === MOTIVO_CURTO.sem_credito || motivoCurto === MOTIVO_CURTO.chave_invalida ? "Problema na IA" : motivoCurto;
 }
 
-/* ---------- o lugar da Nina ---------- */
+/* ---------- o lugar da Luma ---------- */
 
 export const ESTADO_TEXTO: Record<EstadoNina, string> = {
-  acordada: "Nina, atendendo",
-  dormindo: "Nina, parada",
-  carregando: "Nina, carregando",
-  check: "Nina, tudo certo",
-  fala: "Nina, falando",
+  acordada: "Luma, atendendo",
+  dormindo: "Luma, parada",
+  carregando: "Luma, carregando",
+  check: "Luma, tudo certo",
+  fala: "Luma, falando",
 };
 
 /**
- * O símbolo da Nina na composição (spec 5.2): um botão de pelo menos 44 px, "Fale com a Nina" mais o
+ * O símbolo da Luma na composição (spec 5.2): um botão de pelo menos 44 px, "Fale com a Luma" mais o
  * estado dela. O alvo do voo ([data-dash="nina"]) é um invólucro do tamanho EXATO do símbolo (o
  * botão pode ser maior, no celular), para o pouso não saltar. Clicar nela clica no botão do canto
  * (#nina-gatilho), que está escondido enquanto ela mora aqui; o painel é da casca. O símbolo só
@@ -184,7 +184,7 @@ export function LugarDaNina({
       type="button"
       className={s["dvd-nina"]}
       data-pousou={pousou || undefined}
-      aria-label={`Fale com a Nina · ${ESTADO_TEXTO[estado]}`}
+      aria-label={`Fale com a Luma · ${ESTADO_TEXTO[estado]}`}
       aria-haspopup="dialog"
       onClick={(ev) => abrirFaleComANina(ev.currentTarget)}
     >
@@ -202,12 +202,12 @@ export function LugarDaNina({
   );
 }
 
-/* ---------- Precisa de você (meia altura, no azul da Nina) ---------- */
+/* ---------- Precisa de você (meia altura, no azul da Luma) ---------- */
 
 /**
  * O atalho para o Chat, na metade de cima da coluna: "4 conversas esperando você", os 3 rostos que
  * esperam há mais tempo (pequenos, lado a lado, sem o selo) e o "Abrir no Chat". Com zero esperando,
- * "Ninguém esperando por você" e o mesmo botão. Com a Nina parada, a frase da fundação (a linha de
+ * "Ninguém esperando por você" e o mesmo botão. Com a Luma parada, a frase da fundação (a linha de
  * resumo, que para o atendente não fala de chave) numa linha embaixo.
  */
 export const CartaoPrecisa = memo(function CartaoPrecisa({ entrada, ordem }: { entrada: boolean; ordem: number }) {
@@ -215,7 +215,7 @@ export const CartaoPrecisa = memo(function CartaoPrecisa({ entrada, ordem }: { e
   const { aguardando } = painel.agora;
   const parada = painel.estadoNina === "dormindo";
   const tres = aguardando.itens.slice(0, 3);
-  // Nada neste cartão sai com reticências: com a Nina parada, os rostos saem e a frase da fundação
+  // Nada neste cartão sai com reticências: com a Luma parada, os rostos saem e a frase da fundação
   // ganha até 2 linhas; entre 900 e 1439 px, só 2 rostos, e o texto pode quebrar.
   return (
     <div
@@ -274,7 +274,7 @@ export interface ContextoCartao {
 }
 
 /**
- * O cartão do Contexto da Nina: "Contexto da Nina · 6 de 8 campos", uma barrinha de progresso e o
+ * O cartão do Contexto da Luma: "Contexto da Luma · 6 de 8 campos", uma barrinha de progresso e o
  * "Completar o contexto". Completo, "Contexto completo · versão 6" e "Abrir o Contexto". O valor vem
  * do painel (`painel.contexto`: a versão atual no banco; no exemplo, `CONTEXTO_EXEMPLO`); a barrinha
  * só desenha a proporção entre os dois números.
@@ -309,7 +309,7 @@ export const CartaoContexto = memo(function CartaoContexto({
               Contexto completo{versao !== null ? <span> · versão {numero(versao)}</span> : null}
             </>
           ) : (
-            "Contexto da Nina"
+            "Contexto da Luma"
           )}
         </h2>
         <Link to="/app/contexto" className={s["dvd-linkCompacto"]} aria-label={completo ? "Abrir o Contexto" : "Completar o contexto"}>
@@ -337,12 +337,12 @@ export const CartaoContexto = memo(function CartaoContexto({
   );
 });
 
-/* ---------- No Kanban agora: o anel em volta da Nina ---------- */
+/* ---------- No Kanban agora: o anel em volta da Luma ---------- */
 
 const RAIO = 72;
 const CIRC = 2 * Math.PI * RAIO;
 
-/** Quanto o cartão do anel espera o pouso da Nina antes de aparecer inteiro mesmo assim (o voo leva ~1 s). */
+/** Quanto o cartão do anel espera o pouso da Luma antes de aparecer inteiro mesmo assim (o voo leva ~1 s). */
 export const ESPERA_MAXIMA_DO_POUSO_MS = 2500;
 
 function segmentos(kanban: Agora["kanban"]) {
@@ -378,7 +378,7 @@ function LegendaDoAnel({ fatias, lado }: { fatias: ReturnType<typeof segmentos>;
 }
 
 /**
- * O cartão do Kanban de agora com o anel em volta da Nina (da D): a barra empilhada das 6 etapas
+ * O cartão do Kanban de agora com o anel em volta da Luma (da D): a barra empilhada das 6 etapas
  * curvada em volta dela, no centro exato da fileira, com a legenda em duas pilhas de 3, uma de cada
  * lado. O anel começa no topo e corre no sentido ANTI-horário (o CSS espelha o SVG): as 3 primeiras
  * etapas varrem o lado esquerdo, de cima para baixo, como a pilha da esquerda; as 3 últimas sobem pelo
@@ -386,8 +386,8 @@ function LegendaDoAnel({ fatias, lado }: { fatias: ReturnType<typeof segmentos>;
  * ela vai para o herói, e o centro fica com o ícone do Kanban). O cartão não entra em fade: é o ponto
  * de pouso do voo, e o alvo é medido com ele parado.
  *
- * A chegada (ajuste 3 do Davi): enquanto a Nina voa (`chegada = "esperando"`), as partes do anel, as
- * etapas com os números e o rodapé ("esfriando", "a Nina está em N conversas") ficam invisíveis, só com
+ * A chegada (ajuste 3 do Davi): enquanto a Luma voa (`chegada = "esperando"`), as partes do anel, as
+ * etapas com os números e o rodapé ("esfriando", "a Luma está em N conversas") ficam invisíveis, só com
  * o trilho claro do anel marcando o lugar; quando ela pousa (`"entrando"`), o anel se desenha em volta
  * dela, parte por parte, e as etapas acendem na mesma ordem, com o rodapé por último (~0,8 s). Sem voo
  * (movimento reduzido, sem o botão do canto, o tour), `chegada` não vem e tudo já nasce no lugar. Os
@@ -417,7 +417,7 @@ export const CartaoHub = memo(function CartaoHub({
   const descricao = `No Kanban agora: ${fatias.map((f) => `${f.nome} ${numero(f.n)}`).join(", ")}`;
   const textoNina =
     ninaAtiva.conversas > 0
-      ? `a Nina está em ${contagem(ninaAtiva.conversas, "conversa", "conversas")} agora${ninaAtiva.digitando ? `, respondendo ${ninaAtiva.digitando}` : ""}`
+      ? `a Luma está em ${contagem(ninaAtiva.conversas, "conversa", "conversas")} agora${ninaAtiva.digitando ? `, respondendo ${ninaAtiva.digitando}` : ""}`
       : "";
   return (
     <div
@@ -480,7 +480,7 @@ export const CartaoHub = memo(function CartaoHub({
           ) : null}
           {ninaAtiva.conversas > 0 ? (
             <span className={s["dvd-hubPeNina"]} title={textoNina}>
-              a Nina está em {contagem(ninaAtiva.conversas, "conversa", "conversas")} agora
+              a Luma está em {contagem(ninaAtiva.conversas, "conversa", "conversas")} agora
               {ninaAtiva.digitando ? <span className={s["dvd-soLargo"]}>{`, respondendo ${ninaAtiva.digitando}`}</span> : null}
             </span>
           ) : null}
@@ -503,7 +503,7 @@ type IdItemMedidor = Exclude<ItemSaude["id"], "contexto">;
 /** Um ícone e uma palavra por item (o detalhe inteiro fica na dica). */
 const ICONE_SAUDE: Record<IdItemMedidor, { Icone: LucideIcon; palavra: string }> = {
   whatsapp: { Icone: MessageCircle, palavra: "WhatsApp" },
-  motor: { Icone: MessagesSquare, palavra: "Nina" },
+  motor: { Icone: MessagesSquare, palavra: "Luma" },
   cerebro: { Icone: BrainCircuit, palavra: "Modelo" },
   escuta: { Icone: Mic, palavra: "Áudio" },
   problemas: { Icone: TriangleAlert, palavra: "Problemas" },
@@ -636,7 +636,7 @@ function ItemDoMedidor({
 
 /**
  * A Saúde (spec 5.3.3, com a mudança 3 da final): o medidor de meio círculo com uma parte por item
- * (WhatsApp, a Nina respondendo, o modelo de IA, a escuta de áudio e os problemas; o atendente vê 3:
+ * (WhatsApp, a Luma respondendo, o modelo de IA, a escuta de áudio e os problemas; o atendente vê 3:
  * sem o modelo e sem a escuta, que a fundação já não entrega para ele), a frase geral no centro e,
  * embaixo, um ícone com uma palavra por item. "Abrir a Configuração" só para o admin.
  */
@@ -753,7 +753,7 @@ type Cartao = "conversas" | "mensagens" | "tempo" | "custo" | "autonomia";
  * Um dos 4 cartões do período. O mini gráfico mora à direita do número, na mesma linha de base
  * (88 × 28; encolhe quando o número é largo), ou, em Mensagens, embaixo das duas colunas, na largura
  * inteira; no celular, embaixo do número (spec 11: número, variação e mini gráfico). O rótulo pode
- * levar um complemento discreto (`extra`, o "89% pela Nina"), escondido no celular.
+ * levar um complemento discreto (`extra`, o "89% pela Luma"), escondido no celular.
  */
 function CartaoNumero({
   id,
@@ -815,12 +815,12 @@ function CartaoNumero({
 }
 
 /**
- * O mini gráfico de "Resolvidas só pela Nina": uma barra dividida desenhada só com o número já na
- * tela (a Nina = a porcentagem; o resto é da equipe). Nenhum número novo nasce aqui.
+ * O mini gráfico de "Resolvidas só pela Luma": uma barra dividida desenhada só com o número já na
+ * tela (a Luma = a porcentagem; o resto é da equipe). Nenhum número novo nasce aqui.
  */
 function BarraNinaEquipe({ pct }: { pct: number }) {
   return (
-    <span className={s["dvd-numBarra"]} role="img" aria-label={`A Nina resolveu sozinha ${porcentagem(pct)} das conversas; nas outras a equipe entrou`}>
+    <span className={s["dvd-numBarra"]} role="img" aria-label={`A Luma resolveu sozinha ${porcentagem(pct)} das conversas; nas outras a equipe entrou`}>
       <span style={{ width: `${Math.min(100, Math.max(0, pct))}%` }} />
     </span>
   );
@@ -844,7 +844,7 @@ export const CartoesNumeros = memo(function CartoesNumeros({ entrada, ordemBase 
   const comum = { entrada, carregando, vazio };
   const tempoTxt = (segundos: number) => duracaoCurta(segundos);
   // o p90 sai do cartão (jargão) e vai para o "como contamos", em palavras
-  const comoTempo = resumo.respostaNinaP90S !== null ? `${COMO_CONTAMOS.tempo} 9 em cada 10 respostas da Nina saem em até ${tempoTxt(resumo.respostaNinaP90S)}.` : COMO_CONTAMOS.tempo;
+  const comoTempo = resumo.respostaNinaP90S !== null ? `${COMO_CONTAMOS.tempo} 9 em cada 10 respostas da Luma saem em até ${tempoTxt(resumo.respostaNinaP90S)}.` : COMO_CONTAMOS.tempo;
 
   // a linha de apoio de cada cartão é UMA linha, com reticências como rede de segurança; o que só
   // cabe em tela larga fica em `dvd-soMuitoLargo` (a partir de 1600 px: a "previsão do mês", 5.3.4)
@@ -869,7 +869,7 @@ export const CartoesNumeros = memo(function CartoesNumeros({ entrada, ordemBase 
         id="mensagens"
         titulo="Mensagens"
         como={COMO_CONTAMOS.mensagens}
-        extra={resumo.ninaPctEnviadas !== null ? `${porcentagem(resumo.ninaPctEnviadas)} pela Nina` : undefined}
+        extra={resumo.ninaPctEnviadas !== null ? `${porcentagem(resumo.ninaPctEnviadas)} pela Luma` : undefined}
         ordem={ordemBase + 1}
         grafico={<Faixa serie={resumo.series.enviadas} serie2={resumo.series.recebidas} rotulo="Enviadas" rotulo2="Recebidas" formatar={numero} />}
         graficoEmbaixo
@@ -898,7 +898,7 @@ export const CartoesNumeros = memo(function CartoesNumeros({ entrada, ordemBase 
         titulo="Tempo de resposta"
         como={comoTempo}
         ordem={ordemBase + 2}
-        grafico={<Faixa serie={resumo.series.respostaNinaS} rotulo="Mediana da Nina, em segundos" formatar={tempoTxt} />}
+        grafico={<Faixa serie={resumo.series.respostaNinaS} rotulo="Mediana da Luma, em segundos" formatar={tempoTxt} />}
         {...comum}
       >
         <div className={s["dvd-numValor"]}>
@@ -906,7 +906,7 @@ export const CartoesNumeros = memo(function CartoesNumeros({ entrada, ordemBase 
         </div>
         <p className={s["dvd-numApoio"]}>
           <Variacao tendencia={resumo.primeiraRespostaS} />
-          <span>{nina !== null ? `a Nina responde em ${tempoTxt(nina)}` : "a Nina ainda não respondeu"}</span>
+          <span>{nina !== null ? `a Luma responde em ${tempoTxt(nina)}` : "a Luma ainda não respondeu"}</span>
         </p>
       </CartaoNumero>
 
@@ -923,7 +923,7 @@ export const CartoesNumeros = memo(function CartoesNumeros({ entrada, ordemBase 
           <p className={s["dvd-numApoio"]}>
             <Variacao tendencia={custo.total} custo />
             <span>
-              {custo.porConversaUsd !== null ? `${dinheiro(custo.porConversaUsd)} por conversa` : "sem resposta da Nina no período"}
+              {custo.porConversaUsd !== null ? `${dinheiro(custo.porConversaUsd)} por conversa` : "sem resposta da Luma no período"}
               {idPeriodo === "30d" && custo.previsaoMesUsd !== null ? (
                 <span className={s["dvd-soMuitoLargo"]}>{` · previsão do mês ${dinheiro(custo.previsaoMesUsd, { casas: 0 })}`}</span>
               ) : null}
@@ -933,7 +933,7 @@ export const CartoesNumeros = memo(function CartoesNumeros({ entrada, ordemBase 
       ) : (
         <CartaoNumero
           id="autonomia"
-          titulo="Resolvidas só pela Nina"
+          titulo="Resolvidas só pela Luma"
           como={COMO_CONTAMOS.autonomia}
           ordem={ordemBase + 3}
           grafico={autonomia !== null ? <BarraNinaEquipe pct={autonomia} /> : null}

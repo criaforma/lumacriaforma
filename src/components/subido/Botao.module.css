@@ -70,7 +70,7 @@
 }
 
 /* No hover o texto vai para a tinta: o azul de texto sobre o fundo misturado mede
-   4,15:1 no axe (#0668b8 sobre #bbe1fd, 15px), abaixo de AA; a tinta mede 13,1:1.
+   4,15:1 no axe (#b4462b sobre #bbe1fd, 15px), abaixo de AA; a tinta mede 13,1:1.
    No toque o hover gruda depois do tap, então o estado aparece também no celular. */
 .botao[data-variante='suave']:hover:not(:disabled) {
   background: color-mix(in srgb, var(--sb-azul-claro) 82%, var(--sb-azul) 18%);

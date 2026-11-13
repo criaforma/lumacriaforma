@@ -155,7 +155,7 @@ export interface AdaptadorGateway {
     c: ConexaoServidor,
     opcoes?: { fimEm?: number },
   ): Promise<{ id_externo?: string; id_gateway?: string }>;
-  /** Melhor esforço: nunca lança erro. Usado pela Nina antes de responder. */
+  /** Melhor esforço: nunca lança erro. Usado pela Luma antes de responder. */
   marcarLidaEDigitando(p: RefLida, c: ConexaoServidor): Promise<void>;
   /**
    * Só o "lido" (o lead vê o azul), sem "digitando": é o que a tela pede quando uma pessoa abre

@@ -47,7 +47,7 @@ export const COLUNAS_MENSAGEM =
 export const COLUNAS_CONTATO =
   "id, nome, nome_whatsapp, telefone, email, empresa, etapa_id, etapa_desde, observacoes, resumo_nina, primeira_mensagem_em, criado_em, atualizado_em, resumo_nina_em, anotacoes_nina" as const;
 
-/** Com `rodada_id`: o motivo do movimento da Nina fica na rodada (premissa da spec, decisão 13). */
+/** Com `rodada_id`: o motivo do movimento da Luma fica na rodada (premissa da spec, decisão 13). */
 export const COLUNAS_HISTORICO = "id, contato_id, de_etapa_id, para_etapa_id, ator, membro_id, criado_em, rodada_id" as const;
 
 /** As passagens do bastão (`conversa_eventos`, decisão 8). */

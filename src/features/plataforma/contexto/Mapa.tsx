@@ -71,7 +71,7 @@ export interface PropsMapa {
   ensinarAberto: boolean;
   /** O raio que corre pela curva até a linha descoberta pelo Ensinar (`n` muda a cada envio). */
   raio?: { alvo: Alvo; n: number } | null | undefined;
-  /** Celular: a Nina pequena no alto e os grupos em coluna, sem curvas. */
+  /** Celular: a Luma pequena no alto e os grupos em coluna, sem curvas. */
   estreita: boolean;
   /** O balão de ensinar (Ensinar.tsx), posto acima da peça. */
   balao?: ReactNode;
@@ -92,7 +92,7 @@ interface Geo {
   c: Ponto;
   d: number;
   hubs: Record<GrupoId, Ponto>;
-  /** A ponta de cada curva: o contorno do círculo do ícone, no lado virado para a Nina. */
+  /** A ponta de cada curva: o contorno do círculo do ícone, no lado virado para a Luma. */
   pontas: Partial<Record<Alvo, Ponto>>;
 }
 
@@ -252,7 +252,7 @@ function mesmoAceso(a: Aceso, b: Aceso): boolean {
 
 const NOME_GRUPO: Record<GrupoId, string> = { oferta: "Sobre a oferta", conversa: "Como conversar", livres: "Perguntas livres" };
 const POSICAO_DISCO: Record<GrupoId, string> = { oferta: "Disco de cima", conversa: "Disco do meio", livres: "Disco de baixo" };
-const ESTADO_ARIA: Record<Situacao, string> = { sabe: "a Nina sabe", vazio: "ainda vazio", nao_salvo: "mudanças não salvas" };
+const ESTADO_ARIA: Record<Situacao, string> = { sabe: "a Luma sabe", vazio: "ainda vazio", nao_salvo: "mudanças não salvas" };
 
 /** A versão na tela é diferente da atual neste alvo? (só vendo uma versão antiga) */
 function mudaDaAtual(estado: EstadoContexto, alvo: Alvo): boolean {
@@ -505,7 +505,7 @@ export function Mapa({
     </h2>
   );
 
-  /* ---- a Nina: a pilha, a legenda e o balão de ensinar ---- */
+  /* ---- a Luma: a pilha, a legenda e o balão de ensinar ---- */
   const camadaNina = (
     <div className={s.nina} data-ctx-nina="">
       <span ref={ancoraRef} className={s.ancora} data-ancora="" aria-hidden="true" />
@@ -525,7 +525,7 @@ export function Mapa({
         </div>
       </div>
       <div className={s.leg} data-visivel={solto ? "" : undefined}>
-        <b className={s.legTit}>Conhecimento da Nina</b>
+        <b className={s.legTit}>Conhecimento da Luma</b>
         <span className={s.pilula}>{vendo ? `Versão ${versao.numero} · só leitura` : `Versão ${versao.numero} em uso`}</span>
       </div>
       {balao ? <div className={s.balao}>{balao}</div> : null}
@@ -550,7 +550,7 @@ export function Mapa({
       onFocus={aoPassar}
       onBlur={aoTirarFoco}
     >
-      {/* no celular, a Nina vem primeiro (no alto da coluna) */}
+      {/* no celular, a Luma vem primeiro (no alto da coluna) */}
       {estreita ? camadaNina : null}
 
       {/* à esquerda: Sobre a oferta e Como conversar */}
@@ -602,7 +602,7 @@ export function Mapa({
         ))}
       </div>
 
-      {/* no computador, a Nina fica entre as 2 colunas no DOM: o Tab segue a leitura, da esquerda para a
+      {/* no computador, a Luma fica entre as 2 colunas no DOM: o Tab segue a leitura, da esquerda para a
           direita (a pintura não muda: o z-index é explícito) */}
       {!estreita ? camadaNina : null}
 

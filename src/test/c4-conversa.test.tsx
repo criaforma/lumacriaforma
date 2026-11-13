@@ -62,7 +62,7 @@ function gravarRespostas(n: number) {
   gravarEstadoOnboarding({ ...ESTADO_INICIAL, etapa: "conversa", conversa: { respostas, confirmado: false } });
 }
 
-const entrada = () => screen.getByRole("textbox", { name: "Sua resposta para a Nina" });
+const entrada = () => screen.getByRole("textbox", { name: "Sua resposta para a Luma" });
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -80,7 +80,7 @@ afterEach(() => {
 describe("roteiro da conversa", () => {
   it("8 respostas digitadas preenchem os 8 campos e terminam no resumo com o botão de montar", async () => {
     render(<EtapaConversa avancar={vi.fn()} voltar={vi.fn()} />);
-    expect(screen.getByRole("heading", { level: 1, name: "Conversa com a Nina" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Conversa com a Luma" })).toBeInTheDocument();
     await passar(20000);
     expect(screen.getByText(INTRO[0]!)).toBeInTheDocument();
     expect(screen.getByText(ROTEIRO[0]!.pergunta)).toBeInTheDocument();
@@ -103,7 +103,7 @@ describe("roteiro da conversa", () => {
     expect(screen.getByText("Conversa completa")).toBeInTheDocument();
     expect(screen.getByText("8 de 8")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Pode montar/ })).toHaveFocus();
-    expect(screen.queryByRole("textbox", { name: "Sua resposta para a Nina" })).toBeNull();
+    expect(screen.queryByRole("textbox", { name: "Sua resposta para a Luma" })).toBeNull();
   });
 
   it("sem respostas de exemplo: a pessoa responde só pelo campo de texto", async () => {
@@ -117,7 +117,7 @@ describe("roteiro da conversa", () => {
     fireEvent.change(entrada(), { target: { value: RESPOSTAS_TESTE[0] } });
     fireEvent.keyDown(entrada(), { key: "Enter" });
     expect(lerEstadoOnboarding().conversa.respostas.empresa_oferta).toBe(RESPOSTAS_TESTE[0]);
-    // enquanto a Nina fala, o envio fica bloqueado
+    // enquanto a Luma fala, o envio fica bloqueado
     expect(screen.getByRole("button", { name: "Enviar resposta" })).toBeDisabled();
   });
 
@@ -136,7 +136,7 @@ describe("roteiro da conversa", () => {
     expect(enviar).toBeDisabled();
     expect(entrada()).toHaveFocus();
     expect(entrada()).toHaveValue("");
-    // depois da fala da Nina, a próxima resposta sai do mesmo campo, sem tocar nele de novo
+    // depois da fala da Luma, a próxima resposta sai do mesmo campo, sem tocar nele de novo
     await passar(20000);
     expect(entrada()).toHaveFocus();
     fireEvent.change(entrada(), { target: { value: RESPOSTAS_TESTE[1] } });
@@ -209,9 +209,9 @@ describe("balões no formato do WhatsApp", () => {
     gravarRespostas(1);
     render(<EtapaConversa avancar={vi.fn()} voltar={vi.fn()} />);
     await passar(500);
-    const digitando = screen.getByText("A Nina está digitando").closest("[data-de]") as HTMLElement;
+    const digitando = screen.getByText("A Luma está digitando").closest("[data-de]") as HTMLElement;
     expect(digitando.dataset["de"]).toBe("nina");
-    // a última mensagem é a reação da Nina: o digitando continua o grupo dela, sem pontinha
+    // a última mensagem é a reação da Luma: o digitando continua o grupo dela, sem pontinha
     expect(digitando).not.toHaveAttribute("data-turno");
     expect(digitando.firstElementChild).toHaveAttribute("data-digitando");
   });
@@ -325,7 +325,7 @@ describe("editar no chat (fim da conversa)", () => {
     expect(lerEstadoOnboarding().conversa.respostas.tom_voz).toHaveLength(LIMITE_RESPOSTA_CHAT);
   });
 
-  it("as linhas do resumo só ficam clicáveis depois que a Nina termina de falar", async () => {
+  it("as linhas do resumo só ficam clicáveis depois que a Luma termina de falar", async () => {
     gravarRespostas(7);
     render(<EtapaConversa avancar={vi.fn()} voltar={vi.fn()} />);
     await passar(20000);

@@ -1,5 +1,5 @@
-// Histórico que a Nina lê: as últimas 30 mensagens da conversa, sem as canceladas e sem as
-// apagadas, em ordem de momento. Lead = user; Nina e equipe = assistant (equipe marcada com
+// Histórico que a Luma lê: as últimas 30 mensagens da conversa, sem as canceladas e sem as
+// apagadas, em ordem de momento. Lead = user; Luma e equipe = assistant (equipe marcada com
 // "[equipe]"). Raciocínio de rodadas antigas nunca entra: o histórico sai só das mensagens.
 // O texto do lead passa por neutralizar (não abre bloco do sistema nem finge "[equipe]").
 import type { ModelMessage } from "ai";
@@ -178,7 +178,7 @@ async function partesDoLead(
         return partes;
       }
     } catch {
-      // sem a imagem, a Nina vê o marcador
+      // sem a imagem, a Luma vê o marcador
     }
   }
   const texto = marcadorDe(m, neutralizar);
@@ -186,7 +186,7 @@ async function partesDoLead(
 }
 
 function textoDaEquipe(m: MensagemHistorico): string {
-  // o áudio da Nina (a voz dela) entra como o texto falado, sem "[áudio]": o marcador descreve
+  // o áudio da Luma (a voz dela) entra como o texto falado, sem "[áudio]": o marcador descreve
   // o que o lead mandou (docs/spec-voz-uso.md, P6). O áudio da equipe continua com o marcador.
   if (m.origem === "nina" && m.tipo === "audio") return (m.transcricao ?? "").trim();
   const texto = marcadorDe(m);
@@ -207,7 +207,7 @@ export type OpcoesHistorico = {
 /**
  * Monta as mensagens do modelo. Mensagens seguidas do mesmo lado viram uma só (com várias
  * partes). A conversa sempre começa e termina com o lead, para nenhum provedor tratar a última
- * fala da Nina como começo de resposta. Os dados do contato vão no fim (e não nas instruções
+ * fala da Luma como começo de resposta. Os dados do contato vão no fim (e não nas instruções
  * nem no começo), para o começo do pedido ficar igual entre rodadas e aproveitar o cache.
  */
 export async function montarHistorico(

@@ -576,7 +576,7 @@ describe("Etapa conexão: gravar a conexão (C8)", () => {
   });
 
   it.each([
-    ["sem_acesso", "Sua conta não pode configurar a Nina."],
+    ["sem_acesso", "Sua conta não pode configurar a Luma."],
     ["erro_ao_gravar", "Não conseguimos guardar agora."],
     ["cifra_indisponivel", "O servidor não está pronto para guardar credenciais agora."],
     ["conexao_invalida", "Os dados desta conexão não fecharam."],
@@ -628,7 +628,7 @@ describe("Etapa conexão: chegada do login", () => {
     await passar(200);
     expect(voo.soltar).toHaveBeenCalledWith({ desvanecer: true });
     expect(secao).toHaveAttribute("data-entrada", "nascendo");
-    // enquanto o cartão nasce do símbolo, a marca da barra continua fora (uma Nina só)
+    // enquanto o cartão nasce do símbolo, a marca da barra continua fora (uma Luma só)
     expect(ninaNoPalco).toHaveBeenLastCalledWith(true);
     await passar(800);
     expect(secao).not.toHaveAttribute("data-entrada");

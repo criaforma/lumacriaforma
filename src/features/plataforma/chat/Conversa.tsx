@@ -145,16 +145,16 @@ type Pessoas = { membros: Membro[]; eu: Membro };
    Textos
    ============================================================================= */
 
-/** Por que devolver pode não adiantar: a falha que tirou a Nina (o diálogo "Devolver mesmo assim?"). */
+/** Por que devolver pode não adiantar: a falha que tirou a Luma (o diálogo "Devolver mesmo assim?"). */
 const AVISO_FALHA: Partial<Record<MotivoHumano, string>> = {
-  chave_invalida: "A chave de IA está inválida. A Nina volta a falhar até alguém trocar a chave na Configuração.",
-  sem_credito: "A chave de IA está sem crédito. A Nina volta a falhar até alguém resolver na Configuração.",
+  chave_invalida: "A chave de IA está inválida. A Luma volta a falhar até alguém trocar a chave na Configuração.",
+  sem_credito: "A chave de IA está sem crédito. A Luma volta a falhar até alguém resolver na Configuração.",
   audio_sem_transcricao:
-    "A Nina não conseguiu transcrever o último áudio. Se ele for importante, vale responder antes de devolver.",
-  limite_passos: "A Nina chegou ao limite de passos nesta conversa e pode parar de novo.",
-  erro_provedor: "O provedor de IA deu erro. Se ele continuar fora do ar, a Nina volta a falhar.",
+    "A Luma não conseguiu transcrever o último áudio. Se ele for importante, vale responder antes de devolver.",
+  limite_passos: "A Luma chegou ao limite de passos nesta conversa e pode parar de novo.",
+  erro_provedor: "O provedor de IA deu erro. Se ele continuar fora do ar, a Luma volta a falhar.",
   envio_falhou:
-    "A mensagem da Nina pode não ter chegado ao lead. Confira no WhatsApp antes de devolver. Se o problema for a conexão do WhatsApp, a Nina volta a falhar até alguém resolver na Configuração.",
+    "A mensagem da Luma pode não ter chegado ao lead. Confira no WhatsApp antes de devolver. Se o problema for a conexão do WhatsApp, a Luma volta a falhar até alguém resolver na Configuração.",
 };
 
 /** De onde a conversa vem quando alguém assume: muda a frase do anúncio. */
@@ -164,7 +164,7 @@ function textoAssumiu(de: DeOnde, nomeAntes: string): string {
   if (de === "espera") return "A conversa esperava atendimento e agora está com você.";
   if (de === "outro") return `A conversa passou de ${nomeAntes || "outra pessoa"} para você.`;
   if (de === "celular") return "Antes respondida pelo celular da empresa, agora segue pela plataforma com você.";
-  return "A Nina saiu desta conversa e só volta se alguém devolver.";
+  return "A Luma saiu desta conversa e só volta se alguém devolver.";
 }
 
 const primeiroNome = (nome: string) => nome.trim().split(/\s+/)[0] ?? nome;
@@ -260,7 +260,7 @@ function autorDa(m: MensagemDados, estado: Pessoas, nomeLead: string, contatoId:
     case "lead":
       return { nome: primeiroNome(nomeLead), nomeCompleto: nomeLead, cor: corDoLead(contatoId) };
     case "nina":
-      return { nome: "Nina" };
+      return { nome: "Luma" };
     case "humano_celular":
       return { nome: "Celular da empresa" };
     default: {
@@ -280,8 +280,8 @@ function autorDa(m: MensagemDados, estado: Pessoas, nomeLead: string, contatoId:
 
 /**
  * A coluna da conversa do Chat: o cabeçalho numa linha (avatar, nome e estado, o bastão e o botão
- * da ficha), as mensagens com os separadores de dia e as linhas de passagem, o "Nina digitando…" e a
- * caixa de escrever. A faixa sobre a caixa só aparece com outra pessoa atendendo ou com a Nina parada
+ * da ficha), as mensagens com os separadores de dia e as linhas de passagem, o "Luma digitando…" e a
+ * caixa de escrever. A faixa sobre a caixa só aparece com outra pessoa atendendo ou com a Luma parada
  * por falha. Assumir e devolver não mostram toast: a linha de passagem diz e o leitor de tela ouve.
  * Abrir pela lista ou pelo endereço marca como lida na hora; a que a tela abre sozinha (adiarLida) só
  * na 1ª interação dentro dela.
@@ -426,7 +426,7 @@ export const Conversa = memo(function Conversa({
 
   /* ---------- a linha do tempo ---------- */
 
-  // Sem as mudanças de etapa ("A Nina moveu para…"): elas já estão na ficha, e na conversa repetiam o
+  // Sem as mudanças de etapa ("A Luma moveu para…"): elas já estão na ficha, e na conversa repetiam o
   // histórico e criavam dias sem nenhuma mensagem (rodada 2, A16). O separador de dia só sai nos dias
   // com uma mensagem ou uma passagem.
   const msgsDados = msgsL.dados;
@@ -524,14 +524,14 @@ export const Conversa = memo(function Conversa({
     abriuDialogo.current = null;
     void acoes.devolverParaNina(conversaId).then((r) => {
       if (recusa(r)) return;
-      anunciar(`A Nina voltou a atender ${primeiroNome(nomeLead)}.`);
+      anunciar(`A Luma voltou a atender ${primeiroNome(nomeLead)}.`);
       focarCampo();
     });
   };
 
   const devolver = () => {
     if (conversa.modo === "nina") return;
-    // Esperando por uma falha: a Nina pode parar de novo pelo mesmo motivo. Confirma antes.
+    // Esperando por uma falha: a Luma pode parar de novo pelo mesmo motivo. Confirma antes.
     if (estadoBastao === "espera" && conversa.motivo_humano && MOTIVOS_FALHA.includes(conversa.motivo_humano)) {
       abriuDialogo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setConfirmar(true);
@@ -542,7 +542,7 @@ export const Conversa = memo(function Conversa({
 
   const cancelarDevolver = () => {
     setConfirmar(false);
-    // O foco volta para quem abriu o diálogo (o lado da Nina no bastão); sem ele, para o campo.
+    // O foco volta para quem abriu o diálogo (o lado da Luma no bastão); sem ele, para o campo.
     const antes = abriuDialogo.current;
     abriuDialogo.current = null;
     if (antes) window.setTimeout(() => (antes.isConnected ? antes.focus() : focarCampo()), 0);
@@ -599,7 +599,7 @@ export const Conversa = memo(function Conversa({
         ? bloqueioAcao.tipo
         : null;
 
-  // A faixa só aparece em 2 casos: outra pessoa atendendo e a Nina parada por falha. Nos outros, nada
+  // A faixa só aparece em 2 casos: outra pessoa atendendo e a Luma parada por falha. Nos outros, nada
   // (a linha de passagem e o cabeçalho já dizem quem atende).
   let faixa: FaixaCaixa | null = null;
   const motivo = conversa.motivo_humano;
@@ -607,15 +607,15 @@ export const Conversa = memo(function Conversa({
     // Começa pelo motivo, curta: cabe numa linha e o motivo não some quando a passagem sai de vista.
     faixa = {
       tom: "falha",
-      texto: `${MOTIVO_CURTO[motivo]}: a Nina parou. Ao responder, você assume.`,
+      texto: `${MOTIVO_CURTO[motivo]}: a Luma parou. Ao responder, você assume.`,
     };
   } else if (estadoBastao === "humano" && !comigo) {
-    // Como no banco, responder sem assumir mantém quem já estava com a conversa (só a Nina, a
+    // Como no banco, responder sem assumir mantém quem já estava com a conversa (só a Luma, a
     // espera e o celular passam para quem envia). Para ficar com ela, é o "Assumir de…".
     faixa = { tom: "pessoa", texto: `${nomeResp} está atendendo. Se você enviar, a conversa continua com ${nomeResp}.` };
   }
 
-  // Sem a faixa, quem avisa que enviar troca de mãos é o texto da caixa vazia (com a Nina, esperando
+  // Sem a faixa, quem avisa que enviar troca de mãos é o texto da caixa vazia (com a Luma, esperando
   // sem falha e no celular). Com você, com outra pessoa e na falha, fica o texto padrão da caixa.
   // Quando o texto longo não cabe numa linha do campo (a coluna estreita, o celular), vai o curto,
   // que guarda o aviso: "Você assume ao enviar".
@@ -751,7 +751,7 @@ export const Conversa = memo(function Conversa({
       />,
     );
   }
-  // O "digitando" continua o grupo da Nina como uma mensagem dela: sem a bolinha se a última foi da Nina.
+  // O "digitando" continua o grupo da Luma como uma mensagem dela: sem a bolinha se a última foi da Luma.
   const digitandoAgrupado = chaveAnterior === "nina:";
 
   return (
@@ -876,7 +876,7 @@ export const Conversa = memo(function Conversa({
             </>
           )}
           {digitando && (
-            // Na mesma linha de uma mensagem da Nina: a bolinha dela à direita (ou só o espaço, quando
+            // Na mesma linha de uma mensagem da Luma: a bolinha dela à direita (ou só o espaço, quando
             // continua o grupo dela) e o balão com os 3 pontos. Sem o nome em cima.
             <div className={s.cvDigita} data-agrupada={digitandoAgrupado || undefined}>
               {digitandoAgrupado ? (
@@ -890,7 +890,7 @@ export const Conversa = memo(function Conversa({
                 <i aria-hidden="true" />
                 <i aria-hidden="true" />
                 <i aria-hidden="true" />
-                <span className={s.sr}>A Nina está digitando</span>
+                <span className={s.sr}>A Luma está digitando</span>
               </div>
             </div>
           )}
@@ -949,11 +949,11 @@ export const Conversa = memo(function Conversa({
             }}
           >
             <h2 id={idDialogoT} className={s.cvDialogoTitulo}>
-              Devolver para a Nina mesmo assim?
+              Devolver para a Luma mesmo assim?
             </h2>
             <p id={idDialogoD} className={s.cvDialogoTexto}>
               {(conversa.motivo_humano && AVISO_FALHA[conversa.motivo_humano]) ||
-                "A Nina pode parar de novo pelo mesmo motivo."}
+                "A Luma pode parar de novo pelo mesmo motivo."}
             </p>
             <div className={s.cvDialogoAcoes}>
               <Botao variante="discreto" onClick={cancelarDevolver}>

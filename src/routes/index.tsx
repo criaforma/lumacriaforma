@@ -7,7 +7,7 @@ import { redirecionarDaRaiz } from "./-sessao";
 // Supabase, o membro da conta (o Eu) e o onboarding da empresa (spec de ligar as telas ao banco,
 // 2.2). Roda só no navegador, onde a sessão está.
 export const Route = createFileRoute("/")({
-  head: () => metadadosNina("Nina", "Acesso à plataforma de atendimento Nina."),
+  head: () => metadadosNina("Luma", "Acesso à plataforma de atendimento Luma."),
   ssr: false,
   beforeLoad: ({ context }) => redirecionarDaRaiz(context.queryClient),
 });

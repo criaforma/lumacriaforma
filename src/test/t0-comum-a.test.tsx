@@ -710,7 +710,7 @@ const msg = (extra: Partial<MensagemDaLinha> = {}): MensagemDaLinha => ({
   ...extra,
 });
 
-const NINA: Situacao = { quem: "nina", texto: "Nina atendendo · Qualificado" };
+const NINA: Situacao = { quem: "nina", texto: "Luma atendendo · Qualificado" };
 
 describe("LinhaConversa", () => {
   it("nome, hora, prévia com quem mandou e os vistos, e a linha de situação", () => {
@@ -718,12 +718,12 @@ describe("LinhaConversa", () => {
     render(<LinhaConversa conversa={conversa()} contato={contato} ultima={msg()} situacao={NINA} aoAbrir={aoAbrir} agora={AGORA} />);
     const botao = screen.getByRole("button");
     expect(botao).toHaveAccessibleName(
-      "Marina Werneck, Clínica Aurora. Nina atendendo · Qualificado. Última: Nina: Posso te mandar a proposta?, lida, 11:32",
+      "Marina Werneck, Clínica Aurora. Luma atendendo · Qualificado. Última: Luma: Posso te mandar a proposta?, lida, 11:32",
     );
     expect(botao).toHaveTextContent("Marina Werneck");
     expect(botao).toHaveTextContent("11:32");
-    expect(botao).toHaveTextContent("Nina: Posso te mandar a proposta?");
-    expect(botao).toHaveTextContent("Nina atendendo · Qualificado");
+    expect(botao).toHaveTextContent("Luma: Posso te mandar a proposta?");
+    expect(botao).toHaveTextContent("Luma atendendo · Qualificado");
     expect(botao.querySelector("[data-status='lida']")).not.toBeNull();
     expect(screen.getByTestId("avatar-selo")).toHaveAttribute("data-selo", "nina");
     fireEvent.click(botao);
@@ -758,8 +758,8 @@ describe("LinhaConversa", () => {
       <LinhaConversa conversa={conversa({ aguardando_humano_desde: "2026-10-30T14:52:00Z" })} contato={contato} ultima={msg()} situacao={sit} aoAbrir={() => {}} agora={AGORA} />,
     );
     expect(screen.getByTestId("avatar-selo")).toHaveAttribute("data-selo", "aguardando");
-    expect(screen.getByRole("button")).toHaveTextContent("8 minA Nina pediu ajuda");
-    expect(screen.getByRole("button")).toHaveAccessibleName(/Aguardando alguém: a Nina decidiu passar, há 8 min\./);
+    expect(screen.getByRole("button")).toHaveTextContent("8 minA Luma pediu ajuda");
+    expect(screen.getByRole("button")).toHaveAccessibleName(/Aguardando alguém: a Luma decidiu passar, há 8 min\./);
     expect(container.querySelector("[data-longa]")).toBeNull();
     rerender(
       <LinhaConversa conversa={conversa({ aguardando_humano_desde: "2026-10-30T14:40:00Z" })} contato={contato} ultima={msg()} situacao={sit} aoAbrir={() => {}} agora={AGORA} />,
@@ -814,7 +814,7 @@ describe("LinhaConversa", () => {
     expect(screen.getByRole("button")).toHaveTextContent("Não enviada: Posso te mandar a proposta?");
   });
 
-  it("tipo da mensagem: ícone e resumo; 'Nina digitando…' quando ela escreve", () => {
+  it("tipo da mensagem: ícone e resumo; 'Luma digitando…' quando ela escreve", () => {
     const { rerender } = render(
       <LinhaConversa conversa={conversa()} contato={contato} ultima={msg({ origem: "lead", status: "recebida", tipo: "audio", texto: null, duracaoS: 9 })} situacao={NINA} aoAbrir={() => {}} agora={AGORA} />,
     );
@@ -823,7 +823,7 @@ describe("LinhaConversa", () => {
     rerender(
       <LinhaConversa conversa={conversa()} contato={contato} ultima={msg()} situacao={{ ...NINA, digitando: true }} aoAbrir={() => {}} agora={AGORA} />,
     );
-    expect(screen.getByRole("button")).toHaveTextContent("Nina digitando…");
+    expect(screen.getByRole("button")).toHaveTextContent("Luma digitando…");
   });
 
   it("resposta pela tela usa o nome de quem mandou; pelo celular, 'Celular:'", () => {
@@ -866,9 +866,9 @@ describe("LinhaConversa", () => {
     );
     expect(container.firstElementChild).toHaveAttribute("data-compacta");
     const botao = screen.getByRole("button");
-    expect(botao).not.toHaveTextContent("Nina atendendo");
-    expect(botao).toHaveTextContent("Nina: Posso te mandar a proposta?");
-    expect(botao).toHaveAccessibleName(/Nina atendendo · Qualificado\./);
+    expect(botao).not.toHaveTextContent("Luma atendendo");
+    expect(botao).toHaveTextContent("Luma: Posso te mandar a proposta?");
+    expect(botao).toHaveAccessibleName(/Luma atendendo · Qualificado\./);
     expect(screen.getByTestId("avatar-selo")).toHaveAttribute("data-selo", "nina");
   });
 
@@ -879,24 +879,24 @@ describe("LinhaConversa", () => {
     );
     const botao = screen.getByRole("button");
     expect(container.querySelector("[data-espera]")).toHaveTextContent("8 min");
-    expect(botao).not.toHaveTextContent("A Nina pediu ajuda");
-    expect(botao).toHaveAccessibleName(/Aguardando alguém: a Nina decidiu passar, há 8 min\./);
+    expect(botao).not.toHaveTextContent("A Luma pediu ajuda");
+    expect(botao).toHaveAccessibleName(/Aguardando alguém: a Luma decidiu passar, há 8 min\./);
   });
 
   it("o padrão (Chat) continua com a linha de situação", () => {
     const { container } = render(<LinhaConversa conversa={conversa()} contato={contato} ultima={msg()} situacao={NINA} aoAbrir={() => {}} agora={AGORA} />);
     expect(container.firstElementChild).not.toHaveAttribute("data-compacta");
-    expect(screen.getByRole("button")).toHaveTextContent("Nina atendendo · Qualificado");
+    expect(screen.getByRole("button")).toHaveTextContent("Luma atendendo · Qualificado");
   });
 });
 
 describe("situacaoDe e textos", () => {
   const etapa = { nome: "Qualificado", tipo: "aberta" as const };
 
-  it("Nina atendendo, com a etapa", () => {
+  it("Luma atendendo, com a etapa", () => {
     expect(situacaoDe({ modo: "nina", responsavel_id: null, aguardando_humano_desde: null, motivo_humano: null }, { etapa })).toMatchObject({
       quem: "nina",
-      texto: "Nina atendendo · Qualificado",
+      texto: "Luma atendendo · Qualificado",
     });
   });
 
@@ -920,19 +920,19 @@ describe("situacaoDe e textos", () => {
     });
   });
 
-  it("aguardando: pedido da Nina é sino; falha é o triângulo vermelho", () => {
+  it("aguardando: pedido da Luma é sino; falha é o triângulo vermelho", () => {
     const base = { modo: "humano" as const, responsavel_id: null, aguardando_humano_desde: AGORA };
-    expect(situacaoDe({ ...base, motivo_humano: "nina_passou" })).toMatchObject({ quem: "aguardando", texto: "A Nina pediu ajuda" });
+    expect(situacaoDe({ ...base, motivo_humano: "nina_passou" })).toMatchObject({ quem: "aguardando", texto: "A Luma pediu ajuda" });
     expect(situacaoDe({ ...base, motivo_humano: "chave_invalida" })).toMatchObject({ quem: "falha", texto: "Chave de IA inválida" });
   });
 
   it("Ganho e Perdido vêm antes de quem atende", () => {
     const nina = { modo: "nina" as const, responsavel_id: null, aguardando_humano_desde: null, motivo_humano: null };
-    expect(situacaoDe(nina, { etapa: { nome: "Ganho", tipo: "ganho" } })).toMatchObject({ texto: "Ganho · Nina atendendo", desfecho: "ganho" });
-    expect(situacaoDe(nina, { etapa: { nome: "Perdido", tipo: "perdido" } })).toMatchObject({ texto: "Perdido · Nina atendendo", desfecho: "perdido" });
+    expect(situacaoDe(nina, { etapa: { nome: "Ganho", tipo: "ganho" } })).toMatchObject({ texto: "Ganho · Luma atendendo", desfecho: "ganho" });
+    expect(situacaoDe(nina, { etapa: { nome: "Perdido", tipo: "perdido" } })).toMatchObject({ texto: "Perdido · Luma atendendo", desfecho: "perdido" });
   });
 
-  it("digitando só vale com a Nina", () => {
+  it("digitando só vale com a Luma", () => {
     const humano = { modo: "humano" as const, responsavel_id: "r", aguardando_humano_desde: null, motivo_humano: null };
     expect(situacaoDe(humano, { digitando: true }).digitando).toBe(false);
   });

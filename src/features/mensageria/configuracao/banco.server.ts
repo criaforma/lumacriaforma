@@ -70,7 +70,7 @@ export async function desativarConexao(id: string): Promise<void> {
 }
 
 /**
- * As bolhas da Nina que iam sair pela conexão desligada viram canceladas (decisão 11 das lacunas):
+ * As bolhas da Luma que iam sair pela conexão desligada viram canceladas (decisão 11 das lacunas):
  * cancelada não dispara o gatilho do envio que falhou, e nada vai para "Precisam de você". Só as
  * que estão na fila; 0 linhas não é falha (a fila podia estar vazia).
  */
@@ -340,7 +340,7 @@ export async function gravarVoz(voz: VozEscolhida): Promise<VozEscolhida | null>
   return anterior;
 }
 
-/** Grava quando a Nina responde em áudio e devolve o modo de antes (melhor esforço). */
+/** Grava quando a Luma responde em áudio e devolve o modo de antes (melhor esforço). */
 export async function gravarModoVoz(modo: ModoVoz): Promise<ModoVoz | null> {
   let anterior: ModoVoz | null = null;
   try {

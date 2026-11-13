@@ -10,7 +10,7 @@ import { TelaContatos, validarBuscaContatos } from "@/features/plataforma/contat
 // voltar do navegador levar do perfil de volta à tabela; só quando a tela sai sozinha (id que não
 // existe, contato apagado) ela pede `substituir`, e o endereço troca sem criar passo.
 export const Route = createFileRoute("/app/contatos")({
-  head: () => metadadosNina("Contatos", "Consulte os contatos atendidos pela Nina."),
+  head: () => metadadosNina("Contatos", "Consulte os contatos atendidos pela Luma."),
   validateSearch: validarBuscaContatos,
   component: PaginaContatos,
   // 1ª visita, com o código da área ainda baixando: o esqueleto dela no lugar da área anterior.

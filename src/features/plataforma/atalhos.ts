@@ -4,8 +4,8 @@ import { areaVisivelPara, type AreaId } from "./areas";
 import type { PapelMembro } from "./exemplo/tipos";
 import { curto, minusc, semPontoFinal } from "./texto";
 
-// "Fale com a Nina" nesta onda (spec, decisão 4): as sugestões do F (NINA_SUGESTOES) viram atalhos.
-// Cada uma leva a Nina a responder com uma frase fixa e um botão que abre a área certa. Sem IA e sem
+// "Fale com a Luma" nesta onda (spec, decisão 4): as sugestões do F (NINA_SUGESTOES) viram atalhos.
+// Cada uma leva a Luma a responder com uma frase fixa e um botão que abre a área certa. Sem IA e sem
 // campo de texto livre. A única parte variável é o tom de voz, que vem da resposta do onboarding.
 // As respostas dizem onde fica cada coisa, sem prometer o que a tela não faz: não há pausa na
 // Configuração. Os leads de exemplo ficam no Chat e no Kanban, e os números do atendimento, no Dashboard.

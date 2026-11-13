@@ -84,7 +84,7 @@ export const TEMPOS_CONVERSA = { mira: 60, voo: 860, abre: 660, fecha: 520 } as 
 /** espera: o símbolo voa até o avatar · abrindo: o chat abre dele · fechando: recolhe antes do preparo. */
 type FaseChat = "espera" | "abrindo" | "aberto" | "fechando";
 
-const ERRO_VAZIO = "Escreva uma resposta. A Nina precisa dela para atender.";
+const ERRO_VAZIO = "Escreva uma resposta. A Luma precisa dela para atender.";
 
 /**
  * O mesmo limite de `estado.ts` (LIMITE_RESPOSTA) e do banco (contexto_salvar, 2.000 letras por
@@ -127,7 +127,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
   const { estado, responder: gravar, definirRespostas, confirmarContexto } = useOnboarding();
   const dados = useDadosOnboarding();
   const respostas = estado.conversa.respostas;
-  // "Pode montar" grava o Contexto no banco antes de a Nina partir (contexto_salvar, origem onboarding)
+  // "Pode montar" grava o Contexto no banco antes de a Luma partir (contexto_salvar, origem onboarding)
   const [gravando, setGravando] = useState(false);
   const [erroMontar, setErroMontar] = useState<string | null>(null);
   const t = useTemporizadores();
@@ -177,7 +177,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
     [t],
   );
 
-  // entrarConversa do F: retoma das respostas gravadas (ou abre com a INTRO) e a Nina segue falando.
+  // entrarConversa do F: retoma das respostas gravadas (ou abre com a INTRO) e a Luma segue falando.
   const entrarConversa = useCallback(() => {
     const r = retomarConversa(lerEstadoOnboarding().conversa.respostas);
     seq.current = r.mensagens.length;
@@ -296,7 +296,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
     }
   };
 
-  // montar do F: confirma o Contexto, o chat se recolhe no avatar e a Nina parte, carregando, para o preparo.
+  // montar do F: confirma o Contexto, o chat se recolhe no avatar e a Luma parte, carregando, para o preparo.
   const saindo = useRef(false);
   const montar = async () => {
     if (!fim || chat === "fechando" || saindo.current) return;
@@ -326,7 +326,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
     const limpas = {} as RespostasGravadas;
     for (const p of ROTEIRO) limpas[p.campo] = atuais[p.campo]!.trim();
     definirRespostas(limpas satisfies Respostas);
-    // grava antes de seguir: sem o Contexto no banco, a Nina não teria o que usar
+    // grava antes de seguir: sem o Contexto no banco, a Luma não teria o que usar
     setGravando(true);
     const r = await dados.salvarContexto(limpas);
     setGravando(false);
@@ -364,7 +364,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
   const ultimoValor = ultimo ? respostas[ultimo] : "";
   const ultimaPergunta = ultimo ? ROTEIRO.find((p) => p.campo === ultimo) : undefined;
   // Como no WhatsApp: as mensagens seguidas do mesmo autor formam um grupo, e só o primeiro
-  // balão do grupo tem a pontinha (data-turno). O resumo conta como fala da Nina.
+  // balão do grupo tem a pontinha (data-turno). O resumo conta como fala da Luma.
   let anterior: Mensagem["de"] | null = null;
   const mensagens = msgs.map((m) => {
     const daNina = m.de !== "eu";
@@ -376,7 +376,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
   return (
     <section className={s.pagina} data-identidade="subido" data-etapa="conversa" aria-labelledby="t4-titulo">
       <h1 id="t4-titulo" className={s.sr} tabIndex={-1}>
-        Conversa com a Nina
+        Conversa com a Luma
       </h1>
       <div className={s.grade}>
         {/* O painel vem antes do chat no DOM: no celular ele fica em cima, e a ordem do Tab segue a
@@ -448,7 +448,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
               <NinaSimbolo decorativo tamanho={40} estado={digitando ? "fala" : "acordada"} digitando={digitando} />
             </span>
             <div className={s.id}>
-              <h2>Nina</h2>
+              <h2>Luma</h2>
               <p className={s.estado} data-ativo={digitando || undefined}>
                 {digitando ? "digitando…" : fim ? "pronta para montar" : "online"}
               </p>
@@ -459,7 +459,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
           </header>
 
           <div className={s.rolo}>
-            <div className={s.lista} role="log" aria-live="polite" aria-label="Conversa com a Nina">
+            <div className={s.lista} role="log" aria-live="polite" aria-label="Conversa com a Luma">
               {mensagens.map((m) => (
                 <div key={m.id} className={s.msg} data-de={m.de} data-turno={m.novoTurno || undefined}>
                   {m.de === "resumo" ? (
@@ -517,7 +517,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
                     </div>
                   ) : (
                     <p className={`${s.bolha} ${s.texto}`}>
-                      <span className={s.sr}>{m.daNina ? "Nina: " : "Você: "}</span>
+                      <span className={s.sr}>{m.daNina ? "Luma: " : "Você: "}</span>
                       {m.texto}
                     </p>
                   )}
@@ -535,7 +535,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
                       <i />
                       <i />
                     </span>
-                    <span className={s.sr}>A Nina está digitando</span>
+                    <span className={s.sr}>A Luma está digitando</span>
                   </div>
                 </div>
               )}
@@ -566,7 +566,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
             ) : (
               <div className={s.compositor}>
                 <label htmlFor={ID_ENTRADA_CHAT} className={s.sr}>
-                  Sua resposta para a Nina
+                  Sua resposta para a Luma
                 </label>
                 <input
                   id={ID_ENTRADA_CHAT}
@@ -575,7 +575,7 @@ export function EtapaConversa({ avancar }: PropsEtapa) {
                   value={rascunho}
                   onChange={(ev) => setRascunho(ev.target.value)}
                   onKeyDown={teclaChat}
-                  placeholder={falando ? "A Nina está escrevendo…" : "Escreva sua resposta e aperte Enter"}
+                  placeholder={falando ? "A Luma está escrevendo…" : "Escreva sua resposta e aperte Enter"}
                   maxLength={LIMITE_RESPOSTA_CHAT}
                   autoComplete="off"
                 />

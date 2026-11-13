@@ -3,7 +3,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 
 // /app sozinho abre a primeira área do menu.
 export const Route = createFileRoute("/app/")({
-  head: () => metadadosNina("Plataforma", "Acesse suas conversas e o atendimento da Nina."),
+  head: () => metadadosNina("Plataforma", "Acesse suas conversas e o atendimento da Luma."),
   beforeLoad: () => {
     throw redirect({ to: "/app/chat", replace: true });
   },

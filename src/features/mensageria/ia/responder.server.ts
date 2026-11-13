@@ -1,4 +1,4 @@
-// Resposta da Nina numa rodada (tarefa F2 da spec da mensageria). O ciclo do worker chama esta
+// Resposta da Luma numa rodada (tarefa F2 da spec da mensageria). O ciclo do worker chama esta
 // função para cada rodada que pegar_rodadas devolver. Ela termina a rodada sempre por
 // concluir_rodada ou falhar_rodada e grava uma linha de custo por passo em ia_chamadas, mesmo
 // quando a rodada falha. Se lançar erro, o ciclo marca a rodada como falha passageira.
@@ -9,18 +9,18 @@
 // seguinte, em vez de ficar presa em "rodando"; o custo dos passos que já terminaram é gravado
 // do mesmo jeito. O passo que estava em andamento no abort não grava linha de custo: o AI SDK
 // não devolve uso de pedido abortado, e o provedor pode ter cobrado a entrada dele (limite
-// conhecido). Se a Nina já passou para humano antes do abort, a rodada é concluída sem bolhas
+// conhecido). Se a Luma já passou para humano antes do abort, a rodada é concluída sem bolhas
 // (a conversa já está com a equipe; falhar_rodada não faria nada nela). Isso vale também quando o
 // abort chega com a ferramenta passar_para_humano em execução: a rodada espera as ferramentas que
 // já começaram a gravar no passo interrompido e as põe na auditoria (rodadas.ferramentas).
 // Nada do lead, da resposta nem da chave vai para log ou para o texto de um erro.
-// Modo fala (docs/spec-voz-uso.md, C1): quando a Nina responde em áudio (deveFalar), as
+// Modo fala (docs/spec-voz-uso.md, C1): quando a Luma responde em áudio (deveFalar), as
 // instruções ganham o bloco de fala, "responder" recebe { fala, textos? } e a IA cede 6 s do
 // prazo (se ainda sobrarem 10 s). A fala vira um áudio no bucket midias (<conversa>/<id>) e o
 // concluir_rodada recebe o item de áudio seguido dos textos. Se a fala ou a gravação falhar, a
 // resposta vai em texto na hora (bolhasSemFala), sem nova tentativa.
 // Áudio sem transcrição (docs/spec-lacunas-mensageria.md, decisão 1): com algo para ler junto, a
-// rodada segue normal (o histórico marca "[áudio sem transcrição]"). Só áudio: a Nina pede em
+// rodada segue normal (o histórico marca "[áudio sem transcrição]"). Só áudio: a Luma pede em
 // texto para o lead escrever (bolha fixa, sem o modelo, nunca no modo fala); se a rodada anterior
 // dela já pediu e o lead mandou áudio de novo depois de a bolha do pedido sair (decisão 9), sem
 // escrever, a conversa vai para a equipe. Áudio ainda pendente (a cópia ou a transcrição vai ser tentada de novo) não é áudio sem
@@ -191,7 +191,7 @@ function audioPendente(e: Entrada): boolean {
 }
 
 /**
- * A rodada não tem nada que a Nina consiga ler: tem áudio sem transcrição e o resto é só texto
+ * A rodada não tem nada que a Luma consiga ler: tem áudio sem transcrição e o resto é só texto
  * vazio. Imagem, documento, texto ou áudio transcrito junto = segue normal.
  */
 function soAudioSemTranscricao(entradas: Entrada[]): boolean {
@@ -208,7 +208,7 @@ const LIMITE_TEXTOS_DEPOIS = 50;
 
 /** O que fazer com a rodada que é só áudio sem transcrição. */
 type DepoisDoPedido =
-  /** a Nina não pediu, ou o pedido não vale mais: pede em texto */
+  /** a Luma não pediu, ou o pedido não vale mais: pede em texto */
   | "pedir"
   /** pediu, e o lead mandou áudio de novo depois de a bolha do pedido sair: vai para a equipe */
   | "insistiu"
@@ -232,8 +232,8 @@ function rodadaDaBolha(ferramentas: unknown, rodadaId: string): string | null {
 }
 
 /**
- * Olha a última rodada concluída da Nina nesta conversa. O pedido (pedir_texto) só vale se veio
- * depois da última devolução para a Nina (devolvida_em, que também zera as tentativas no
+ * Olha a última rodada concluída da Luma nesta conversa. O pedido (pedir_texto) só vale se veio
+ * depois da última devolução para a Luma (devolvida_em, que também zera as tentativas no
  * pegar_rodadas), se a bolha dele existe, não foi cancelada nem falhou, e se o lead não mandou
  * texto depois. "Depois" do texto é pelo criado_em da rodada: as entradas que chegaram depois de
  * a rodada ser criada não são dela (pegar_rodadas liga as soltas na criação). Insistir é mandar
@@ -518,7 +518,7 @@ async function registrarCusto(rodadaId: string, chave: ChaveIA, passos: Passo[])
 // Fim da rodada
 // ---------------------------------------------------------------------------
 
-/** O áudio da Nina, no formato do item de áudio do concluir_rodada (migration 0014). */
+/** O áudio da Luma, no formato do item de áudio do concluir_rodada (migration 0014). */
 export type RespostaAudio = {
   tipo: "audio";
   id: string;
@@ -693,7 +693,7 @@ export async function responderRodada(rodada: Rodada, opcoes: OpcoesRodada = {})
   }
   const chave = lida.chave;
 
-  // 2. Só áudio sem transcrição: a Nina pede em texto para o lead escrever (a lida e o
+  // 2. Só áudio sem transcrição: a Luma pede em texto para o lead escrever (a lida e o
   // "digitando" como numa resposta normal, sem o modelo e sem custo de IA). Se ela já pediu na
   // rodada anterior e o lead mandou áudio de novo depois do pedido, sem escrever, vai para a
   // equipe (sem "digitando"). Áudio que chegou antes de a bolha do pedido sair não é insistência:

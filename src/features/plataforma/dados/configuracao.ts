@@ -164,14 +164,14 @@ export interface AcoesConfiguracao {
   trocarModelo(finalidade: FinalidadeIA, modelo: string): Promise<ResultadoConfiguracao<{ modelo: string }>>;
   /** Só a chave de áudio: sem ela, a transcrição volta a usar a do cérebro (quando ela transcreve). */
   removerChaveAudio(): Promise<ResultadoConfiguracao>;
-  /** A chave da voz (ElevenLabs): sem ela, a Nina fica sem voz. */
+  /** A chave da voz (ElevenLabs): sem ela, a Luma fica sem voz. */
   removerChaveVoz(): Promise<ResultadoConfiguracao>;
   salvarRitmo(espera: number, teto: number): Promise<ResultadoConfiguracao<{ espera: number; teto: number }>>;
   /** As vozes da conta da chave guardada e a escolhida hoje (spec-voz-uso, C3). Não grava nem relê nada. */
   listarVozes(): Promise<ResultadoListaVozes>;
   /** Grava a voz (o servidor confere na ElevenLabs e guarda o nome que veio de lá). */
   escolherVoz(vozId: string): Promise<ResultadoConfiguracao<{ voz: VozEscolhida }>>;
-  /** Quando a Nina responde em áudio. */
+  /** Quando a Luma responde em áudio. */
   salvarModoVoz(modo: ModoVoz): Promise<ResultadoConfiguracao<{ modo: ModoVoz }>>;
   /**
    * Usa a chave da ElevenLabs do outro cartão também neste (`para`: a voz copia da escuta, e a escuta

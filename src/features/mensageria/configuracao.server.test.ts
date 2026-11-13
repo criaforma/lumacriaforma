@@ -931,7 +931,7 @@ describe("salvarChaveIA", () => {
       expect(voz).toEqual({
         ok: false,
         erro: "provedor_nao_permitido",
-        mensagem: "A voz da Nina usa uma chave da ElevenLabs.",
+        mensagem: "A voz da Luma usa uma chave da ElevenLabs.",
       });
       expect(chamadas).toHaveLength(0);
       expect(dubles.gravarChaveIA).not.toHaveBeenCalled();

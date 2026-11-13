@@ -1,5 +1,5 @@
 export function metadadosNina(titulo: string, descricao: string) {
-  const title = `${titulo} | Nina`;
+  const title = `${titulo} | Luma`;
   return { meta: [
     { title },
     { name: "description", content: descricao },

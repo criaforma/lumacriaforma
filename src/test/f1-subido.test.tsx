@@ -66,9 +66,9 @@ describe("tokens Subido", () => {
 
   it("declara as cores, a fonte do Google Fonts e a ponte de movimento que os componentes leem", () => {
     for (const token of [
-      "--sb-azul: #0b91f8",
-      "--sb-navy: #0e1531",
-      "--sb-canvas: #f5f7fa",
+      "--sb-azul: #f47757",
+      "--sb-navy: #30243b",
+      "--sb-canvas: #f7f2ea",
       "--sb-fonte: 'Poppins'",
       "--sb-fonte-mono: 'Geist Mono'",
       "--app-t-state:",
@@ -87,7 +87,7 @@ describe("componentes Subido", () => {
   it("cx junta classes e iniciais deriva do nome", () => {
     expect(cx("a", false, undefined, "b")).toBe("a b");
     expect(iniciais("Ana Ribeiro")).toBe("AR");
-    expect(iniciais("Nina")).toBe("NI");
+    expect(iniciais("Luma")).toBe("LU");
     expect(iniciais("")).toBe("?");
   });
 
@@ -191,7 +191,7 @@ describe("componentes Subido", () => {
           id="t"
           titulo="Conecte o WhatsApp"
           meta="Passo 1 de 3"
-          apoio="Escolha como a Nina recebe as mensagens."
+          apoio="Escolha como a Luma recebe as mensagens."
           passo={{ numero: 1, estado: "atual" }}
           acao={<Botao tamanho="compacto">Começar</Botao>}
         />

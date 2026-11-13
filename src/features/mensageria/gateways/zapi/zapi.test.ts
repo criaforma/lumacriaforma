@@ -463,7 +463,7 @@ describe("enviar", () => {
       corpo: { document: "https://s/d", fileName: "proposta.pdf" },
     });
   });
-  it("áudio da Nina com texto no pedido: send-audio, sem legenda", async () => {
+  it("áudio da Luma com texto no pedido: send-audio, sem legenda", async () => {
     const f = falso();
     const destino = [{ tipo: "telefone" as const, valor: "5544999999999" }];
     await a.enviar(

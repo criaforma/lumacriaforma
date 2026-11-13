@@ -11,12 +11,12 @@ import type { AvisoVoz } from "./leitura";
 
 /** O aviso do cartão Voz: por que a resposta sai em texto (spec-voz-uso, C3). */
 export const TEXTO_AVISO_VOZ: Record<AvisoVoz, string> = {
-  sem_credito: "Sem crédito na ElevenLabs. A Nina está respondendo em texto até a conta ser recarregada.",
-  invalida: "Chave inválida. A Nina está respondendo em texto: troque a chave da ElevenLabs.",
+  sem_credito: "Sem crédito na ElevenLabs. A Luma está respondendo em texto até a conta ser recarregada.",
+  invalida: "Chave inválida. A Luma está respondendo em texto: troque a chave da ElevenLabs.",
   sem_permissao:
-    "Chave inválida: falta um acesso. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices; depois, troque a chave aqui. Até lá, a Nina responde em texto.",
-  voz_nao_encontrada: "A voz escolhida não existe mais na conta. Escolha outra; até lá, a Nina responde em texto.",
-  sem_voz: "Escolha a voz da Nina. Sem voz, ela responde em texto.",
+    "Chave inválida: falta um acesso. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices; depois, troque a chave aqui. Até lá, a Luma responde em texto.",
+  voz_nao_encontrada: "A voz escolhida não existe mais na conta. Escolha outra; até lá, a Luma responde em texto.",
+  sem_voz: "Escolha a voz da Luma. Sem voz, ela responde em texto.",
 };
 
 /** As 3 opções do grupo "Responder em áudio", na ordem da tela. */
@@ -28,7 +28,7 @@ export const OPCOES_MODO_VOZ: readonly { modo: ModoVoz; rotulo: string }[] = [
 
 /**
  * O conserto lido pelo celular de outro número (spec-qr-whatsapp, seção 8, decisão 4). A frase é
- * neutra porque o mesmo código fica gravado quando o desconectar falha: dizer "a Nina desconectou"
+ * neutra porque o mesmo código fica gravado quando o desconectar falha: dizer "a Luma desconectou"
  * seria falso nesse caso. A frase exata (desconectou ou não) só vem na `mensagem` do servidor.
  */
 const NUMERO_DIFERENTE =
@@ -66,7 +66,7 @@ export function textoErroConexao(codigo: string | null | undefined, gateway: Gat
     case "tempo_esgotado":
       return `A ${curto} demorou demais para responder. Tente conferir de novo em instantes.`;
     case "nao_suportado":
-      return `A ${curto} respondeu de um jeito que a Nina não reconhece. Cole os dados de novo.`;
+      return `A ${curto} respondeu de um jeito que a Luma não reconhece. Cole os dados de novo.`;
     case "numero_diferente":
       return NUMERO_DIFERENTE;
     default:
@@ -134,7 +134,7 @@ export function textoFalhaAcao(erro: string, mensagem?: string | undefined): str
     case "tempo_esgotado":
       return "Demorou demais para responder. Tente de novo em instantes.";
     case "nao_suportado":
-      return "O gateway respondeu de um jeito que a Nina não reconhece.";
+      return "O gateway respondeu de um jeito que a Luma não reconhece.";
     case "numero_diferente":
       return NUMERO_DIFERENTE;
     case "chave_invalida":

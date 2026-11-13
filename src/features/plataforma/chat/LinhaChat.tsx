@@ -119,7 +119,7 @@ type Props = {
   ultima: Mensagem | null;
   /** Quem mandou a última pela tela ("Você", "Rafael"): vira o "Rafael: " da prévia. */
   autorUltima?: string | undefined;
-  /** A Nina está escrevendo: a prévia vira "Nina digitando…". */
+  /** A Luma está escrevendo: a prévia vira "Luma digitando…". */
   digitando: boolean;
   /** Quem assumiu a conversa (para o "Com Rafael" do nome acessível). */
   responsavel: { id: string; nome: string } | null;
@@ -175,7 +175,7 @@ export function LinhaChat({
     : ultima.origem === "lead"
       ? ""
       : ultima.origem === "nina"
-        ? "Nina: "
+        ? "Luma: "
         : ultima.origem === "humano_celular"
           ? "Celular: "
           : `${autorUltima?.trim() || "Equipe"}: `;
@@ -184,7 +184,7 @@ export function LinhaChat({
   if (previaBusca) {
     prev = previaBusca.texto;
   } else if (situacao.digitando) {
-    prev = "Nina digitando…";
+    prev = "Luma digitando…";
     tomPrev = "digita";
   } else if (ultima && saida && ultima.status === "falhou") {
     prev = `Não enviada: ${resumoMensagem(ultima)}`;

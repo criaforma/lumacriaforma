@@ -89,7 +89,7 @@ export interface DadosCard {
   /** O tipo da última mensagem, quando não é texto (o ícone antes da prévia). */
   tipoUltima: TipoMensagem | "apagada" | null;
   naoLidas: number;
-  /** A Nina trocou mensagem nos últimos 5 min ou está digitando: o anel azul. */
+  /** A Luma trocou mensagem nos últimos 5 min ou está digitando: o anel azul. */
   ativo: boolean;
   digitando: boolean;
   /** 0 = não esfriou; 1 a 3 a cada 24 h sem o lead responder. */
@@ -103,12 +103,12 @@ function primeiroNome(nome: string): string {
   return nome.trim().split(/\s+/)[0] ?? nome;
 }
 
-/** O que o card precisa além da linha do quadro: as etapas, a equipe, quem olha e onde a Nina trabalha agora. */
+/** O que o card precisa além da linha do quadro: as etapas, a equipe, quem olha e onde a Luma trabalha agora. */
 export interface ContextoCard {
   etapas: readonly Etapa[];
   membros: readonly Pick<Membro, "id" | "nome">[];
   euId: string;
-  /** As conversas em que a Nina está trabalhando agora (as rodadas rodando; no exemplo, "digitando"). */
+  /** As conversas em que a Luma está trabalhando agora (as rodadas rodando; no exemplo, "digitando"). */
   trabalhando: readonly string[];
 }
 
@@ -150,10 +150,10 @@ export function montarCard(ctx: ContextoCard, linha: LinhaQuadro, agora: number)
   else if (etapa?.tipo === "perdido") situacao = etapa.nome;
   else if (esperando)
     situacao = `Esperando a equipe há ${esperaLonga(esperaS ?? 0)}${motivo ? ` (${selo === "falha" ? "falha: " : ""}${MOTIVO_LONGO[motivo]})` : ""}`;
-  else if (digitando) situacao = "Nina digitando…";
-  else if (ativo) situacao = "Nina conversando agora";
+  else if (digitando) situacao = "Luma digitando…";
+  else if (ativo) situacao = "Luma conversando agora";
   else if (frio > 0) situacao = `Lead sem responder ${tempoRelativo(conversa.ultima_do_lead_em ?? momento ?? agora, agora)}`;
-  else if (selo === "nina") situacao = "Nina atendendo";
+  else if (selo === "nina") situacao = "Luma atendendo";
   else if (selo === "celular") situacao = "Respondida pelo celular da empresa";
   else situacao = conversa.responsavel_id === estado.eu.id ? "Com você" : `Com ${primeiroNome(responsavel?.nome ?? "a equipe")}`;
 
@@ -222,7 +222,7 @@ function IconeTipo({ tipo }: { tipo: DadosCard["tipoUltima"] }) {
   }
 }
 
-/** "A Nina pode mover para cá": o símbolo da Nina só em contorno (o cheio fica para "quem atende"). */
+/** "A Luma pode mover para cá": o símbolo da Luma só em contorno (o cheio fica para "quem atende"). */
 export function IconeNinaContorno({ className }: { className?: string | undefined }) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth={1.8}>
@@ -235,7 +235,7 @@ export function IconeNinaContorno({ className }: { className?: string | undefine
 /* ---------- o card ---------- */
 
 export interface DecisaoCard {
-  /** O nome da etapa para onde a Nina vai levar o lead. */
+  /** O nome da etapa para onde a Luma vai levar o lead. */
   paraNome: string;
   motivo: string;
   /** Quanto tempo a equipe tem para vetar (a barra esvazia). */
@@ -257,7 +257,7 @@ type Props = {
   dados: DadosCard;
   /** Ganho e Perdido: a mesma linha, menor. */
   compacto?: boolean | undefined;
-  /** Quem moveu por último ("A Nina moveu para cá às 14:46"): só no rótulo do leitor de tela. O card
+  /** Quem moveu por último ("A Luma moveu para cá às 14:46"): só no rótulo do leitor de tela. O card
       visível fica em 2 linhas (rodada 2); o resto está no histórico da gaveta e no "Desde que você saiu". */
   rastro?: string | null | undefined;
   decisao?: DecisaoCard | null | undefined;
@@ -266,7 +266,7 @@ type Props = {
   aoAlternarMenu: () => void;
   opcoes: readonly OpcaoMover[];
   aoMover: (etapaId: string) => void;
-  /** A Nina acabou de mover: o "Desfazer" fica no menu por 10 s. */
+  /** A Luma acabou de mover: o "Desfazer" fica no menu por 10 s. */
   desfazerPara?: string | null | undefined;
   aoDesfazer?: (() => void) | undefined;
   aoAbrir: () => void;
@@ -277,7 +277,7 @@ type Props = {
   arrastando?: boolean | undefined;
   /** Destaque do pouso (acabou de chegar à coluna). */
   pousou?: boolean | undefined;
-  /** O card está voando nas mãos da Nina: o símbolo dela no canto. */
+  /** O card está voando nas mãos da Luma: o símbolo dela no canto. */
   voando?: boolean | undefined;
   /** O mouse parou no card ou saiu dele (a prévia flutuante da conversa). */
   aoEntrar?: (() => void) | undefined;
@@ -310,7 +310,7 @@ export function Card({
   const esperando = d.esperaS !== null;
 
   // Ao abrir o menu, o foco vai para o "Desfazer" (se houver) ou para a primeira etapa possível. O menu
-  // inteiro rola para a vista (no celular ele abre perto da dobra, embaixo da barra e do botão da Nina).
+  // inteiro rola para a vista (no celular ele abre perto da dobra, embaixo da barra e do botão da Luma).
   useEffect(() => {
     if (!menuAberto) return;
     const menu = menuRef.current;
@@ -393,7 +393,7 @@ export function Card({
             </span>
             <ArrowRight className={s.kcDecSeta} aria-hidden="true" strokeWidth={2.2} />
             <span className={s.kcDecEtapa}>
-              <span className={s.kcSr}>A Nina vai mover {d.nome} para </span>
+              <span className={s.kcSr}>A Luma vai mover {d.nome} para </span>
               {decisao.paraNome}
             </span>
           </p>

@@ -9,7 +9,7 @@ import { validarBuscaKanban } from "@/features/plataforma/kanban/endereco";
 // vem do arquivo pequeno (endereco.ts), e não do índice da pasta, para a tela não ir junto com a parte da
 // rota que fica fora da divisão do código.
 export const Route = createFileRoute("/app/kanban")({
-  head: () => metadadosNina("Pipeline", "Acompanhe os contatos nas etapas de atendimento da Nina."),
+  head: () => metadadosNina("Pipeline", "Acompanhe os contatos nas etapas de atendimento da Luma."),
   validateSearch: validarBuscaKanban,
   component: PaginaKanban,
   // 1ª visita, com o código da área ainda baixando: o esqueleto dela no lugar da área anterior.

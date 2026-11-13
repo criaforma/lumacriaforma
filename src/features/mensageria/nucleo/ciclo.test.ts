@@ -271,11 +271,11 @@ describe("rodarCiclo", () => {
     expect(m.falharEnvio).not.toHaveBeenCalled();
   });
 
-  // Regressão do áudio da Nina sem legenda: o concluir_rodada (0014) grava o áudio dela com
+  // Regressão do áudio da Luma sem legenda: o concluir_rodada (0014) grava o áudio dela com
   // texto nulo (a fala fica em transcricao) e o pedido só leva texto quando m.texto existe. A
   // Zernio manda o texto do pedido em "message" junto da nota de voz: se o texto chegasse aqui,
   // o lead receberia a legenda.
-  it("áudio da Nina (texto nulo, fala na transcrição) sai sem texto no pedido", async () => {
+  it("áudio da Luma (texto nulo, fala na transcrição) sai sem texto no pedido", async () => {
     m.pegarEnvios.mockResolvedValueOnce([
       mensagem(1, {
         tipo: "audio",

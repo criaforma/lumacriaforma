@@ -516,7 +516,7 @@ function TelaPronta() {
     // com a seção aberta, volta ao mapa (sem passagem) e abre o balão sobre a peça
     if (secao) voltar({ semFoco: true, semVoo: true });
     setEnsinar({ origem });
-    setAnuncio("Ensinar algo novo: escreva e a Nina descobre o campo.");
+    setAnuncio("Ensinar algo novo: escreva e a Luma descobre o campo.");
   };
 
   const alternarHistorico = () => {
@@ -636,7 +636,7 @@ function TelaPronta() {
               <svg className={s.legTr} viewBox="0 0 26 8">
                 <path className={s.tOn} d="M2 4H24" />
               </svg>
-              A Nina sabe
+              A Luma sabe
             </span>
             <span className={s.leg}>
               <svg className={s.legTr} viewBox="0 0 26 8">

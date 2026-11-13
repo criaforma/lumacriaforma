@@ -106,7 +106,7 @@ describe("GavetaLead", () => {
 
     const g = gaveta("Fernando Castro");
     expect(within(g).getByRole("heading", { name: "Fernando Castro" })).toBeInTheDocument();
-    expect(within(g).getByRole("heading", { name: "O que a Nina descobriu" })).toBeInTheDocument();
+    expect(within(g).getByRole("heading", { name: "O que a Luma descobriu" })).toBeInTheDocument();
     expect(within(g).getByRole("button", { name: "Etapa do lead: Em qualificação" })).toBeInTheDocument();
     expect(within(g).getByRole("heading", { name: "Histórico de etapas" })).toBeInTheDocument();
     expect(within(g).getByRole("log", { name: "Mensagens com Fernando Castro" })).toBeInTheDocument();
@@ -133,7 +133,7 @@ describe("GavetaLead", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("mandar mensagem tira a Nina: a conversa vem para você e a tela avisa", async () => {
+  it("mandar mensagem tira a Luma: a conversa vem para você e a tela avisa", async () => {
     render(
       <Montar>
         <ComGaveta contatoId={idContato("fernando")} />
@@ -141,7 +141,7 @@ describe("GavetaLead", () => {
     );
     abrir();
     const g = gaveta("Fernando Castro");
-    // Com a Nina, o aviso fica no texto do campo, não numa faixa (a regra do Chat da rodada 2).
+    // Com a Luma, o aviso fica no texto do campo, não numa faixa (a regra do Chat da rodada 2).
     expect(within(g).queryByText(/Ao enviar, você assume/)).not.toBeInTheDocument();
 
     const campo = campoDe(g, "Fernando");
@@ -152,7 +152,7 @@ describe("GavetaLead", () => {
     // As ações da camada de dados são assíncronas: o aviso vem quando o envio volta.
     const aviso = (await within(g).findByText("Você assumiu a conversa.")).closest('[role="status"]');
     expect(aviso).not.toBeNull();
-    expect(aviso).toHaveTextContent("A Nina parou de responder este lead.");
+    expect(aviso).toHaveTextContent("A Luma parou de responder este lead.");
     expect(within(g).getByRole("log")).toHaveTextContent("Oi, Fernando! Aqui é da equipe.");
     // Quem atende já está no bastão: o texto de estado não repete, e fica com a empresa e a etapa.
     expect(within(topoDaConversa(g)).queryByText("Você está atendendo")).not.toBeInTheDocument();
@@ -162,8 +162,8 @@ describe("GavetaLead", () => {
     // Com você, a caixa volta ao texto padrão.
     expect(campo).toHaveAttribute("placeholder", "Escreva para Fernando");
 
-    // Devolver pelo aviso: a Nina volta e o aviso some.
-    fireEvent.click(within(aviso as HTMLElement).getByRole("button", { name: "Devolver para a Nina" }));
+    // Devolver pelo aviso: a Luma volta e o aviso some.
+    fireEvent.click(within(aviso as HTMLElement).getByRole("button", { name: "Devolver para a Luma" }));
     await waitFor(() => expect(within(g).queryByText("Você assumiu a conversa.")).not.toBeInTheDocument());
     expect(within(g).getByRole("button", { name: /^Assumir conversa/ })).toBeInTheDocument();
   });
@@ -217,22 +217,22 @@ describe("GavetaLead", () => {
     expect(campo()).toHaveAttribute("placeholder", "Escreva para Fernando");
     await waitFor(() => expect(campo()).toHaveFocus());
     expect(
-      await within(g).findByText("Você assumiu a conversa. A Nina saiu desta conversa e só volta se alguém devolver."),
+      await within(g).findByText("Você assumiu a conversa. A Luma saiu desta conversa e só volta se alguém devolver."),
     ).toHaveAttribute("role", "status");
 
     // Tira o foco do campo, para conferir que o devolver o põe de volta.
     campo().blur();
-    fireEvent.click(within(g).getByRole("button", { name: /^Devolver à Nina/ }));
+    fireEvent.click(within(g).getByRole("button", { name: /^Devolver à Luma/ }));
     // Sem falha, devolver é direto: nenhuma confirmação.
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
-    expect(within(g).getByRole("button", { name: /^Nina atendendo/ })).toBeDisabled();
+    expect(within(g).getByRole("button", { name: /^Luma atendendo/ })).toBeDisabled();
     expect(within(g).getByRole("button", { name: /^Assumir conversa/ })).toBeEnabled();
     expect(campo()).toHaveAttribute("placeholder", "Escreva para Fernando · você assume ao enviar");
     await waitFor(() => expect(campo()).toHaveFocus());
-    expect(await within(g).findByText("A conversa com Fernando Castro voltou para a Nina.")).toHaveAttribute("role", "status");
+    expect(await within(g).findByText("A conversa com Fernando Castro voltou para a Luma.")).toHaveAttribute("role", "status");
   });
 
-  it("com a Nina parada por falha: a faixa diz o motivo, e o campo fica com o texto padrão", () => {
+  it("com a Luma parada por falha: a faixa diz o motivo, e o campo fica com o texto padrão", () => {
     render(
       <Montar>
         <ComGaveta contatoId={idContato("juliana")} />
@@ -240,7 +240,7 @@ describe("GavetaLead", () => {
     );
     abrir();
     const g = gaveta("Juliana Prado");
-    expect(within(g).getByText("Sem crédito de IA: a Nina parou. Ao responder, você assume.")).toBeInTheDocument();
+    expect(within(g).getByText("Sem crédito de IA: a Luma parou. Ao responder, você assume.")).toBeInTheDocument();
     expect(campoDe(g, "Juliana")).toHaveAttribute("placeholder", "Escreva para Juliana");
   });
 
@@ -252,20 +252,20 @@ describe("GavetaLead", () => {
     );
     abrir();
     const g = gaveta("Juliana Prado");
-    fireEvent.click(within(g).getByRole("button", { name: /^Devolver à Nina/ }));
-    const d = screen.getByRole("alertdialog", { name: "Devolver para a Nina mesmo assim?" });
+    fireEvent.click(within(g).getByRole("button", { name: /^Devolver à Luma/ }));
+    const d = screen.getByRole("alertdialog", { name: "Devolver para a Luma mesmo assim?" });
     expect(d).toHaveAccessibleDescription(
-      "A chave de IA está sem crédito. A Nina volta a falhar até alguém resolver na Configuração.",
+      "A chave de IA está sem crédito. A Luma volta a falhar até alguém resolver na Configuração.",
     );
     await waitFor(() => expect(d).toHaveFocus());
     // Ainda não devolveu: a conversa segue esperando a equipe.
-    expect(within(g).getByRole("button", { name: /^Devolver à Nina/ })).toBeEnabled();
+    expect(within(g).getByRole("button", { name: /^Devolver à Luma/ })).toBeEnabled();
 
     fireEvent.click(within(d).getByRole("button", { name: "Devolver mesmo assim" }));
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
-    expect(within(g).getByRole("button", { name: /^Nina atendendo/ })).toBeDisabled();
+    expect(within(g).getByRole("button", { name: /^Luma atendendo/ })).toBeDisabled();
     await waitFor(() => expect(campoDe(g, "Juliana")).toHaveFocus());
-    expect(await within(g).findByText("A conversa com Juliana Prado voltou para a Nina.")).toHaveAttribute("role", "status");
+    expect(await within(g).findByText("A conversa com Juliana Prado voltou para a Luma.")).toHaveAttribute("role", "status");
   });
 
   it("devolver depois de uma falha (Juliana): cancelar, ou Esc, não devolve e não fecha a gaveta", async () => {
@@ -276,14 +276,14 @@ describe("GavetaLead", () => {
     );
     abrir();
     const g = gaveta("Juliana Prado");
-    const devolver = () => within(g).getByRole("button", { name: /^Devolver à Nina/ });
+    const devolver = () => within(g).getByRole("button", { name: /^Devolver à Luma/ });
 
     devolver().focus();
     fireEvent.click(devolver());
     fireEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Cancelar" }));
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     expect(devolver()).toBeEnabled();
-    expect(within(g).queryByRole("button", { name: /^Nina atendendo/ })).not.toBeInTheDocument();
+    expect(within(g).queryByRole("button", { name: /^Luma atendendo/ })).not.toBeInTheDocument();
     // O foco volta para quem abriu o diálogo.
     await waitFor(() => expect(devolver()).toHaveFocus());
 
@@ -307,12 +307,12 @@ describe("GavetaLead", () => {
     abrir();
     const g = gaveta(nome);
     expect(within(g).queryByText(/está atendendo\./)).not.toBeInTheDocument();
-    expect(within(g).queryByText(/a Nina parou/)).not.toBeInTheDocument();
+    expect(within(g).queryByText(/a Luma parou/)).not.toBeInTheDocument();
     expect(campoDe(g, primeiro)).toHaveAttribute("placeholder", `Escreva para ${primeiro} · você assume ao enviar`);
   });
 
-  it("com a Nina atendendo, sem estar conversando agora (Fernando): o topo traz a empresa e a etapa, sem repetir o bastão", () => {
-    // No exemplo, o Fernando começa com a Nina digitando: para de digitar antes de abrir.
+  it("com a Luma atendendo, sem estar conversando agora (Fernando): o topo traz a empresa e a etapa, sem repetir o bastão", () => {
+    // No exemplo, o Fernando começa com a Luma digitando: para de digitar antes de abrir.
     function ParaDeDigitar() {
       const { acoes } = useExemplo();
       return (
@@ -320,7 +320,7 @@ describe("GavetaLead", () => {
           type="button"
           onClick={() => acoes.simularNina({ tipo: "nina_digitando", conversaId: idConversa("fernando"), digitando: false })}
         >
-          a Nina para de digitar
+          a Luma para de digitar
         </button>
       );
     }
@@ -330,13 +330,13 @@ describe("GavetaLead", () => {
         <ComGaveta contatoId={idContato("fernando")} />
       </Montar>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "a Nina para de digitar" }));
+    fireEvent.click(screen.getByRole("button", { name: "a Luma para de digitar" }));
     abrir();
     const topo = topoDaConversa(gaveta("Fernando Castro"));
-    expect(topo).not.toHaveTextContent("Nina digitando");
-    expect(topo).not.toHaveTextContent("A Nina está conversando agora");
+    expect(topo).not.toHaveTextContent("Luma digitando");
+    expect(topo).not.toHaveTextContent("A Luma está conversando agora");
     expect(topo).toHaveTextContent("Auto Peças Rota 9 · Em qualificação");
-    expect(topo).not.toHaveTextContent("A Nina está atendendo");
+    expect(topo).not.toHaveTextContent("A Luma está atendendo");
   });
 
   it.each([
@@ -352,7 +352,7 @@ describe("GavetaLead", () => {
     expect(topoDaConversa(gaveta(nome))).toHaveTextContent(situacao);
   });
 
-  it("esperando a equipe sem falha (Ricardo): 'Devolver à Nina' devolve direto, sem o diálogo de alerta", async () => {
+  it("esperando a equipe sem falha (Ricardo): 'Devolver à Luma' devolve direto, sem o diálogo de alerta", async () => {
     render(
       <Montar>
         <ComGaveta contatoId={idContato("ricardo")} />
@@ -360,13 +360,13 @@ describe("GavetaLead", () => {
     );
     abrir();
     const g = gaveta("Ricardo Menezes");
-    fireEvent.click(within(g).getByRole("button", { name: /^Devolver à Nina/ }));
+    fireEvent.click(within(g).getByRole("button", { name: /^Devolver à Luma/ }));
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
-    expect(within(g).getByRole("button", { name: /^Nina atendendo/ })).toBeDisabled();
-    expect(await within(g).findByText("A conversa com Ricardo Menezes voltou para a Nina.")).toHaveAttribute("role", "status");
+    expect(within(g).getByRole("button", { name: /^Luma atendendo/ })).toBeDisabled();
+    expect(await within(g).findByText("A conversa com Ricardo Menezes voltou para a Luma.")).toHaveAttribute("role", "status");
   });
 
-  it("o diálogo de devolver (Juliana): depois do Esc o foco volta ao 'Devolver à Nina', e o Tab fica preso nos botões", async () => {
+  it("o diálogo de devolver (Juliana): depois do Esc o foco volta ao 'Devolver à Luma', e o Tab fica preso nos botões", async () => {
     render(
       <Montar>
         <ComGaveta contatoId={idContato("juliana")} />
@@ -374,11 +374,11 @@ describe("GavetaLead", () => {
     );
     abrir();
     const g = gaveta("Juliana Prado");
-    const devolver = () => within(g).getByRole("button", { name: /^Devolver à Nina/ });
+    const devolver = () => within(g).getByRole("button", { name: /^Devolver à Luma/ });
 
     devolver().focus();
     fireEvent.click(devolver());
-    const d = screen.getByRole("alertdialog", { name: "Devolver para a Nina mesmo assim?" });
+    const d = screen.getByRole("alertdialog", { name: "Devolver para a Luma mesmo assim?" });
     await waitFor(() => expect(d).toHaveFocus());
 
     // Tab no último botão volta para o primeiro (e Shift+Tab no primeiro vai para o último).
@@ -411,7 +411,7 @@ describe("GavetaLead", () => {
     expect(campoDe(g, "Carlos")).toHaveAttribute("placeholder", "Escreva para Carlos · você assume ao enviar");
   });
 
-  it("com a Nina digitando ou não: sem faixa, e o campo avisa que você assume ao enviar", () => {
+  it("com a Luma digitando ou não: sem faixa, e o campo avisa que você assume ao enviar", () => {
     function Digitar() {
       const { acoes } = useExemplo();
       const simular = (digitando: boolean) =>
@@ -419,10 +419,10 @@ describe("GavetaLead", () => {
       return (
         <>
           <button type="button" onClick={() => simular(true)}>
-            a Nina digita
+            a Luma digita
           </button>
           <button type="button" onClick={() => simular(false)}>
-            a Nina para de digitar
+            a Luma para de digitar
           </button>
         </>
       );
@@ -433,19 +433,19 @@ describe("GavetaLead", () => {
         <ComGaveta contatoId={idContato("fernando")} />
       </Montar>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "a Nina para de digitar" }));
-    fireEvent.click(screen.getByRole("button", { name: "a Nina digita" }));
+    fireEvent.click(screen.getByRole("button", { name: "a Luma para de digitar" }));
+    fireEvent.click(screen.getByRole("button", { name: "a Luma digita" }));
     abrir();
     const g = gaveta("Fernando Castro");
     const semFaixa = () => {
       expect(within(g).queryByText(/está atendendo\./)).not.toBeInTheDocument();
-      expect(within(g).queryByText(/a Nina parou/)).not.toBeInTheDocument();
+      expect(within(g).queryByText(/a Luma parou/)).not.toBeInTheDocument();
       expect(campoDe(g, "Fernando")).toHaveAttribute("placeholder", "Escreva para Fernando · você assume ao enviar");
     };
-    expect(within(g).getByText("Nina digitando…")).toBeInTheDocument();
+    expect(within(g).getByText("Luma digitando…")).toBeInTheDocument();
     semFaixa();
-    fireEvent.click(screen.getByRole("button", { name: "a Nina para de digitar" }));
-    expect(within(g).queryByText("Nina digitando…")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "a Luma para de digitar" }));
+    expect(within(g).queryByText("Luma digitando…")).not.toBeInTheDocument();
     semFaixa();
   });
 
@@ -615,12 +615,12 @@ describe("GavetaLead", () => {
     }
   });
 
-  it("o movimento mais recente da Nina tem 'Desfazer' no histórico", () => {
+  it("o movimento mais recente da Luma tem 'Desfazer' no histórico", () => {
     function PelaNina() {
       const { acoes } = useExemplo();
       return (
         <button type="button" onClick={() => acoes.simularNina({ tipo: "nina_move", contatoId: idContato("fernando"), etapaId: IDS.etapa.qualificado })}>
-          a Nina move
+          a Luma move
         </button>
       );
     }
@@ -630,7 +630,7 @@ describe("GavetaLead", () => {
         <ComGaveta contatoId={idContato("fernando")} />
       </Montar>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "a Nina move" }));
+    fireEvent.click(screen.getByRole("button", { name: "a Luma move" }));
     abrir();
     const g = gaveta("Fernando Castro");
     expect(within(g).getByRole("button", { name: "Etapa do lead: Qualificado" })).toBeInTheDocument();
@@ -655,9 +655,9 @@ describe("GavetaLead", () => {
       // abre na conversa; as infos ficam na outra aba
       expect(within(abas).getByRole("button", { name: "Conversa" })).toHaveAttribute("aria-pressed", "true");
       expect(within(g).getByRole("log")).toBeInTheDocument();
-      expect(within(g).queryByRole("heading", { name: "O que a Nina descobriu" })).not.toBeInTheDocument();
+      expect(within(g).queryByRole("heading", { name: "O que a Luma descobriu" })).not.toBeInTheDocument();
       fireEvent.click(within(abas).getByRole("button", { name: "Sobre o lead" }));
-      expect(within(g).getByRole("heading", { name: "O que a Nina descobriu" })).toBeInTheDocument();
+      expect(within(g).getByRole("heading", { name: "O que a Luma descobriu" })).toBeInTheDocument();
       expect(within(g).queryByRole("log")).not.toBeInTheDocument();
       fireEvent.click(within(g).getByRole("button", { name: "Voltar" }));
       expect(aoFechar).toHaveBeenCalledTimes(1);
@@ -718,7 +718,7 @@ describe("GavetaLead", () => {
     expect(within(g).queryByRole("button", { name: "Apagar contato" })).not.toBeInTheDocument();
     expect(within(g).queryByRole("heading", { name: "Custo de IA" })).not.toBeInTheDocument();
     // O resto da gaveta continua igual.
-    expect(within(g).getByRole("heading", { name: "O que a Nina descobriu" })).toBeInTheDocument();
+    expect(within(g).getByRole("heading", { name: "O que a Luma descobriu" })).toBeInTheDocument();
   });
 
   it("observações salvam ao sair do campo", () => {

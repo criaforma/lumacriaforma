@@ -25,7 +25,7 @@ const s = estilos as Classes<
 >;
 
 type Props = {
-  /** O que aconteceu, numa frase: "A Nina moveu para Qualificado". */
+  /** O que aconteceu, numa frase: "A Luma moveu para Qualificado". */
   texto: ReactNode;
   /** Quando aconteceu (ISO do banco). Sem ele, só a frase. */
   momento?: string | null | undefined;
@@ -64,8 +64,8 @@ export function SeparadorDia({ texto, className }: { texto: string; className?: 
 export type TipoEventoConversa = Enums<"conversa_evento_tipo">;
 
 /**
- * De onde a conversa veio (`conversa_eventos.de`): a Nina, a espera, outra pessoa ou o celular. A
- * coluna é `text` no banco (o check aceita só estes); a frase trata qualquer outro como "a Nina".
+ * De onde a conversa veio (`conversa_eventos.de`): a Luma, a espera, outra pessoa ou o celular. A
+ * coluna é `text` no banco (o check aceita só estes); a frase trata qualquer outro como "a Luma".
  */
 export type OrigemEventoConversa = "nina" | "espera" | "outro" | "celular";
 
@@ -73,7 +73,7 @@ export type OrigemEventoConversa = "nina" | "espera" | "outro" | "celular";
  * Uma linha de `conversa_eventos`, com as colunas que a tela usa (o Pick do types.ts). O
  * `EventoPassagem` do exemplo cabe aqui sem conversão (ele não tem `voltou_para_fila`).
  * - `membro_id`: quem assumiu ou devolveu (nulo em "passou", "celular" e "voltou_para_fila");
- * - `motivo`: em "passou", por que a Nina saiu (nina_passou ou uma falha);
+ * - `motivo`: em "passou", por que a Luma saiu (nina_passou ou uma falha);
  * - `de`: em "assumiu", de onde a conversa veio; em "voltou_para_fila", "outro";
  * - `de_membro_id`: em "assumiu" vindo de outra pessoa, e em "voltou_para_fila", quem estava com ela;
  * - `por_envio`: em "assumiu", a pessoa assumiu mandando uma mensagem, sem clicar em Assumir.
@@ -102,16 +102,16 @@ function textoDeOnde(evento: LinhaEventoConversa, nomeDe: string | undefined): s
     case "celular":
       return `${ao}Antes, respondida pelo celular da empresa.`;
     default:
-      return `${ao}A Nina saiu da conversa.`;
+      return `${ao}A Luma saiu da conversa.`;
   }
 }
 
 /**
  * O que se diz de um evento:
  * - `curto`: o texto que aparece na rota do Chat e dos Contatos ("Marina assumiu a conversa");
- * - `linha`: a frase da linha do tempo do Kanban ("A Nina parou: …", "Alguém respondeu pelo celular…");
+ * - `linha`: a frase da linha do tempo do Kanban ("A Luma parou: …", "Alguém respondeu pelo celular…");
  * - `frase`: a frase inteira do leitor de tela, com a hora, o motivo ou de onde a conversa veio;
- * - `falha`: a Nina parou por falha (o texto fica vermelho).
+ * - `falha`: a Luma parou por falha (o texto fica vermelho).
  */
 export function textoDoEvento(
   evento: LinhaEventoConversa,
@@ -127,8 +127,8 @@ export function textoDoEvento(
       const falha = MOTIVOS_FALHA.includes(motivo);
       return {
         curto: MOTIVO_CURTO[motivo],
-        linha: falha ? `A Nina parou: ${MOTIVO_LONGO[motivo]}` : "A Nina passou a conversa para a equipe",
-        frase: `A Nina passou para um humano${as}. Motivo: ${MOTIVO_LONGO[motivo]}.`,
+        linha: falha ? `A Luma parou: ${MOTIVO_LONGO[motivo]}` : "A Luma passou a conversa para a equipe",
+        frase: `A Luma passou para um humano${as}. Motivo: ${MOTIVO_LONGO[motivo]}.`,
         falha,
       };
     }
@@ -136,7 +136,7 @@ export function textoDoEvento(
       return {
         curto: "Respondida pelo celular",
         linha: "Alguém respondeu pelo celular da empresa",
-        frase: `A conversa foi respondida pelo celular da empresa${as}. A Nina saiu da conversa.`,
+        frase: `A conversa foi respondida pelo celular da empresa${as}. A Luma saiu da conversa.`,
         falha: false,
       };
     case "assumiu":
@@ -157,9 +157,9 @@ export function textoDoEvento(
     }
     default:
       return {
-        curto: `${nome} devolveu para a Nina`,
-        linha: `${nome} devolveu para a Nina`,
-        frase: `${nome} devolveu para a Nina${as}. A Nina voltou a atender.`,
+        curto: `${nome} devolveu para a Luma`,
+        linha: `${nome} devolveu para a Luma`,
+        frase: `${nome} devolveu para a Luma${as}. A Luma voltou a atender.`,
         falha: false,
       };
   }
@@ -181,8 +181,8 @@ type PropsPassagem = NomesEvento & {
 };
 
 /**
- * Um evento de `conversa_eventos` na conversa (os avisos de passagem da decisão 8): "A Nina
- * passou", "Fulano assumiu", "Devolveu para a Nina", "Respondida pelo celular" e "Voltou para a
+ * Um evento de `conversa_eventos` na conversa (os avisos de passagem da decisão 8): "A Luma
+ * passou", "Fulano assumiu", "Devolveu para a Luma", "Respondida pelo celular" e "Voltou para a
  * fila" (quem atendia foi desativado). Na rota, o que se vê fica escondido do leitor de tela: dentro
  * do role="note", ele lê a frase inteira, que está no conteúdo, num texto só para ele (o aria-label
  * num note nem sempre é lido).

@@ -12,7 +12,7 @@ import { BarrasDia } from "./Graficos";
 import estilos from "./Resultado.module.css";
 
 // O resultado do período (spec 9), vindo da versão D: os 5 números grandes num cartão só, com o
-// encerramento embaixo; "Nina × equipe" e, para o admin, o custo detalhado (por tipo, por modelo e a
+// encerramento embaixo; "Luma × equipe" e, para o admin, o custo detalhado (por tipo, por modelo e a
 // frase honesta das chamadas sem preço). Tudo lido de usePainelDashboard(); as barras divididas
 // repartem o espaço pelo flex-grow dos números crus (nenhuma soma nem fração aqui).
 
@@ -66,7 +66,7 @@ function BlocoOsso({ titulo, linhas }: { titulo: string; linhas: number }) {
 }
 
 const ORIGENS: readonly { id: "nina" | "humano_tela" | "humano_celular"; nome: string; tom: "nina" | "equipe" | "celular" }[] = [
-  { id: "nina", nome: "a Nina", tom: "nina" },
+  { id: "nina", nome: "a Luma", tom: "nina" },
   { id: "humano_tela", nome: "a equipe pela plataforma", tom: "equipe" },
   { id: "humano_celular", nome: "o celular da empresa", tom: "celular" },
 ];
@@ -105,7 +105,7 @@ function Grande({ rotulo, valor, apoio, carregando }: { rotulo: string; valor: s
   );
 }
 
-/** Uma linha do "Nina × equipe": rótulo, barra dividida e legenda. */
+/** Uma linha do "Luma × equipe": rótulo, barra dividida e legenda. */
 function Linha({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <div className={s.linha}>
@@ -170,7 +170,7 @@ export const Resultado = memo(function Resultado({ ref, aoVoltarAoTopo }: { ref:
 
           {carregando ? (
             <div className={s.resultadoBlocos} data-admin={admin && custo ? "" : undefined}>
-              <BlocoOsso titulo="Nina × equipe" linhas={6} />
+              <BlocoOsso titulo="Luma × equipe" linhas={6} />
               {admin && custo ? (
                 <div className={s.resultadoColuna}>
                   <BlocoOsso titulo="Custo de IA no período" linhas={4} />
@@ -181,14 +181,14 @@ export const Resultado = memo(function Resultado({ ref, aoVoltarAoTopo }: { ref:
           ) : (
           <div className={s.resultadoBlocos} data-admin={admin && custo ? "" : undefined}>
             <div className={s.bloco}>
-              <h3 className={s.blocoTitulo}>Nina × equipe</h3>
+              <h3 className={s.blocoTitulo}>Luma × equipe</h3>
               <div className={s.linhas}>
-                <Linha titulo="Resolvidas só pela Nina">
+                <Linha titulo="Resolvidas só pela Luma">
                   <p className={s.apoio} data-forte="">
                     <b>{resumo.autonomiaPct.atual !== null ? porcentagem(resumo.autonomiaPct.atual) : "—"}</b> <Variacao tendencia={resumo.autonomiaPct} />
                   </p>
                   <p className={s.apoio}>
-                    a Nina passou {numero(resumo.passados.ninaPassou)} · parou por falha em {numero(resumo.passados.falha)}
+                    a Luma passou {numero(resumo.passados.ninaPassou)} · parou por falha em {numero(resumo.passados.falha)}
                   </p>
                 </Linha>
                 <Linha titulo="Mensagens enviadas, por origem">
@@ -207,13 +207,13 @@ export const Resultado = memo(function Resultado({ ref, aoVoltarAoTopo }: { ref:
                   </ul>
                 </Linha>
                 <Linha titulo="Movimentos no funil">
-                  <span className={s.trilho} role="img" aria-label={`A Nina moveu ${numero(funil.movimentos.nina)}, a equipe moveu ${numero(funil.movimentos.equipe)}`}>
+                  <span className={s.trilho} role="img" aria-label={`A Luma moveu ${numero(funil.movimentos.nina)}, a equipe moveu ${numero(funil.movimentos.equipe)}`}>
                     <span data-tom="nina" style={parte(funil.movimentos.nina)} />
                     <span data-tom="equipe" style={parte(funil.movimentos.equipe)} />
                   </span>
                   <ul className={s.legenda}>
                     <li>
-                      <i data-tom="nina" aria-hidden="true" />a Nina {numero(funil.movimentos.nina)}
+                      <i data-tom="nina" aria-hidden="true" />a Luma {numero(funil.movimentos.nina)}
                     </li>
                     <li>
                       <i data-tom="equipe" aria-hidden="true" />a equipe {numero(funil.movimentos.equipe)}
@@ -265,9 +265,9 @@ export const Resultado = memo(function Resultado({ ref, aoVoltarAoTopo }: { ref:
                         <th scope="row">onboarding</th>
                         <td>{dinheiro(custo.porTipo.onboarding)}</td>
                       </tr>
-                      {/* D7 da spec do uso da voz: a voz da Nina entra no total, numa linha própria */}
+                      {/* D7 da spec do uso da voz: a voz da Luma entra no total, numa linha própria */}
                       <tr>
-                        <th scope="row">voz da Nina</th>
+                        <th scope="row">voz da Luma</th>
                         <td>{dinheiro(custo.porTipo.fala)}</td>
                       </tr>
                     </tbody>

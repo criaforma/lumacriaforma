@@ -801,7 +801,7 @@ describe("enviar", () => {
     expect(chamadas[2]!.url).toContain("/message/sendWhatsAppAudio/vendas-01");
     expect(chamadas[2]!.corpo).toMatchObject({ audio: url });
   });
-  it("áudio da Nina com texto no pedido: nota de voz, sem legenda", async () => {
+  it("áudio da Luma com texto no pedido: nota de voz, sem legenda", async () => {
     respostas = [{ status: 201, corpo: { key: { id: "V1" } } }];
     const url = "https://storage.exemplo.com/voz?x=1";
     await a.enviar(
@@ -1114,7 +1114,7 @@ describe("desligarWebhook", () => {
     expect(chamadas).toHaveLength(2);
     expect((chamadas[1]!.corpo as { webhook: { url: string } }).webhook.url).toBe(semToken);
   });
-  it("webhook de outra conexão (outra cópia da Nina no mesmo número): não é tocado", async () => {
+  it("webhook de outra conexão (outra cópia da Luma no mesmo número): não é tocado", async () => {
     for (const outra of [
       "https://copia.exemplo.com/api/public/whatsapp/evolution/22222222-2222-4222-8222-222222222222?t=x",
       "https://copia.exemplo.com/api/public/whatsapp/evolution/22222222-2222-4222-8222-222222222222",

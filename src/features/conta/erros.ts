@@ -87,10 +87,10 @@ export function traduzirErroConta(erro: unknown, onde: "criar" | "entrar"): Erro
     };
   }
   if (codigo === "signup_disabled" || codigo === "email_provider_disabled") {
-    return { mensagem: "A criação de contas novas está fechada. Fale com quem administra a Nina." };
+    return { mensagem: "A criação de contas novas está fechada. Fale com quem administra a Luma." };
   }
   if (codigo === "user_banned") {
-    return { mensagem: "Esta conta está bloqueada. Fale com quem administra a Nina." };
+    return { mensagem: "Esta conta está bloqueada. Fale com quem administra a Luma." };
   }
   if (onde === "entrar") {
     return { mensagem: "Não deu para entrar agora. Tente de novo em instantes." };

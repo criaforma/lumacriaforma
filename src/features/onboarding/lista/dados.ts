@@ -257,12 +257,12 @@ export const PROVS: Record<Gateway, Provedor> & Record<GatewayServidor, Provedor
     campos: [
       CAMPO_NUMERO,
       { id: "serverUrl", label: "URL do servidor", ph: "https://evolution.suaempresa.com.br", largo: true },
-      // vazio usa a "nina"; a instância que não existe, a Nina cria (spec-qr-whatsapp, seção 7)
+      // vazio usa a "nina"; a instância que não existe, a Luma cria (spec-qr-whatsapp, seção 7)
       {
         id: "instanceName",
         label: "Nome da instância (opcional)",
         ph: "nina",
-        ajuda: "Vazio usa a “nina”. Se a instância não existir no servidor, a Nina cria (com a chave global).",
+        ajuda: "Vazio usa a “nina”. Se a instância não existir no servidor, a Luma cria (com a chave global).",
         opcional: true,
       },
       {
@@ -374,7 +374,7 @@ export const MENSAGEM_SEM_SESSAO = "Sua sessão terminou. Entre de novo para con
  * `mensagem`: a conta não é admin, ou o servidor não conseguiu guardar.
  */
 export const MENSAGEM_DO_ERRO: Readonly<Record<string, string>> = {
-  sem_acesso: "Sua conta não pode configurar a Nina. Só o admin da empresa faz esta etapa.",
+  sem_acesso: "Sua conta não pode configurar a Luma. Só o admin da empresa faz esta etapa.",
   cifra_indisponivel: "O servidor não está pronto para guardar credenciais agora. Avise o suporte.",
   erro_ao_gravar: "Não conseguimos guardar agora. Tente de novo em instantes.",
   conexao_invalida: "Os dados desta conexão não fecharam. Confira os campos e tente de novo.",

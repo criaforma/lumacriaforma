@@ -1,4 +1,4 @@
-// A Nina responde em áudio (docs/spec-voz-uso.md, contrato F3): as constantes da fala e da escuta
+// A Luma responde em áudio (docs/spec-voz-uso.md, contrato F3): as constantes da fala e da escuta
 // pela ElevenLabs, o bloco das instruções no modo fala, a decisão de falar, as bolhas de texto
 // quando a fala falha e a duração do OGG/Opus gerado. Puro: não toca no banco, na rede nem na
 // chave; o falar.server.ts e o responder.server.ts usam daqui.

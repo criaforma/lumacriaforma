@@ -37,7 +37,7 @@ export const ID_BOTAO_CONVERSAR = "btn-conversar";
 
 /**
  * As fases do F (`dz`): chega (o símbolo em voo ainda não pousou) → acende (o halo acende) →
- * fala (o título entra letra por letra, a Nina "digita") → fim (texto e botão) → sai (o texto
+ * fala (o título entra letra por letra, a Luma "digita") → fim (texto e botão) → sai (o texto
  * some antes do voo até a Voz ou até o chat).
  */
 export type FaseDespertar = "chega" | "acende" | "fala" | "fim" | "sai";
@@ -45,7 +45,7 @@ export type FaseDespertar = "chega" | "acende" | "fala" | "fim" | "sai";
 /** Atrasos do F: o título entra aos 750 ms e o fim chega aos 2400 ms (com movimento reduzido, 0 e 40). */
 export const TEMPOS_DESPERTAR = { fala: 750, fim: 2400, sai: 180, mira: 60 } as const;
 
-const PALAVRAS = ["Oi!", "Eu", "sou", "a", "Nina."];
+const PALAVRAS = ["Oi!", "Eu", "sou", "a", "Luma."];
 
 /** As letras do título, cada uma com o atraso do F (120 ms + 38 ms por letra). */
 function letrasDoTitulo() {
@@ -58,7 +58,7 @@ function letrasDoTitulo() {
 }
 const TITULO = letrasDoTitulo();
 
-/** Sem chave de voz (P5 da spec da voz): a Nina avisa que ainda não fala e leva à etapa Voz. */
+/** Sem chave de voz (P5 da spec da voz): a Luma avisa que ainda não fala e leva à etapa Voz. */
 const SUB_SEM_VOZ = "Ainda não consigo falar nem escutar áudios. Vamos configurar a chave da ElevenLabs agora.";
 /** Sem chave de voz, com o cérebro da OpenAI: a chave da OpenAI já transcreve os áudios. */
 const SUB_SEM_VOZ_OPENAI =
@@ -179,7 +179,7 @@ export function EtapaDespertar({ avancar }: PropsEtapa) {
           </span>
         </div>
         <div className={s.texto} data-sai={fase === "sai" || undefined}>
-          <h1 id="d-titulo" className={s.titulo} aria-label="Oi! Eu sou a Nina." tabIndex={-1}>
+          <h1 id="d-titulo" className={s.titulo} aria-label="Oi! Eu sou a Luma." tabIndex={-1}>
             {mostraTitulo && (
               <span className={s.palavras} aria-hidden="true">
                 {TITULO.map((w) => (
@@ -204,7 +204,7 @@ export function EtapaDespertar({ avancar }: PropsEtapa) {
                   onClick={conversar}
                   iconeDepois={<ArrowRight size={18} strokeWidth={2} />}
                 >
-                  {inicial.comVoz ? "Conversar com a Nina" : "Configurar a ElevenLabs"}
+                  {inicial.comVoz ? "Conversar com a Luma" : "Configurar a ElevenLabs"}
                 </Botao>
               </div>
             </>

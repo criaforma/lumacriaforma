@@ -439,7 +439,7 @@ describe("traduzir", () => {
     const comGroupId = entrada({ text: "oi", groupId: "g1" });
     expect(a.traduzir(comGroupId, conexao)[0]).toMatchObject({ tipo: "ignorar" });
   });
-  it("histórico importado (já lido e antigo) não arma a Nina", () => {
+  it("histórico importado (já lido e antigo) não arma a Luma", () => {
     const antiga = entrada({ text: "oi", isRead: true, sentAt: "2026-06-01T10:00:00Z" });
     expect(a.traduzir(antiga, conexao)).toEqual([{ tipo: "ignorar", motivo: "historico" }]);
     // lida, mas recente: entra
@@ -612,7 +612,7 @@ describe("enviar", () => {
       voiceNote: true,
     });
   });
-  // Regressão do áudio da Nina (decisão da sessão da voz): nota de voz, sem legenda.
+  // Regressão do áudio da Luma (decisão da sessão da voz): nota de voz, sem legenda.
   it("áudio ogg/opus sai como nota de voz", async () => {
     const f = falso(200, { data: { messageId: "wamid.V" } });
     await a.enviar(
@@ -906,7 +906,7 @@ describe("configurarWebhook", () => {
             init?.method === "GET"
               ? {
                   webhooks: [
-                    { _id: "w_previa", name: "Nina 1234", url: "https://previa/x" },
+                    { _id: "w_previa", name: "Luma 1234", url: "https://previa/x" },
                     {
                       _id: "w_antigo",
                       url: "https://app.antigo/api/public/whatsapp/zernio/outra?t=1",
@@ -947,12 +947,12 @@ describe("configurarWebhook", () => {
                   webhooks: [
                     {
                       _id: "w_outra",
-                      name: "Nina aaaaaaaa",
+                      name: "Luma aaaaaaaa",
                       url: `https://app.exemplo/api/public/whatsapp/zernio/${outra}`,
                       accountIds: ["acc_outra"],
                       isActive: true,
                     },
-                    { _id: "w_outra_nome", name: "Nina aaaaaaaa", isActive: true },
+                    { _id: "w_outra_nome", name: "Luma aaaaaaaa", isActive: true },
                   ],
                 }
               : {},
@@ -1048,7 +1048,7 @@ describe("desligarWebhook", () => {
           isActive: true,
         },
         { _id: "w2", name: "Terceiro", url: "https://crm.exemplo/hook", isActive: true },
-        { webhookId: "w3", name: "Nina 11111111", url: "https://velho.exemplo/x" },
+        { webhookId: "w3", name: "Luma 11111111", url: "https://velho.exemplo/x" },
       ],
     });
     await a.desligarWebhook!(conexao);
@@ -1067,23 +1067,23 @@ describe("desligarWebhook", () => {
       { webhookId: "w3", isActive: false },
     ]);
   });
-  it("webhook de outra conexão (outra cópia da Nina ou outro cliente): não é tocado", async () => {
+  it("webhook de outra conexão (outra cópia da Luma ou outro cliente): não é tocado", async () => {
     const f = falsoLista([
       {
         _id: "o1",
-        name: "Nina 99999999",
+        name: "Luma 99999999",
         url: "https://copia.exemplo/api/public/whatsapp/zernio/99999999-2222-3333-4444-555555555555",
         isActive: true,
       },
-      { _id: "o2", name: "Nina outro", url: "https://x.exemplo/hook", isActive: true },
-      { _id: "o3", name: "Nina CRM", url: "https://crm.exemplo/hook", isActive: true },
+      { _id: "o2", name: "Luma outro", url: "https://x.exemplo/hook", isActive: true },
+      { _id: "o3", name: "Luma CRM", url: "https://crm.exemplo/hook", isActive: true },
       {
         _id: "o4",
         url: `https://x.exemplo/api/public/whatsapp/zernio/${conexao.id}-b`,
         isActive: true,
       },
       // o nome bate, mas o webhook é de outra conta da Zernio
-      { _id: "o5", name: "Nina 11111111", accountIds: ["acc_outra"], isActive: true },
+      { _id: "o5", name: "Luma 11111111", accountIds: ["acc_outra"], isActive: true },
     ]);
     await a.desligarWebhook!(conexao);
     expect(f).toHaveBeenCalledTimes(1);
@@ -1111,7 +1111,7 @@ describe("desligarWebhook", () => {
       { _id: "w2", name: "Terceiro", url: "https://crm.exemplo/hook", isActive: true },
       {
         _id: "w4",
-        name: "Nina 11111111",
+        name: "Luma 11111111",
         url: "https://x/api/public/whatsapp/zernio/y",
         isActive: false,
       },
@@ -1123,7 +1123,7 @@ describe("desligarWebhook", () => {
   it("falha HTTP na lista ou no PUT é lançada", async () => {
     falso(401);
     await expect(a.desligarWebhook!(conexao)).rejects.toBeInstanceOf(ErroGateway);
-    falsoLista({ data: [{ _id: "w1", name: "Nina 11111111" }] }, 500);
+    falsoLista({ data: [{ _id: "w1", name: "Luma 11111111" }] }, 500);
     await expect(a.desligarWebhook!(conexao)).rejects.toBeInstanceOf(ErroGateway);
   });
   it("falha de rede é lançada", async () => {

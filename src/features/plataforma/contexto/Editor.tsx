@@ -44,7 +44,7 @@ import { s } from "./secao-estilos";
 import { ehChaveCampo, infoCampo, type Alvo, type ChaveCampo, type ErroContexto, type GrupoId, type ResultadoContexto } from "./tipos";
 
 // O editor da seção (spec-contexto.md, task C2; .ctx-ed do Contexto 6): um item por vez, na 3ª coluna.
-// Num campo: o que a Nina sabe e a caixa de mandar. Numa pergunta livre: a pergunta e a resposta, e
+// Num campo: o que a Luma sabe e a caixa de mandar. Numa pergunta livre: a pergunta e a resposta, e
 // "Remover". O atendente e a versão antiga só leem. Tudo passa pela loja (useContexto): o editor não
 // guarda o conteúdo, só o que é da tela (a caixa, o modo de edição). Na v1 não há anexos nem links
 // (decisão 11a), e cada campo, pergunta e resposta vão até 2.000 letras, com contador (11d).
@@ -127,7 +127,7 @@ export function iconeDe(alvo: Alvo): LucideIcon {
 export function textoDoErro(erro: ErroContexto): string {
   switch (erro) {
     case "sem_permissao":
-      return "Só o admin pode mudar o que a Nina sabe.";
+      return "Só o admin pode mudar o que a Luma sabe.";
     case "versao_antiga":
       return "Você está vendo uma versão antiga. Volte para a atual para mudar algo.";
     case "nao_encontrado":
@@ -176,7 +176,7 @@ function focar(el: HTMLElement | null | undefined): void {
   el?.focus({ preventScroll: true });
 }
 
-/** O símbolo da Nina, pequeno (o do app: disco navy e o ponto de fala azul). */
+/** O símbolo da Luma, pequeno (o do app: disco navy e o ponto de fala azul). */
 function NinaSimbolo() {
   return (
     <svg className={e.ninaSvg} width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
@@ -267,7 +267,7 @@ function Miolo({ grupo, alvo, ids, aoEscolher, aoAvisar, estreita, aoVoltarLista
     focar(editando ? area.current : btnEditar.current);
   }, [editando]);
 
-  // o que a Nina diz no pé (o "Anotei em…") vai para a região viva da seção
+  // o que a Luma diz no pé (o "Anotei em…") vai para a região viva da seção
   useEffect(() => {
     if (ninaDiz) aoAnunciar?.(ninaDiz);
     // só quando a frase muda
@@ -301,7 +301,7 @@ function Miolo({ grupo, alvo, ids, aoEscolher, aoAvisar, estreita, aoVoltarLista
         estadoTxt = "Não salvo";
         estadoClasse = e.estadoAzul;
       } else if (sit === "sabe") {
-        estadoTxt = "A Nina sabe";
+        estadoTxt = "A Luma sabe";
         estadoClasse = e.estadoSabe;
         EstadoIcone = CircleCheck;
       } else estadoTxt = "Ainda vazio";
@@ -418,7 +418,7 @@ function Miolo({ grupo, alvo, ids, aoEscolher, aoAvisar, estreita, aoVoltarLista
         <b>Nenhuma pergunta livre ainda.</b>
         <span>
           {admin && vendo === null
-            ? "Use “Novo item livre”, na lista, para criar a primeira: uma pergunta que os leads fazem e a resposta que a Nina deve dar."
+            ? "Use “Novo item livre”, na lista, para criar a primeira: uma pergunta que os leads fazem e a resposta que a Luma deve dar."
             : "Quando o admin criar uma, ela aparece aqui."}
         </span>
       </div>
@@ -446,7 +446,7 @@ function Miolo({ grupo, alvo, ids, aoEscolher, aoAvisar, estreita, aoVoltarLista
       <>
         <div className={e.sec}>
           <div className={e.rot}>
-            <span>O que a Nina sabe</span>
+            <span>O que a Luma sabe</span>
             {!leitura ? (
               <Botao
                 ref={btnEditar}
@@ -463,7 +463,7 @@ function Miolo({ grupo, alvo, ids, aoEscolher, aoAvisar, estreita, aoVoltarLista
           {editando ? (
             <div className={e.fCampo}>
               <label className={e.sr} htmlFor={`ctx-ta-${campo}`}>
-                O que a Nina sabe sobre {info.rotulo}
+                O que a Luma sabe sobre {info.rotulo}
               </label>
               <textarea
                 ref={area}
@@ -489,7 +489,7 @@ function Miolo({ grupo, alvo, ids, aoEscolher, aoAvisar, estreita, aoVoltarLista
             </p>
           ) : (
             <div className={e.vazio}>
-              <b>A Nina ainda não sabe nada sobre {info.rotulo}.</b>
+              <b>A Luma ainda não sabe nada sobre {info.rotulo}.</b>
               <span>{vazioTxt}</span>
             </div>
           )}
@@ -509,7 +509,7 @@ function Miolo({ grupo, alvo, ids, aoEscolher, aoAvisar, estreita, aoVoltarLista
           ) : null}
           <div className={e.comp}>
             <label className={e.sr} htmlFor={`ctx-comp-${campo}`}>
-              {`Mandar para a Nina sobre ${info.rotulo}`}
+              {`Mandar para a Luma sobre ${info.rotulo}`}
             </label>
             <textarea
               ref={caixa}
@@ -526,7 +526,7 @@ function Miolo({ grupo, alvo, ids, aoEscolher, aoAvisar, estreita, aoVoltarLista
                 }
               }}
             />
-            <button type="button" className={e.enviar} aria-label="Mandar para a Nina" disabled={!comp.trim()} onClick={mandarCaixa}>
+            <button type="button" className={e.enviar} aria-label="Mandar para a Luma" disabled={!comp.trim()} onClick={mandarCaixa}>
               <ArrowUp strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
@@ -846,7 +846,7 @@ function ConfirmarRemover({
           Remover esta pergunta livre?
         </h2>
         <p id="ctx-dlg-txt" className={e.dlgTexto}>
-          A Nina deixa de usar “{pergunta}”. Nasce a versão {nova} sem ela, e a versão {atual} continua no histórico.
+          A Luma deixa de usar “{pergunta}”. Nasce a versão {nova} sem ela, e a versão {atual} continua no histórico.
         </p>
         <div className={e.dlgAcoes}>
           <Botao ref={cancelar} id="dlg-nao" variante="contorno" onClick={aoCancelar}>

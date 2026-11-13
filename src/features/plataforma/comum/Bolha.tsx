@@ -147,7 +147,7 @@ export type MensagemBolha = Pick<LinhaMensagem, "id" | "origem" | "tipo" | "stat
   };
 
 /**
- * Quem escreveu, já resolvido pela tela: o lead, a Nina, o membro da equipe (nome e
+ * Quem escreveu, já resolvido pela tela: o lead, a Luma, o membro da equipe (nome e
  * "Admin"/"Atendente") ou o celular da empresa. Sem `papel`, vale o da origem.
  *
  * No lead, a tela passa o primeiro nome em `nome` (o rótulo "Ricardo · Lead"), o nome inteiro em
@@ -253,7 +253,7 @@ const ERRO_5XX = /^(http_|http:|meta_|zernio_http_)5[0-9][0-9]/;
 /**
  * Se a mensagem pode ir de novo pelo "Tentar de novo" (decisão 8): só a da equipe pela tela que
  * falhou, e nunca quando o erro indica que ela pode ter chegado. `falha_no_gateway` (o gateway
- * avisou que não entregou) pode sair de novo. A da Nina que falhou fica só com "Não enviada".
+ * avisou que não entregou) pode sair de novo. A da Luma que falhou fica só com "Não enviada".
  * É a mesma regra do `reenviar_mensagem`: a tela não oferece o que o banco vai recusar.
  */
 export function podeTentarDeNovo(
@@ -472,13 +472,13 @@ function Figurinha() {
   return (
     <svg viewBox="0 0 112 112" aria-hidden="true">
       <circle cx="56" cy="56" r="52" fill="#ffffff" />
-      <circle cx="56" cy="56" r="46" fill="#e2f2fe" />
-      <ellipse cx="56" cy="67" rx="18" ry="15" fill="#0e1531" />
-      <ellipse cx="33" cy="49" rx="7" ry="9" fill="#0e1531" />
-      <ellipse cx="46" cy="35" rx="7" ry="9" fill="#0e1531" />
-      <ellipse cx="66" cy="35" rx="7" ry="9" fill="#0e1531" />
-      <ellipse cx="79" cy="49" rx="7" ry="9" fill="#0e1531" />
-      <circle cx="86" cy="24" r="6" fill="#0b91f8" />
+      <circle cx="56" cy="56" r="46" fill="#ebe3f5" />
+      <ellipse cx="56" cy="67" rx="18" ry="15" fill="#30243b" />
+      <ellipse cx="33" cy="49" rx="7" ry="9" fill="#30243b" />
+      <ellipse cx="46" cy="35" rx="7" ry="9" fill="#30243b" />
+      <ellipse cx="66" cy="35" rx="7" ry="9" fill="#30243b" />
+      <ellipse cx="79" cy="49" rx="7" ry="9" fill="#30243b" />
+      <circle cx="86" cy="24" r="6" fill="#f47757" />
     </svg>
   );
 }
@@ -722,7 +722,7 @@ function HoraBolha({
 
 /**
  * A bolinha de quem falou, na 1ª mensagem de cada grupo: o lead à esquerda (o AvatarLead, na cor
- * dele); à direita, a Nina (o símbolo), a equipe (as iniciais em navy) e o celular da empresa (o
+ * dele); à direita, a Luma (o símbolo), a equipe (as iniciais em navy) e o celular da empresa (o
  * ícone, no branco com contorno do balão dele). Decorativa: o nome está no `aria-label` da bolha.
  */
 function QuemFalou({ origem, autor }: { origem: Origem; autor: AutorBolha }) {
@@ -875,7 +875,7 @@ function Audio({
   const [aberta, setAberta] = useState(false);
   const idTransc = useId();
   const transcricao = mensagem.transcricao?.trim();
-  /* No áudio que a Nina gerou (voz), o texto guardado não é transcrição: é o que ela falou. */
+  /* No áudio que a Luma gerou (voz), o texto guardado não é transcrição: é o que ela falou. */
   const daNina = mensagem.origem === "nina";
   /* Sem o arquivo (baixando, falhou, expirado), o player dá lugar ao aviso; a transcrição continua. */
   const toca = estado.k === "link" || estado.k === "sem";
@@ -918,7 +918,7 @@ function Audio({
             onClick={() => setAberta((a) => !a)}
           >
             <NinaSimbolo tamanho={16} decorativo />
-            <span className={s.boTranscRot}>{daNina ? "O que a Nina falou" : "Transcrição da Nina"}</span>
+            <span className={s.boTranscRot}>{daNina ? "O que a Luma falou" : "Transcrição da Luma"}</span>
             <ChevronDown className={s.boTranscSeta} size={16} aria-hidden="true" />
           </button>
           {aberta && (
@@ -931,7 +931,7 @@ function Audio({
       ) : transcricaoFalhou ? (
         <p className={s.boTranscSem}>
           <CircleAlert size={16} aria-hidden="true" />
-          <span>A Nina não conseguiu transcrever este áudio</span>
+          <span>A Luma não conseguiu transcrever este áudio</span>
         </p>
       ) : null}
     </div>
@@ -1034,7 +1034,7 @@ type Props = {
   /**
    * Aplica a decisão 8 ao "Tentar de novo" (só a mensagem da equipe pela tela, e nunca a que pode
    * ter chegado). Padrão: ligada no modo banco (`useModoDados()`), desligada no exemplo, que aceita
-   * reenviar qualquer mensagem (transição: o Chat do exemplo reenvia a da Nina).
+   * reenviar qualquer mensagem (transição: o Chat do exemplo reenvia a da Luma).
    */
   regraDeReenvio?: boolean | undefined;
   /** O trecho que esta mensagem cita, já resolvido pela tela. Ganha de `resolverCitacao`. */
@@ -1054,7 +1054,7 @@ type Props = {
   mostrarSituacao?: boolean | undefined;
   /** O primeiro nome do lead, para "Lida por Ricardo". */
   nomeLead?: string | undefined;
-  /** Áudio do lead que a Nina não conseguiu transcrever (o motivo `audio_sem_transcricao`). */
+  /** Áudio do lead que a Luma não conseguiu transcrever (o motivo `audio_sem_transcricao`). */
   transcricaoFalhou?: boolean | undefined;
   /**
    * Endereço do arquivo, quando a tela já tem. Sem ele, a bolha pede o link assinado da mídia pronta
@@ -1075,7 +1075,7 @@ type Props = {
 /**
  * Uma mensagem da conversa, no desenho da rodada 2 do Chat (30/10). As 4 origens se distinguem de
  * relance (lado, cor e a bolinha de quem falou, na 1ª mensagem de cada grupo): o lead em cinza à
- * esquerda, com o avatar; a Nina em azul-claro, com o símbolo dela; a equipe pela tela em navy, com as
+ * esquerda, com o avatar; a Luma em azul-claro, com o símbolo dela; a equipe pela tela em navy, com as
  * iniciais; o celular da empresa em branco, com contorno e o ícone do celular. O nome e o papel não
  * aparecem escritos: ficam no nome acessível. A hora vai no canto de baixo do balão (por cima da
  * mídia na foto, no vídeo e na figurinha), com "editada" antes e os vistos depois; "Não enviada ·

@@ -439,7 +439,7 @@ const evolutionMsg = {
   nomeInvalido: () =>
     falha(
       "nao_encontrado",
-      "Para a Nina criar a instância, use no nome só letras, números, hífen e sublinhado, sem espaço.",
+      "Para a Luma criar a instância, use no nome só letras, números, hífen e sublinhado, sem espaço.",
       "instanceName",
     ),
   nomeEmUso: () =>
@@ -450,7 +450,7 @@ const evolutionMsg = {
   criarDemorou: () =>
     falha(
       "tempo_esgotado",
-      "O seu servidor Evolution demorou mais de 20 segundos para criar a instância. Tente de novo: se ela já tiver sido criada, a Nina usa ela.",
+      "O seu servidor Evolution demorou mais de 20 segundos para criar a instância. Tente de novo: se ela já tiver sido criada, a Luma usa ela.",
     ),
   semToken: () =>
     falha("servidor_inacessivel", "O servidor do app não está pronto para criar a instância agora. Avise o suporte."),
@@ -544,7 +544,7 @@ export function baseEvolution(serverUrl: string): BaseEvolution | null {
 /** O nome da instância quando o campo fica vazio (spec-qr-whatsapp, seção 7). */
 export const INSTANCIA_PADRAO = "nina";
 
-/** Nome que a Nina aceita criar (instância que já existe vale com qualquer nome). */
+/** Nome que a Luma aceita criar (instância que já existe vale com qualquer nome). */
 const NOME_CRIAVEL = /^[A-Za-z0-9_-]{1,40}$/;
 
 /** A criação espera ~5 s pelo primeiro QR (instance.controller da Evolution): prazo próprio. */
@@ -651,8 +651,8 @@ export function mapearEvolution(r: RespostaHttp, base: BaseEvolution, c: CamposE
 }
 
 /**
- * Criar a instância: integração Baileys com QR, ignorando grupos (a Nina já ignora mensagem de
- * grupo), sem rejeitar ligação e sem importar o histórico. O token é o próprio da Nina.
+ * Criar a instância: integração Baileys com QR, ignorando grupos (a Luma já ignora mensagem de
+ * grupo), sem rejeitar ligação e sem importar o histórico. O token é o próprio da Luma.
  */
 export function requisicaoCriarEvolution(b: BaseEvolution, nome: string, apiKey: string, token: string): Requisicao {
   return {

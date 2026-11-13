@@ -1,11 +1,11 @@
 /* =============================================================================
    SUBIDO · tokens da identidade (copiados de /work/projeto-subido/src/styles/subido.css)
 
-   Fonte única do visual da Nina: branco e azul Subido, arredondado e plano. A marca
+   Fonte única do visual da Luma: branco e azul Subido, arredondado e plano. A marca
    Subido NÃO entra neste projeto; só os tokens, os componentes e as regras de uso.
 
    Este arquivo só declara. Nada aqui pinta a interface do shadcn/Tailwind que já
-   existe: as telas da Nina marcam a raiz com `data-identidade="subido"` (ou usam o
+   existe: as telas da Luma marcam a raiz com `data-identidade="subido"` (ou usam o
    componente `Pagina`), e só dentro delas a fonte, a cor e o corpo mudam.
 
    Diferenças em relação ao original:
@@ -49,43 +49,43 @@
 
   /* 3,27:1 no branco. Preenchimento, ícone, indicador, item ativo e texto de 24px
      ou mais. Nunca texto pequeno nem rótulo branco dentro de botão. */
-  --sb-azul: #0b91f8;
+  --sb-azul: #f47757;
   /* 5,71:1 no branco, 4,99:1 no azul claro. Link e todo texto que precisa ser azul. */
-  --sb-azul-texto: #0668b8;
+  --sb-azul-texto: #b4462b;
   /* Fundo do estado ativo, do card do Consultor e de ícones. */
-  --sb-azul-claro: #e2f2fe;
+  --sb-azul-claro: #ebe3f5;
   /* Hover sutil sobre branco. */
-  --sb-azul-nevoa: #f1f8ff;
+  --sb-azul-nevoa: #f6f1fa;
 
   /* 17,9:1 no branco. Ação principal, títulos e texto forte. */
-  --sb-navy: #0e1531;
-  --sb-navy-2: #1c2750;
+  --sb-navy: #30243b;
+  --sb-navy-2: #43354f;
   /* Fundo dos momentos escuros. */
-  --sb-palco: #0a1128;
+  --sb-palco: #241a2d;
 
   /* ---------- Cor: texto ---------- */
 
-  --sb-tinta: #0e1531;
+  --sb-tinta: #30243b;
   /* 5,95:1 no branco, 5,54:1 no canvas, 5,20:1 no azul claro. Texto de apoio. */
-  --sb-tinta-2: #5a6478;
+  --sb-tinta-2: #62586b;
   /* 4,89:1 no branco, 4,56:1 no canvas. Metadado; evitar sobre o azul claro. */
-  --sb-tinta-3: #687186;
+  --sb-tinta-3: #6e6476;
   --sb-tinta-inversa: #ffffff;
 
   /* ---------- Cor: superfície e linha ---------- */
 
-  --sb-canvas: #f5f7fa;
+  --sb-canvas: #f7f2ea;
   --sb-branco: #ffffff;
   /* Separadores e contorno decorativo (1,21:1 e 1,39:1). Não bastam para identificar campo. */
-  --sb-linha: #e7eaf0;
-  --sb-linha-forte: #d6dbe5;
+  --sb-linha: #ebe4da;
+  --sb-linha-forte: #dcd2e6;
   /* 3,09:1 no branco. Contorno que identifica controle de formulário (WCAG 1.4.11). */
   --sb-borda-campo: #8a93a6;
 
   /* ---------- Cor: tintas de categoria ---------- */
 
   /* Só fundo de selo, chip e ícone. Texto sobre elas é sempre a tinta navy. */
-  --sb-rosa: #fce4ef;
+  --sb-rosa: #fde3db;
   --sb-menta: #dff5ea;
   --sb-areia: #fff2d9;
 
@@ -218,7 +218,7 @@
   /* ---------- Palco: momentos escuros ---------- */
 
   --sb-palco-tinta: #ffffff;
-  /* 10,46:1 sobre o palco #0a1128. */
+  /* 10,46:1 sobre o palco #241a2d. */
   --sb-palco-tinta-2: #b8c2d9;
   --sb-palco-superficie: color-mix(in srgb, var(--sb-branco) 8%, transparent);
   --sb-palco-superficie-forte: color-mix(in srgb, var(--sb-branco) 16%, transparent);
@@ -308,7 +308,7 @@
 /* =============================================================================
    Escopo da identidade
 
-   Toda tela da Nina marca a raiz com `data-identidade="subido"`. Fora dele o
+   Toda tela da Luma marca a raiz com `data-identidade="subido"`. Fora dele o
    shadcn/Tailwind continua como está.
    ============================================================================= */
 

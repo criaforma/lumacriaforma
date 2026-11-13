@@ -18,7 +18,7 @@ import { exigirSemAcesso } from "./-sessao";
 // Só o Route sai daqui (o code splitting do TanStack separa o componente); os testes usam
 // Route.options.component.
 export const Route = createFileRoute("/sem-acesso")({
-  head: () => metadadosNina("Acesso à conta", "Confira o acesso da sua conta à Nina."),
+  head: () => metadadosNina("Acesso à conta", "Confira o acesso da sua conta à Luma."),
   ssr: false,
   beforeLoad: ({ context }) => exigirSemAcesso(context.queryClient),
   component: PaginaSemAcesso,

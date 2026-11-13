@@ -102,7 +102,7 @@ describe("cabeçalho e rodapé", () => {
     expect(tela).toContain("3 itens livres");
     // sem anexos na v1 (decisão 11a)
     expect(tela).not.toMatch(/anexo/i);
-    expect(tela).toContain("A Nina sabe");
+    expect(tela).toContain("A Luma sabe");
     expect(tela).toContain("Ainda vazio");
     expect(tela).toContain("Não salvo");
     expect(tela).toContain("Versão 6");

@@ -128,7 +128,7 @@ interface LeadSemente {
   devolvida?: Quando;
   resumo: string;
   obs?: string;
-  /** Gasto de IA de cada resposta da Nina (US$, fictício). */
+  /** Gasto de IA de cada resposta da Luma (US$, fictício). */
   custoResposta: number;
   digitando?: boolean;
   itens: readonly ItemSemente[];
@@ -407,7 +407,7 @@ const LEADS: readonly LeadSemente[] = [
         de: "nina",
         em: [0, "13:58"],
         texto:
-          "Oi, Carla! Aqui é a Nina, da Empresa Exemplo. Instalamos sim. Padaria é um dos casos em que mais compensa, por causa dos fornos e das geladeiras.",
+          "Oi, Carla! Aqui é a Luma, da Empresa Exemplo. Instalamos sim. Padaria é um dos casos em que mais compensa, por causa dos fornos e das geladeiras.",
       },
       { de: "nina", em: [0, "13:59"], texto: "Para eu te dar uma ideia de economia: o imóvel é próprio ou alugado?" },
       { de: "lead", em: [0, "14:04"], texto: "Próprio. Fica em Campinas" },
@@ -482,11 +482,11 @@ const LEADS: readonly LeadSemente[] = [
     motivo: "sem_credito",
     naoLidas: 2,
     resumo:
-      "Loja de materiais de construção com um galpão de 600 m² e telhado de zinco. Mandou um áudio que a Nina não conseguiu ouvir.",
+      "Loja de materiais de construção com um galpão de 600 m² e telhado de zinco. Mandou um áudio que a Luma não conseguiu ouvir.",
     custoResposta: 0.005,
     itens: [
       { de: "lead", em: [0, "13:51"], texto: "Bom dia, quero orçamento para o galpão" },
-      { de: "nina", em: [0, "13:52"], texto: "Oi, Thiago! Aqui é a Nina, da Empresa Exemplo. Qual o tamanho aproximado do galpão?" },
+      { de: "nina", em: [0, "13:52"], texto: "Oi, Thiago! Aqui é a Luma, da Empresa Exemplo. Qual o tamanho aproximado do galpão?" },
       { de: "lead", em: [0, "14:04"], texto: "Uns 600 m², telhado de zinco" },
       {
         de: "lead",
@@ -511,7 +511,7 @@ const LEADS: readonly LeadSemente[] = [
       ["em_qualificacao", "nina", [-2, "14:13"]],
     ],
     modo: "nina",
-    resumo: "Escritório de contabilidade. Perguntou o preço e não mandou a conta de luz. A Nina já tentou retomar uma vez.",
+    resumo: "Escritório de contabilidade. Perguntou o preço e não mandou a conta de luz. A Luma já tentou retomar uma vez.",
     custoResposta: 0.006,
     itens: [
       { de: "lead", em: [-2, "14:12"], texto: "Boa tarde, quanto custa mais ou menos?" },
@@ -598,7 +598,7 @@ const LEADS: readonly LeadSemente[] = [
       {
         de: "nina",
         em: [0, "14:28"],
-        texto: "Oi, Ana Clara! Aqui é a Nina, da Empresa Exemplo. Para te passar um valor justo, preciso de duas informações rápidas.",
+        texto: "Oi, Ana Clara! Aqui é a Luma, da Empresa Exemplo. Para te passar um valor justo, preciso de duas informações rápidas.",
       },
       { de: "nina", em: [0, "14:28"], texto: "O ateliê fica na sua casa ou numa sala comercial?" },
       { de: "lead", em: [0, "14:31"], texto: "Na minha casa, nos fundos" },
@@ -641,7 +641,7 @@ const LEADS: readonly LeadSemente[] = [
     custoResposta: 0.007,
     itens: [
       { de: "lead", em: [0, "09:40"], texto: "Bom dia, vi o anúncio" },
-      { de: "nina", em: [0, "09:41"], texto: "Bom dia, Diego! Aqui é a Nina, da Empresa Exemplo. Qual é o seu negócio?" },
+      { de: "nina", em: [0, "09:41"], texto: "Bom dia, Diego! Aqui é a Luma, da Empresa Exemplo. Qual é o seu negócio?" },
       { de: "lead", em: [0, "09:46"], texto: "Academia. Umas 20 esteiras e o ar ligado o dia todo" },
       { de: "nina", em: [0, "09:47"], texto: "Com esse consumo vale muito a pena. Quanto vem a conta, mais ou menos?" },
       { de: "lead", em: [0, "13:16"], texto: "Vou ver aqui e te falo" },
@@ -792,7 +792,7 @@ const LEADS: readonly LeadSemente[] = [
   },
 ];
 
-/* ---------- o que a Nina anotou (extra de tela) ---------- */
+/* ---------- o que a Luma anotou (extra de tela) ---------- */
 
 /**
  * Um fato: [rótulo, valor, índice (na lista de itens do lead) da mensagem de onde saiu]. Índice
@@ -819,7 +819,7 @@ const ANOTACOES: Readonly<Record<string, AnotacaoSemente>> = {
     ],
     passo: [
       "Responder sobre o início e o desconto",
-      "Ele quer começar no dia 10 se fechar até sexta e perguntou se há desconto à vista. A resposta da Nina sobre a data não chegou a ele.",
+      "Ele quer começar no dia 10 se fechar até sexta e perguntou se há desconto à vista. A resposta da Luma sobre a data não chegou a ele.",
     ],
   },
   juliana: {
@@ -906,7 +906,7 @@ const ANOTACOES: Readonly<Record<string, AnotacaoSemente>> = {
     ],
     passo: [
       "Ouvir o áudio do Thiago",
-      "Ele mandou um áudio que a Nina não conseguiu ouvir. Pediu orçamento para um galpão de uns 600 m², com telhado de zinco.",
+      "Ele mandou um áudio que a Luma não conseguiu ouvir. Pediu orçamento para um galpão de uns 600 m², com telhado de zinco.",
     ],
   },
   paulo: {
@@ -914,7 +914,7 @@ const ANOTACOES: Readonly<Record<string, AnotacaoSemente>> = {
       ["Ramo", "Escritório de contabilidade", null],
       ["Interesse", "Saber o preço", 0],
     ],
-    passo: ["Pedir a conta de luz de novo", "Ele perguntou o preço e ainda não mandou a conta de luz. A Nina já tentou retomar uma vez."],
+    passo: ["Pedir a conta de luz de novo", "Ele perguntou o preço e ainda não mandou a conta de luz. A Luma já tentou retomar uma vez."],
   },
   fernanda: {
     fatos: [
@@ -935,7 +935,7 @@ const ANOTACOES: Readonly<Record<string, AnotacaoSemente>> = {
       ["Tamanho", "4 câmaras frias", 0],
       ["Conta de luz", "Uns 3 mil", 2],
     ],
-    passo: ["Confirmar quem decide", "A Nina perguntou se ela decide sozinha ou tem sócio, e a resposta ainda não veio."],
+    passo: ["Confirmar quem decide", "A Luma perguntou se ela decide sozinha ou tem sócio, e a resposta ainda não veio."],
   },
   diego: {
     fatos: [
@@ -950,14 +950,14 @@ const ANOTACOES: Readonly<Record<string, AnotacaoSemente>> = {
       ["Ramo", "Mercadinho de bairro", null],
       ["Quem decide", "Ele e a esposa", 0],
     ],
-    passo: ["Retomar depois da conversa com a esposa", "Ele ficou de ver com a esposa, e a Nina já perguntou hoje se eles conversaram."],
+    passo: ["Retomar depois da conversa com a esposa", "Ele ficou de ver com a esposa, e a Luma já perguntou hoje se eles conversaram."],
   },
   lucas: {
     fatos: [
       ["Ramo", "Pet shop com banho e tosa", null],
       ["Interesse", "Achou a simulação boa", 1],
     ],
-    passo: ["Marcar a visita técnica", "Ele achou a simulação boa, e a Nina ofereceu marcar a visita técnica."],
+    passo: ["Marcar a visita técnica", "Ele achou a simulação boa, e a Luma ofereceu marcar a visita técnica."],
   },
   sergio: {
     fatos: [
@@ -974,7 +974,7 @@ const ANOTACOES: Readonly<Record<string, AnotacaoSemente>> = {
     ],
     passo: [
       "Mostrar a diferença de garantia",
-      "Ela está comparando a proposta com a de outra empresa, e a Nina ofereceu mostrar a diferença de garantia.",
+      "Ela está comparando a proposta com a de outra empresa, e a Luma ofereceu mostrar a diferença de garantia.",
     ],
   },
   vinicius: {

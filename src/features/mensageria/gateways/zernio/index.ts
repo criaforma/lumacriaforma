@@ -114,33 +114,33 @@ function idDoWebhook(i: unknown): string | undefined {
   return lerTexto(i, "webhookId") ?? lerTexto(i, "_id") ?? lerTexto(i, "id");
 }
 
-/** Webhook nosso: a mesma url (quando se sabe), o caminho do nosso webhook da Zernio ou o nome "Nina ...". */
+/** Webhook nosso: a mesma url (quando se sabe), o caminho do nosso webhook da Zernio ou o nome "Luma ...". */
 function ehWebhookNosso(i: unknown, url?: string): boolean {
   const u = lerTexto(i, "url") ?? "";
   return (
     (url !== undefined && u === url) ||
     u.includes("/api/public/whatsapp/zernio/") ||
-    /^Nina /.test(lerTexto(i, "name") ?? "")
+    /^Luma /.test(lerTexto(i, "name") ?? "")
   );
 }
 
 /**
  * Webhook desta conexão, para desligar: a url com o caminho /api/public/whatsapp/zernio/<id da
- * conexão> ou o nome exato "Nina <8 letras do id>". Se o item traz accountIds, precisa ter a conta
+ * conexão> ou o nome exato "Luma <8 letras do id>". Se o item traz accountIds, precisa ter a conta
  * desta conexão. Mais estrito que o ehWebhookNosso: a mesma chave da Zernio pode servir outra
- * cópia da Nina (remix com o mesmo número) ou outro cliente, e esses não podem ser desligados.
+ * cópia da Luma (remix com o mesmo número) ou outro cliente, e esses não podem ser desligados.
  */
 function ehWebhookDestaConexao(i: unknown, c: ConexaoServidor): boolean {
   const caminho = (lerTexto(i, "url") ?? "").split(/[?#]/)[0]!.replace(/\/+$/, "");
   const peloEndereco = caminho.endsWith(`/api/public/whatsapp/zernio/${c.id}`);
-  const peloNome = lerTexto(i, "name") === `Nina ${c.id.slice(0, 8)}`;
+  const peloNome = lerTexto(i, "name") === `Luma ${c.id.slice(0, 8)}`;
   if (!peloEndereco && !peloNome) return false;
   const contas = ler(i, "accountIds");
   return !Array.isArray(contas) || contas.length === 0 || contas.includes(c.id_externo);
 }
 
 /**
- * Webhook de outra conexão (o caminho /api/public/whatsapp/zernio/<outro id> ou o nome "Nina <8
+ * Webhook de outra conexão (o caminho /api/public/whatsapp/zernio/<outro id> ou o nome "Luma <8
  * letras de outro id>"), que o configurarWebhook não reaproveita. No Trocar entre duas contas da
  * mesma chave, o desligar da anterior pode terminar depois do teto (ele não é cancelado) e
  * desligaria a entrada que a nova acabou de ligar. Sem reaproveitar, cada conexão tem a sua.
@@ -149,7 +149,7 @@ function ehWebhookDeOutraConexao(i: unknown, c: ConexaoServidor): boolean {
   const caminho = (lerTexto(i, "url") ?? "").split(/[?#]/)[0]!.replace(/\/+$/, "");
   const doCaminho = /\/api\/public\/whatsapp\/zernio\/([^/]+)$/.exec(caminho)?.[1];
   if (doCaminho !== undefined) return doCaminho !== c.id;
-  const doNome = /^Nina ([0-9a-f]{8})$/i.exec(lerTexto(i, "name") ?? "")?.[1];
+  const doNome = /^Luma ([0-9a-f]{8})$/i.exec(lerTexto(i, "name") ?? "")?.[1];
   return doNome !== undefined && doNome.toLowerCase() !== c.id.slice(0, 8).toLowerCase();
 }
 
@@ -323,7 +323,7 @@ export const adaptadorZernio: AdaptadorGateway = {
 
   async enviar(p: PedidoEnvio, c, opcoes) {
     const conversa = conversaDe(p.destino);
-    // sem conversa da Zernio só dá para abrir uma nova com template, o que a Nina não faz
+    // sem conversa da Zernio só dá para abrir uma nova com template, o que a Luma não faz
     if (!conversa) throw new ErroGateway("sem_conversa_zernio", true);
     const corpo: Record<string, unknown> = { accountId: c.id_externo };
     if (p.tipo === "texto") {
@@ -389,13 +389,13 @@ export const adaptadorZernio: AdaptadorGateway = {
   // Sem marcarLida de propósito: a Zernio não documenta um "lido" sem o "digitando". O único
   // jeito de mandar o azul é o POST .../typing, que mostra "digitando..." ao lead por até 25 s
   // (pesquisa, conferência da seção 2). Sem o método, marcarSoLida não pede nada e a conversa
-  // fica sem o azul no WhatsApp até o próximo marcarLidaEDigitando da Nina.
+  // fica sem o azul no WhatsApp até o próximo marcarLidaEDigitando da Luma.
 
   async configurarWebhook(c, url) {
     const segredo = c.segredos["webhookSecret"];
     if (!segredo) throw new ErroGateway("conexao_invalida", true);
-    const nome = `Nina ${c.id.slice(0, 8)}`;
-    // Procura um webhook nosso (a mesma url, o nome "Nina ..." ou o caminho do nosso webhook
+    const nome = `Luma ${c.id.slice(0, 8)}`;
+    // Procura um webhook nosso (a mesma url, o nome "Luma ..." ou o caminho do nosso webhook
     // da Zernio), para atualizar em vez de duplicar. Os outros nossos que sobrarem são
     // desativados (melhor esforço): ficariam falhando e contam no limite de endpoints.
     let existente: string | undefined;
@@ -448,7 +448,7 @@ export const adaptadorZernio: AdaptadorGateway = {
   async desligarWebhook(c) {
     if (!c.segredos["apiKey"]) throw new ErroGateway("conexao_invalida", true);
     // Desativa (isActive: false) cada webhook desta conexão ainda ativo (ehWebhookDestaConexao);
-    // os de terceiros e os de outra cópia da Nina ficam como estão. Falha de rede ou HTTP é lançada.
+    // os de terceiros e os de outra cópia da Luma ficam como estão. Falha de rede ou HTTP é lançada.
     const lista = await chamar(c, "GET", "/webhooks/settings");
     if (lista.status < 200 || lista.status >= 300) throw erroDeStatus(lista.status);
     for (const i of itensDaLista(lista.corpo)) {

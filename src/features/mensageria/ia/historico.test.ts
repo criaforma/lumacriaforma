@@ -58,7 +58,7 @@ describe("carregarHistorico", () => {
     expect(h.some((m) => m.id.startsWith("n"))).toBe(false);
   });
 
-  it("resposta da Nina depois da rodada fica; entrada de outra rodada depois, não", async () => {
+  it("resposta da Luma depois da rodada fica; entrada de outra rodada depois, não", async () => {
     banco.tabelas["mensagens"] = [
       msg("velha", 0),
       msg("r1_entrada", 1, { rodada_id: "r1" }),
@@ -118,7 +118,7 @@ describe("neutralizar e o falso [equipe]", () => {
 });
 
 describe("revisão final", () => {
-  it("bolha da Nina que falhou não entra no histórico; entrada continua", async () => {
+  it("bolha da Luma que falhou não entra no histórico; entrada continua", async () => {
     banco.tabelas["mensagens"] = [
       msg("lead", 1),
       msg("nina_ok", 2, { direcao: "saida", origem: "nina", status: "enviada" }),
@@ -174,7 +174,7 @@ describe("revisão final", () => {
   });
 });
 
-describe("áudio da Nina (a voz)", () => {
+describe("áudio da Luma (a voz)", () => {
   it("entra como o texto falado, sem [áudio]; o da equipe e o do lead continuam marcados", async () => {
     const audio = (id: string, minuto: number, extra: Record<string, unknown>) =>
       msg(id, minuto, {
@@ -214,7 +214,7 @@ describe("áudio da Nina (a voz)", () => {
       role: "assistant",
       content: [{ type: "text", text: "[equipe] [áudio] oi" }],
     });
-    // áudio da Nina sem texto falado não entra
+    // áudio da Luma sem texto falado não entra
     expect(JSON.stringify(r)).not.toContain("[áudio sem transcrição]");
     expect(midia.baixarArquivo).not.toHaveBeenCalled();
   });

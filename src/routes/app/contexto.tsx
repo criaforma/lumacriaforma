@@ -6,7 +6,7 @@ import { TelaContexto } from "@/features/plataforma/contexto";
 
 // O Contexto com dados de exemplo (docs/spec-contexto.md).
 export const Route = createFileRoute("/app/contexto")({
-  head: () => metadadosNina("Contexto", "Gerencie o contexto de atendimento da Nina."),
+  head: () => metadadosNina("Contexto", "Gerencie o contexto de atendimento da Luma."),
   component: TelaContexto,
   // 1ª visita, com o código da área ainda baixando: o esqueleto dela no lugar da área anterior.
   pendingComponent: () => <CarregandoArea area="contexto" />,

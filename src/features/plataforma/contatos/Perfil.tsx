@@ -455,7 +455,7 @@ export function PerfilContato({ contatoId, agora, aoVoltar, aoApagado, avisar }:
             <p className={s.pfPassoCab}>
               <Lightbulb className={s.pfPassoIcone} size={16} strokeWidth={2} aria-hidden="true" />
               <span id={`${base}-passo`}>Próximo passo</span>
-              <span className={s.pfCinza}>sugestão da Nina</span>
+              <span className={s.pfCinza}>sugestão da Luma</span>
             </p>
             <h2 className={s.pfPassoTitulo}>{passo.titulo}</h2>
             <p className={s.pfPassoTexto}>{passo.texto}</p>
@@ -524,7 +524,7 @@ function Acao({
 
 /* ---------- a coluna da direita ---------- */
 
-/** O ícone de quem atende quando não é a Nina nem uma pessoa da equipe. */
+/** O ícone de quem atende quando não é a Luma nem uma pessoa da equipe. */
 function IconeQuem({ tipo }: { tipo: QuemAtende["tipo"] }) {
   if (tipo === "celular") return <Smartphone size={16} strokeWidth={2} />;
   if (tipo === "falha") return <TriangleAlert size={16} strokeWidth={2} />;
@@ -532,7 +532,7 @@ function IconeQuem({ tipo }: { tipo: QuemAtende["tipo"] }) {
 }
 
 /**
- * O "Quem atende", pequeno e sem botão (assumir e devolver ficam na aba Conversa): o símbolo da Nina
+ * O "Quem atende", pequeno e sem botão (assumir e devolver ficam na aba Conversa): o símbolo da Luma
  * ou as iniciais de quem atende, o nome, a bolinha de ao vivo no canto, a etapa e, só para o admin, o
  * custo de IA da conversa.
  */
@@ -561,9 +561,9 @@ function CartaoQuem({
   return (
     <section className={s.pfCartao} aria-label="Quem atende">
       {quem.aoVivo ? (
-        <span className={s.pfVivo} title="Ao vivo: a Nina está conversando agora">
+        <span className={s.pfVivo} title="Ao vivo: a Luma está conversando agora">
           <i className={s.pfVivoPonto} aria-hidden="true" />
-          <span className={s.pfSr}>Ao vivo: a Nina está conversando agora</span>
+          <span className={s.pfSr}>Ao vivo: a Luma está conversando agora</span>
         </span>
       ) : null}
       <div className={s.pfQuem}>

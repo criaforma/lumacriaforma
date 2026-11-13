@@ -48,7 +48,7 @@ export type MensagemDaLinha = Pick<Tables<"mensagens">, "id" | "origem" | "tipo"
 export type Situacao = {
   /** O selo do avatar e a cor do ponto. */
   quem: SeloLead;
-  /** A linha de situação, curta: "Nina atendendo · Qualificado", "A Nina pediu ajuda". */
+  /** A linha de situação, curta: "Luma atendendo · Qualificado", "A Luma pediu ajuda". */
   texto: string;
   /** A mesma situação por extenso, para o leitor de tela. Padrão: `texto`. */
   descricao?: string | undefined;
@@ -56,7 +56,7 @@ export type Situacao = {
   iniciaisMembro?: string | null | undefined;
   /** Etapa final: o ponto fica verde (ganho) ou cinza (perdido). */
   desfecho?: "ganho" | "perdido" | null | undefined;
-  /** A Nina está escrevendo: a prévia vira "Nina digitando…". */
+  /** A Luma está escrevendo: a prévia vira "Luma digitando…". */
   digitando?: boolean | undefined;
 };
 
@@ -64,20 +64,20 @@ export type Situacao = {
 
 /** O motivo da passagem por extenso (cabeçalho, ficha, leitor de tela). */
 export const MOTIVO_LONGO: Record<Enums<"motivo_humano">, string> = {
-  nina_passou: "a Nina decidiu passar",
+  nina_passou: "a Luma decidiu passar",
   humano_tela: "alguém respondeu pela tela",
   humano_celular: "alguém respondeu pelo WhatsApp do celular",
   chave_invalida: "a chave de IA está inválida",
   sem_credito: "acabou o crédito da chave de IA",
   audio_sem_transcricao: "áudio sem transcrição",
-  limite_passos: "a Nina chegou ao limite de passos",
+  limite_passos: "a Luma chegou ao limite de passos",
   erro_provedor: "erro no provedor de IA",
-  envio_falhou: "a mensagem da Nina não foi entregue",
+  envio_falhou: "a mensagem da Luma não foi entregue",
 };
 
 /** O motivo curto, para a lista (a coluna é estreita). */
 export const MOTIVO_CURTO: Record<Enums<"motivo_humano">, string> = {
-  nina_passou: "A Nina pediu ajuda",
+  nina_passou: "A Luma pediu ajuda",
   humano_tela: "Respondida pela tela",
   humano_celular: "Pelo celular da empresa",
   chave_invalida: "Chave de IA inválida",
@@ -88,7 +88,7 @@ export const MOTIVO_CURTO: Record<Enums<"motivo_humano">, string> = {
   envio_falhou: "Mensagem não entregue",
 };
 
-/** Motivos em que a Nina parou por falha (selo vermelho), e não porque decidiu passar. */
+/** Motivos em que a Luma parou por falha (selo vermelho), e não porque decidiu passar. */
 export const MOTIVOS_FALHA: readonly Enums<"motivo_humano">[] = [
   "chave_invalida",
   "sem_credito",
@@ -135,9 +135,9 @@ type EntradaSituacao = Pick<
 
 /**
  * A situação da conversa nos 5 casos do Chat final:
- * - a Nina atende (`modo` nina);
+ * - a Luma atende (`modo` nina);
  * - uma pessoa da equipe assumiu (tem responsável);
- * - aguardando alguém: a Nina passou e ninguém respondeu ainda (vira "falha" quando ela parou por erro);
+ * - aguardando alguém: a Luma passou e ninguém respondeu ainda (vira "falha" quando ela parou por erro);
  * - respondida pelo celular da empresa (modo humano, sem responsável e sem espera).
  * Em Ganho e Perdido, a etapa vem antes de quem atende ("Ganho · Com você").
  */
@@ -177,7 +177,7 @@ export function situacaoDe(
   let iniciaisMembro: string | null = null;
   if (conversa.modo === "nina") {
     quem = "nina";
-    rotuloQuem = "Nina atendendo";
+    rotuloQuem = "Luma atendendo";
   } else if (conversa.responsavel_id) {
     quem = "membro";
     const nome = responsavel?.nome.trim();
@@ -340,14 +340,14 @@ export function LinhaConversa({
     : ultima.origem === "lead"
       ? ""
       : ultima.origem === "nina"
-        ? "Nina: "
+        ? "Luma: "
         : ultima.origem === "humano_celular"
           ? "Celular: "
           : `${autorUltima?.trim() || "Equipe"}: `;
   let prev: string;
   let tomPrev: "digita" | "falhou" | undefined;
   if (situacao.digitando) {
-    prev = "Nina digitando…";
+    prev = "Luma digitando…";
     tomPrev = "digita";
   } else if (ultima && saida && ultima.status === "falhou") {
     prev = `Não enviada: ${resumoMensagem(ultima)}`;

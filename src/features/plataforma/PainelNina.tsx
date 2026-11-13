@@ -46,14 +46,14 @@ export interface MensagemPainel {
   id: number;
   de: "eu" | "nina";
   texto: string;
-  /** Mensagem da Nina com o botão que abre a área. */
+  /** Mensagem da Luma com o botão que abre a área. */
   area?: AreaId;
   botao?: string;
 }
 
 export const ID_PAINEL = "nina-painel";
 export const idAtalho = (i: number) => `np-atalho-${i}`;
-/** O botão "Abrir o …" da resposta da Nina: o foco vai para ele quando a resposta chega. */
+/** O botão "Abrir o …" da resposta da Luma: o foco vai para ele quando a resposta chega. */
 export const idAcao = (idMensagem: number) => `np-acao-${idMensagem}`;
 
 interface Props {
@@ -72,7 +72,7 @@ interface Props {
   aoFechar: () => void;
 }
 
-/** "Fale com a Nina": a mesma linguagem do chat do onboarding (E4), com atalhos no lugar do campo de texto. */
+/** "Fale com a Luma": a mesma linguagem do chat do onboarding (E4), com atalhos no lugar do campo de texto. */
 export function PainelNina({
   fase,
   telaCheia,
@@ -138,7 +138,7 @@ export function PainelNina({
           </button>
           <NinaSimbolo decorativo tamanho={40} estado={digitando ? "fala" : "acordada"} digitando={digitando} />
           <div className={s.cabTexto}>
-            <h2 id="np-titulo">Fale com a Nina</h2>
+            <h2 id="np-titulo">Fale com a Luma</h2>
             <p>{digitando ? "digitando…" : "Online · atalhos para as áreas"}</p>
           </div>
           <button type="button" className={cx(s.botaoIcone, s.min)} onClick={aoMinimizar} aria-label="Minimizar a conversa (Esc)">
@@ -149,7 +149,7 @@ export function PainelNina({
           </button>
         </header>
         <div className={s.rolo}>
-          <div className={s.lista} role="log" aria-live="polite" aria-label="Conversa com a Nina">
+          <div className={s.lista} role="log" aria-live="polite" aria-label="Conversa com a Luma">
             <div className={s.boas}>
               <p className={s.olho}>{olho}</p>
               <h3 className={s.saudacao}>{saudacao}</h3>
@@ -160,11 +160,11 @@ export function PainelNina({
                 {m.de === "nina" && novoTurno ? (
                   <p className={s.autor}>
                     <NinaSimbolo decorativo tamanho={20} />
-                    <span>Nina</span>
+                    <span>Luma</span>
                   </p>
                 ) : null}
                 <p className={s.texto}>
-                  <span className={s.sr}>{m.de === "eu" ? "Você: " : "Nina: "}</span>
+                  <span className={s.sr}>{m.de === "eu" ? "Você: " : "Luma: "}</span>
                   {m.texto}
                 </p>
                 {m.area && m.botao ? (
@@ -188,7 +188,7 @@ export function PainelNina({
                   <i />
                   <i />
                 </span>
-                <span className={s.sr}>A Nina está digitando</span>
+                <span className={s.sr}>A Luma está digitando</span>
               </div>
             ) : null}
           </div>
@@ -203,7 +203,7 @@ export function PainelNina({
                   type="button"
                   className={s.chip}
                   onClick={() => {
-                    // os atalhos somem enquanto a Nina responde: o foco espera no painel, e não no body,
+                    // os atalhos somem enquanto a Luma responde: o foco espera no painel, e não no body,
                     // até ir para o botão "Abrir o …" da resposta
                     document.getElementById(ID_PAINEL)?.focus({ preventScroll: true });
                     aoAtalho(a);

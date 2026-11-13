@@ -83,16 +83,16 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Configuração" })).toHaveAttribute("id", "area-configuracao");
 
     const saude = screen.getByTestId("cfg-saude");
-    expect(within(saude).getByRole("heading", { name: "A Nina está atendendo" })).toBeInTheDocument();
-    expect(within(saude).getByRole("img", { name: "Nina, atendendo" })).toBeInTheDocument();
+    expect(within(saude).getByRole("heading", { name: "A Luma está atendendo" })).toBeInTheDocument();
+    expect(within(saude).getByRole("img", { name: "Luma, atendendo" })).toBeInTheDocument();
     const fio = within(saude).getByRole("list");
     const pecas = within(fio).getAllByRole("button").map((b) => b.getAttribute("aria-label"));
     expect(pecas).toEqual([
       "Recebe, WhatsApp: Conectado · Z-API. Ver os detalhes.",
-      "Escuta, Áudios em texto: Não configurada · a Nina pede texto. Ver os detalhes.",
+      "Escuta, Áudios em texto: Não configurada · a Luma pede texto. Ver os detalhes.",
       "Espera, Junta as mensagens: Espera 8 s, no máximo 60 s. Ver os detalhes.",
       "Responde, Cérebro: Ativa · Claude Haiku 5.5. Ver os detalhes.",
-      "Fala, Voz da Nina: Não configurada · responde em texto. Ver os detalhes.",
+      "Fala, Voz da Luma: Não configurada · responde em texto. Ver os detalhes.",
     ]);
     // a escuta não configurada é atenção (areia), não parada; a voz sem chave fica neutra
     expect(fio.querySelectorAll('[data-estado="ok"]')).toHaveLength(3);
@@ -127,19 +127,19 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     expect(screen.getByTestId("cfg-valor-teto").textContent).toBe("60s");
   });
 
-  it("Conferir tudo agora: uma peça de cada vez, e no fim o check da Nina", async () => {
+  it("Conferir tudo agora: uma peça de cada vez, e no fim o check da Luma", async () => {
     montar();
     expect(screen.getByText("Confere as cinco peças agora, sem falar com nenhum lead.")).toBeInTheDocument();
     fireEvent.click(botao("Conferir tudo agora"));
     expect(screen.getByRole("heading", { name: "Conferindo as cinco peças" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Nina, conferindo" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Luma, conferindo" })).toBeInTheDocument();
     await andar(1000);
     expect(screen.getByRole("heading", { name: "Tudo certo nas cinco peças" })).toBeInTheDocument();
-    expect(screen.getByText("A conexão e o cérebro responderam. Só os áudios ainda não viram texto: a Nina pede para o lead escrever.")).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Nina, tudo certo" })).toBeInTheDocument();
+    expect(screen.getByText("A conexão e o cérebro responderam. Só os áudios ainda não viram texto: a Luma pede para o lead escrever.")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Luma, tudo certo" })).toBeInTheDocument();
     expect(botao("Conferir de novo")).toBeInTheDocument();
     await andar(2000);
-    expect(screen.getByRole("img", { name: "Nina, atendendo" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Luma, atendendo" })).toBeInTheDocument();
   });
 
   it("Testar a conexão agora: gira o logo, avisa e marca 'testado agora'", async () => {
@@ -153,11 +153,11 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     expect(screen.getAllByText("A Z-API respondeu. O WhatsApp está conectado.").length).toBeGreaterThan(0);
   });
 
-  it("Desconectar pede confirmação: Cancelar e Esc não mudam nada; Desconectar para a Nina", async () => {
+  it("Desconectar pede confirmação: Cancelar e Esc não mudam nada; Desconectar para a Luma", async () => {
     montar();
     fireEvent.click(botao("Desconectar", cartao("whats")));
     let dlg = screen.getByRole("alertdialog", { name: "Desconectar o WhatsApp?" });
-    expect(dlg).toHaveTextContent("A Nina para de receber e de responder mensagens no (11) 90000-0000");
+    expect(dlg).toHaveTextContent("A Luma para de receber e de responder mensagens no (11) 90000-0000");
     fireEvent.click(botao("Cancelar", dlg));
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     expect(within(cartao("whats")).getByText("Conectado")).toBeInTheDocument();
@@ -191,8 +191,8 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     const w = cartao("whats");
     expect(within(w).getByText("Desconectado")).toBeInTheDocument();
     expect(within(w).getByRole("alert")).toHaveTextContent("Você desconectou este número pela Configuração.");
-    expect(screen.getByRole("heading", { name: "A Nina parou de atender" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Nina, parada" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Luma parou de atender" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Luma, parada" })).toBeInTheDocument();
     // o conserto aparece no cartão e na saúde
     expect(screen.getAllByRole("button", { name: "Conectar de novo" })).toHaveLength(2);
     expect(screen.queryByRole("button", { name: "Testar a conexão agora" })).not.toBeInTheDocument();
@@ -245,7 +245,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     expect(campo).toHaveAttribute("type", "password");
     fireEvent.change(campo, { target: { value: "sk-ant-invalida-1" } });
     fireEvent.click(botao("Validar a chave", f));
-    expect(screen.getByRole("img", { name: "Nina, conferindo" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Luma, conferindo" })).toBeInTheDocument();
     await andar(1500);
     const erro = within(f).getByRole("alert");
     expect(erro).toHaveTextContent("A Anthropic recusou a chave.");
@@ -261,7 +261,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     fireEvent.change(marcado, { target: { value: "sk-ant-nova-ABCD9" } });
     fireEvent.click(botao("Validar a chave", f));
     await andar(1500);
-    expect(within(f).getByRole("heading", { name: "A Nina já usa a chave nova." })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { name: "A Luma já usa a chave nova." })).toBeInTheDocument();
     expect(within(f).getByText("chave terminada em BCD9")).toBeInTheDocument();
     fireEvent.click(botao("Voltar para a Configuração", f));
     const c = cartao("cerebro");
@@ -300,7 +300,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     expect(within(w).queryByText("Conectado · testado agora")).not.toBeInTheDocument();
     expect(within(w).getByText("Conectado")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Tudo certo nas cinco peças" })).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "A Nina está atendendo" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Luma está atendendo" })).toBeInTheDocument();
   });
 
   it("sem chave de resposta: 'Conectar uma chave' deixa escolher o provedor", () => {
@@ -336,7 +336,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     expect(dlg.closest('[data-identidade="subido"]')).not.toBeNull();
     fireEvent.click(botao("Desconectar", dlg));
     await andar(0);
-    const aviso = screen.getAllByText("WhatsApp desconectado. A Nina parou de atender.").find((el) => el.closest("[aria-hidden='true']"));
+    const aviso = screen.getAllByText("WhatsApp desconectado. A Luma parou de atender.").find((el) => el.closest("[aria-hidden='true']"));
     expect(aviso).toBeDefined();
     expect(aviso!.closest('[data-identidade="subido"]')).not.toBeNull();
   });
@@ -419,7 +419,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     await andar(200);
     expect(fluxo()).toBeNull();
     expect(within(cartao("cerebro")).getByRole("heading", { name: "Claude Sonnet 5.5" })).toBeInTheDocument();
-    expect(screen.getAllByText("A Nina passou a responder com o Claude Sonnet 5.5.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("A Luma passou a responder com o Claude Sonnet 5.5.").length).toBeGreaterThan(0);
   });
 
   it("Escuta de áudio: conectar a Groq liga a escuta", async () => {
@@ -431,7 +431,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     fireEvent.change(within(f).getByLabelText("Chave da Groq"), { target: { value: "gsk_teste_WXYZ" } });
     fireEvent.click(botao("Validar a chave", f));
     await andar(1500);
-    expect(within(f).getByRole("heading", { name: "A Nina já entende áudios." })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { name: "A Luma já entende áudios." })).toBeInTheDocument();
     fireEvent.click(botao("Voltar para a Configuração", f));
     const e = cartao("escuta");
     expect(within(e).getByRole("heading", { name: "Ativa, com a Groq" })).toBeInTheDocument();
@@ -446,10 +446,10 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     expect(cartao("escuta").compareDocumentPosition(v) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(v.compareDocumentPosition(cartao("ritmo")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(within(screen.getByRole("list")).getAllByRole("button")).toHaveLength(5);
-    expect(within(v).getByText("Voz da Nina")).toHaveAttribute("id", "cfg-m-voz");
+    expect(within(v).getByText("Voz da Luma")).toHaveAttribute("id", "cfg-m-voz");
     expect(within(v).getByRole("heading", { level: 2, name: "Não configurada" })).toHaveAttribute("id", "cfg-h-voz");
     expect(within(v).getByText("Sem chave")).toBeInTheDocument();
-    expect(within(v).getByRole("heading", { level: 3, name: "A Nina ainda não tem voz" })).toBeInTheDocument();
+    expect(within(v).getByRole("heading", { level: 3, name: "A Luma ainda não tem voz" })).toBeInTheDocument();
 
     fireEvent.click(botao("Conectar a ElevenLabs", v));
     const f = fluxo()!;
@@ -462,7 +462,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     fireEvent.change(within(f).getByLabelText("Chave da ElevenLabs"), { target: { value: "sk_teste_1234567890abcd" } });
     fireEvent.click(botao("Validar a chave", f));
     await andar(1500);
-    expect(within(f).getByRole("heading", { name: "A voz da Nina está conectada." })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { name: "A voz da Luma está conectada." })).toBeInTheDocument();
     expect(within(f).getByText("chave terminada em ABCD")).toBeInTheDocument();
     expect(within(f).getByRole("img", { name: "ElevenLabs" })).toHaveAttribute("src", "/logos/elevenlabs-icone.svg");
     // a face é o logo da ElevenLabs, nunca o monograma "G" da Groq
@@ -472,15 +472,15 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     expect(within(f).getByText("Usar esta chave na escuta também?")).toBeInTheDocument();
     expect(
       within(f).getByText(
-        "Hoje a Nina já ouve os áudios com a chave da voz, porque não há chave de escuta. No Sim, a chave fica também no cartão Escuta e continua lá se você tirar a voz.",
+        "Hoje a Luma já ouve os áudios com a chave da voz, porque não há chave de escuta. No Sim, a chave fica também no cartão Escuta e continua lá se você tirar a voz.",
       ),
     ).toBeInTheDocument();
     expect(document.getElementById("val-pri")).toHaveTextContent("Sim, usar na escuta também");
     fireEvent.click(botao("Não, só na voz", f));
     await andar(900);
     expect(fluxo()).toBe(f);
-    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Nina" })).toBeInTheDocument();
-    expect(within(f).getByText("Ouça e escolha a voz que a Nina usa nos áudios.")).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Luma" })).toBeInTheDocument();
+    expect(within(f).getByText("Ouça e escolha a voz que a Luma usa nos áudios.")).toBeInTheDocument();
     const grupo = within(f).getByRole("radiogroup", { name: "Vozes da conta da ElevenLabs" });
     expect(within(grupo).getAllByRole("radio").map((r) => r.textContent)).toEqual([
       "Voz de exemplo APortuguês",
@@ -501,7 +501,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     expect(v.textContent).toContain("terminada em ABCD");
     expect(within(v).getByText("Voz de exemplo B")).toBeInTheDocument();
     expect(botao("Trocar a voz", v)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Fala, Voz da Nina: Ativa · Voz de exemplo B. Ver os detalhes." })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Fala, Voz da Luma: Ativa · Voz de exemplo B. Ver os detalhes." })).toBeInTheDocument();
     // sem chave de áudio e com o cérebro da Anthropic, a chave da voz passa a transcrever
     expect(within(cartao("escuta")).getByRole("heading", { name: "Ativa, usando a chave da voz" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Escuta, Áudios em texto: Ativa · chave da voz \(ElevenLabs\)/ })).toBeInTheDocument();
@@ -511,10 +511,10 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     expect(within(fluxo()!).getByRole("heading", { level: 2, name: "Trocar a chave da ElevenLabs" })).toBeInTheDocument();
     fireEvent.click(botao("Cancelar", fluxo()!));
 
-    // cancelar o diálogo devolve o foco ao botão; confirmar remove (e diz que a Nina passa a pedir texto)
+    // cancelar o diálogo devolve o foco ao botão; confirmar remove (e diz que a Luma passa a pedir texto)
     fireEvent.click(botao("Remover a chave de voz", v));
     let dlg = screen.getByRole("alertdialog", { name: "Remover a chave de voz?" });
-    expect(dlg.textContent).toContain("os áudios dos leads deixam de virar texto: a Nina pede para o lead escrever");
+    expect(dlg.textContent).toContain("os áudios dos leads deixam de virar texto: a Luma pede para o lead escrever");
     fireEvent.click(botao("Cancelar", dlg));
     await andar(100);
     expect(document.activeElement).toBe(document.getElementById("cfg-remover-voz"));
@@ -524,7 +524,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     await andar(50);
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     expect(within(v).getByRole("heading", { name: "Não configurada" })).toBeInTheDocument();
-    expect(screen.getAllByText("Chave de voz removida. Sem escuta, a Nina pede para o lead escrever.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Chave de voz removida. Sem escuta, a Luma pede para o lead escrever.").length).toBeGreaterThan(0);
     expect(within(cartao("escuta")).getByRole("heading", { name: "Não configurada" })).toBeInTheDocument();
     await andar(300);
     expect(document.activeElement).toBe(document.getElementById("cfg-h-voz"));
@@ -552,7 +552,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     fireEvent.click(botao("Escolher a voz", v));
     const f = fluxo()!;
     expect(f).toHaveAttribute("data-fluxo", "vozes");
-    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Nina" })).toBeInTheDocument();
+    expect(within(f).getByRole("heading", { level: 2, name: "Escolher a voz da Luma" })).toBeInTheDocument();
     expect(cartao("voz").className).toMatch(/cfOculto/);
     expect(cartao("ritmo").className).toMatch(/cfOculto/);
     await andar(50);
@@ -562,7 +562,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     expect(fluxo()).toBeNull();
     expect(within(v).getByText("Voz de exemplo C")).toBeInTheDocument();
     expect(within(v).getByText("Chave ativa").closest("p")).toHaveAttribute("data-tom", "ok");
-    expect(within(v).queryByText(/Escolha a voz da Nina/)).not.toBeInTheDocument();
+    expect(within(v).queryByText(/Escolha a voz da Luma/)).not.toBeInTheDocument();
     await andar(300);
     expect(document.activeElement).toBe(document.getElementById("cfg-h-voz"));
   });
@@ -591,7 +591,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     // no "Nunca", o nó da voz fica neutro
     fireEvent.click(within(v).getByRole("radio", { name: "Nunca" }));
     await andar(50);
-    expect(screen.getByRole("button", { name: "Fala, Voz da Nina: Desligada · responde em texto. Ver os detalhes." })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Fala, Voz da Luma: Desligada · responde em texto. Ver os detalhes." })).toBeInTheDocument();
   });
 
   it("no StrictMode (a prévia do Lovable roda em desenvolvimento): o modo salva e o 'Conferir tudo' chega ao fim", async () => {
@@ -614,18 +614,18 @@ describe("Configuração 3 · o caminho da mensagem", () => {
 
   it("Voz: os 4 avisos do cartão, na prioridade", () => {
     const casos: [Parameters<typeof comVoz>, string, string][] = [
-      [[{ status: "sem_credito" }, { voz_id: "exemplo-voz-a", voz_nome: "Voz de exemplo A" }], "Sem crédito na ElevenLabs. A Nina está respondendo em texto até a conta ser recarregada.", "Sem crédito"],
-      [[{ status: "invalida" }, { voz_id: "exemplo-voz-a", voz_nome: "Voz de exemplo A", voz_erro: "voz_nao_encontrada" }], "Chave inválida. A Nina está respondendo em texto: troque a chave da ElevenLabs.", "Chave inválida"],
-      [[{}, { voz_id: "voz-sumida", voz_nome: "Rachel", voz_erro: "voz_nao_encontrada" }], "A voz escolhida não existe mais na conta. Escolha outra; até lá, a Nina responde em texto.", "Voz não encontrada"],
-      [[{}, {}], "Escolha a voz da Nina. Sem voz, ela responde em texto.", "Sem voz escolhida"],
+      [[{ status: "sem_credito" }, { voz_id: "exemplo-voz-a", voz_nome: "Voz de exemplo A" }], "Sem crédito na ElevenLabs. A Luma está respondendo em texto até a conta ser recarregada.", "Sem crédito"],
+      [[{ status: "invalida" }, { voz_id: "exemplo-voz-a", voz_nome: "Voz de exemplo A", voz_erro: "voz_nao_encontrada" }], "Chave inválida. A Luma está respondendo em texto: troque a chave da ElevenLabs.", "Chave inválida"],
+      [[{}, { voz_id: "voz-sumida", voz_nome: "Rachel", voz_erro: "voz_nao_encontrada" }], "A voz escolhida não existe mais na conta. Escolha outra; até lá, a Luma responde em texto.", "Voz não encontrada"],
+      [[{}, {}], "Escolha a voz da Luma. Sem voz, ela responde em texto.", "Sem voz escolhida"],
     ];
     for (const [args, aviso, estado] of casos) {
       const r = montar({ inicial: comVoz(...args) });
       const v = cartao("voz");
       expect(within(v).getByText(aviso)).toBeInTheDocument();
       expect(within(v).getByText(estado).closest("p")).toHaveAttribute("data-tom", "atencao");
-      // a falha da fala nunca para a Nina: o nó da voz fica em atenção, nunca em erro
-      const no = screen.getByRole("button", { name: /^Fala, Voz da Nina:/ });
+      // a falha da fala nunca para a Luma: o nó da voz fica em atenção, nunca em erro
+      const no = screen.getByRole("button", { name: /^Fala, Voz da Luma:/ });
       expect(no.querySelector("[data-estado]")).toHaveAttribute("data-estado", "atencao");
       r.unmount();
     }
@@ -641,13 +641,13 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     const v = cartao("voz");
     expect(
       within(v).getByText(
-        "Chave inválida: falta um acesso. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices; depois, troque a chave aqui. Até lá, a Nina responde em texto.",
+        "Chave inválida: falta um acesso. Na ElevenLabs, edite a chave e ligue User, Text to Speech, Speech to Text e Voices; depois, troque a chave aqui. Até lá, a Luma responde em texto.",
       ),
     ).toBeInTheDocument();
-    expect(within(v).queryByText("Chave inválida. A Nina está respondendo em texto: troque a chave da ElevenLabs.")).not.toBeInTheDocument();
+    expect(within(v).queryByText("Chave inválida. A Luma está respondendo em texto: troque a chave da ElevenLabs.")).not.toBeInTheDocument();
     expect(within(v).getByText("Chave inválida").closest("p")).toHaveAttribute("data-tom", "atencao");
     // na Saúde, o mesmo detalhe da chave inválida, em atenção (nunca erro)
-    const no = screen.getByRole("button", { name: "Fala, Voz da Nina: Chave inválida · responde em texto. Ver os detalhes." });
+    const no = screen.getByRole("button", { name: "Fala, Voz da Luma: Chave inválida · responde em texto. Ver os detalhes." });
     expect(no.querySelector("[data-estado]")).toHaveAttribute("data-estado", "atencao");
     expect(botao("Trocar a chave de voz", v)).toBeEnabled();
   });
@@ -663,12 +663,12 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     expect(screen.getByRole("heading", { name: "Tudo certo nas cinco peças" })).toBeInTheDocument();
     // a frase da Saúde (e o anúncio do leitor de tela, que repete título e frase)
     expect(within(screen.getByTestId("cfg-saude")).getByText(/As respostas em áudio sairiam em texto\.$/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Fala, Voz da Nina: Sem fala: a resposta iria em texto. Ver os detalhes." })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Fala, Voz da Luma: Sem fala: a resposta iria em texto. Ver os detalhes." })).toBeInTheDocument();
     fireEvent.click(botao("Remover a chave de voz", v));
     fireEvent.click(botao("Remover", screen.getByRole("alertdialog")));
     await andar(50);
     expect(screen.queryByRole("heading", { name: "Tudo certo nas cinco peças" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Fala, Voz da Nina: Não configurada · responde em texto. Ver os detalhes." })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Fala, Voz da Luma: Não configurada · responde em texto. Ver os detalhes." })).toBeInTheDocument();
   });
 
   it("Cancelar e Esc fecham o fluxo sem mudar nada", () => {
@@ -699,7 +699,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     fireEvent.click(botao("Esperar 1 segundo a mais", r));
     fireEvent.click(botao("Salvar o ritmo", r));
     await andar(200);
-    expect(screen.getAllByText("Ritmo salvo. A Nina espera 9 s depois da última mensagem, até 60 s.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Ritmo salvo. A Luma espera 9 s depois da última mensagem, até 60 s.").length).toBeGreaterThan(0);
     expect(within(r).queryByText("Mudanças ainda não salvas")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Espera, Junta as mensagens: Espera 9 s, no máximo 60 s/ })).toBeInTheDocument();
   });
@@ -718,7 +718,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
   it("a linha do tempo explica o ritmo com o exemplo de 3 mensagens", () => {
     montar();
     fireEvent.click(botao("Ver como funciona", cartao("ritmo")));
-    expect(screen.getByText("Exemplo: o lead manda 3 mensagens em 5 s. A Nina responde 13 s depois da primeira.")).toBeInTheDocument();
+    expect(screen.getByText("Exemplo: o lead manda 3 mensagens em 5 s. A Luma responde 13 s depois da primeira.")).toBeInTheDocument();
   });
 
   it("atendente: só o aviso curto (título, frase e 'Ir para o Chat'), sem a situação das peças", () => {
@@ -744,7 +744,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
       inicial: (b) => ({ ...b, conexao: { ...b.conexao!, status: "desconectada", ultimo_erro: "O número saiu do WhatsApp no celular." } }),
     });
     expect(screen.getByText("Só o admin vê a Configuração.")).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "A Nina parou de atender" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "A Luma parou de atender" })).not.toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
@@ -752,13 +752,13 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     montar({
       inicial: (b) => ({ ...b, chaves: b.chaves.map((c) => ({ ...c, status: "sem_credito" as const })) }),
     });
-    expect(screen.getByRole("heading", { name: "A Nina parou de responder" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Luma parou de responder" })).toBeInTheDocument();
     const c = cartao("cerebro");
     expect(within(c).getByRole("alert")).toHaveTextContent("ficou sem crédito");
     fireEvent.click(botao("Testar a chave de novo", c));
     await andar(400);
     expect(within(c).getByText("Chave ativa")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "A Nina está atendendo" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Luma está atendendo" })).toBeInTheDocument();
   });
 
   it("Z-API desconectada sozinha: 'Mostrar o QR code' abre o QR no cartão e, conectado, confere com os dados guardados", async () => {
@@ -771,7 +771,7 @@ describe("Configuração 3 · o caminho da mensagem", () => {
     fireEvent.click(botao("Mostrar o QR code", w));
     await andar(400);
     expect(within(cartao("whats")).getByText("Conectado · testado agora")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "A Nina está atendendo" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Luma está atendendo" })).toBeInTheDocument();
   });
 
   it("clicar numa peça do fio leva o foco ao título do cartão", async () => {

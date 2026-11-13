@@ -39,13 +39,13 @@ import type { ConfiguracaoDados, Leitura, Resultado, VersaoContextoBanco } from 
 //   quem sai no meio recomeçar dali (decisão 14d);
 // - salvarConexao e salvarChaveIA: as funções de servidor da mensageria (só admin). A falha da
 //   chamada (rede, sessão) sobe como rejeição, como nos validadores, para a tela saber dizer qual foi;
-// - listarVozes e escolherVoz: a lista de vozes da conta da ElevenLabs e a voz da Nina (spec do uso
+// - listarVozes e escolherVoz: a lista de vozes da conta da ElevenLabs e a voz da Luma (spec do uso
 //   da voz, C4), do mesmo jeito;
 // - usarChaveElevenLabs: a cópia, no servidor, da chave da voz para a escuta (spec da escuta com a
 //   ElevenLabs, E4 e P8), do mesmo jeito;
 // - salvarContexto: a rpc contexto_salvar, com origem onboarding e a versão atual como base;
 // - concluir: a rpc concluir_onboarding (pode repetir sem efeito); deu certo, pede um toque no
-//   motor sem esperar (spec-motor-acordado), para a Nina começar a atender já.
+//   motor sem esperar (spec-motor-acordado), para a Luma começar a atender já.
 
 /** Os gateways que o onboarding oferece: o conector do Lovable saiu (decisão 14a). */
 export type GatewayOnboarding = Exclude<Gateway, "lovable">;
@@ -80,7 +80,7 @@ export interface GravadoOnboarding {
    * voz), em uso para o servidor.
    */
   escuta: boolean;
-  /** O Contexto atual (a versão de maior id, a mesma que a Nina usa). */
+  /** O Contexto atual (a versão de maior id, a mesma que a Luma usa). */
   contexto: { id: number; respostas: RespostasGravadas } | null;
 }
 
@@ -100,7 +100,7 @@ export interface ServidorOnboarding {
   pedirQr: (entrada: EntradaQr) => Promise<ResultadoPedirQr>;
   /** As vozes da conta da chave de voz guardada e a voz escolhida hoje. Não grava. */
   listarVozes: () => Promise<ResultadoListarVozes>;
-  /** Confere a voz na ElevenLabs e a grava como a voz da Nina (configuracao). */
+  /** Confere a voz na ElevenLabs e a grava como a voz da Luma (configuracao). */
   escolherVoz: (entrada: EntradaEscolherVoz) => Promise<ResultadoEscolherVoz>;
   /** Tira o celular da instância ("Desconectar e ler de novo", mensageria/qr.functions). Não grava. */
   desconectarCelular: (entrada: EntradaDesconectarCelular) => Promise<ResultadoDesconectarCelularConexao>;
@@ -234,7 +234,7 @@ export function criarAcoesOnboardingBanco({ cliente, queryClient, base, aoGravar
         atual ? { ...atual, onboarding_concluido_em: data } : atual,
       );
       void queryClient.invalidateQueries({ queryKey: CHAVES.configuracao });
-      // a Nina já pode atender: o toque sai sem esperar (um toque que falha é aceito, decisão 2)
+      // a Luma já pode atender: o toque sai sem esperar (um toque que falha é aceito, decisão 2)
       if (acordarMotor) {
         try {
           void Promise.resolve(acordarMotor()).catch(() => {});

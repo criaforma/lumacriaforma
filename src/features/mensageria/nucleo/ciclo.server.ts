@@ -3,7 +3,7 @@
 // resposta, e a rota segue rodando até ~50 s. Por isso a rota roda rodarLaco({ inicioEm }), com orçamento de 45 s contado do
 // início do pedido, que repete a passada (rodarCiclo) enquanto houver tempo, cada uma com o
 // prazo absoluto que sobra (fimEm).
-// Ordem de uma passada: eventos pendentes (só na 1ª passada), mídias (5), rodadas da Nina (3 por
+// Ordem de uma passada: eventos pendentes (só na 1ª passada), mídias (5), rodadas da Luma (3 por
 // vez), envios (20). A limpeza de eventos_webhook com mais de 30 dias é do relógio do banco
 // (manutencao_nina), não do motor. O prazo é conferido entre itens. Nenhuma rodada
 // começa com menos de 20 s até o fim, nem mídia com menos de 15 s; o prazo vai junto para

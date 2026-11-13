@@ -335,7 +335,7 @@ async function configurarWebhook(c: ConexaoServidor, url: string): Promise<void>
  * Desliga o webhook da instância (enabled: false), com a URL que está gravada nela: o adaptador
  * não sabe a origem do app, e o webhook/set exige url. A URL vem do GET webhook/find. Se ela não
  * é a desta conexão (o caminho termina em /api/public/whatsapp/evolution/<id da conexão>, com ou
- * sem ?t=) ou já está desligada, não mexe: a instância pode apontar para outra cópia da Nina.
+ * sem ?t=) ou já está desligada, não mexe: a instância pode apontar para outra cópia da Luma.
  * Falha de rede ou HTTP é lançada.
  */
 async function desligarWebhook(c: ConexaoServidor): Promise<void> {

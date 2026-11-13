@@ -1,4 +1,4 @@
-// Base dos testes do banco da Nina: o PGlite (o Postgres dentro do Node) com a imitação do
+// Base dos testes do banco da Luma: o PGlite (o Postgres dentro do Node) com a imitação do
 // Supabase e as migrations do repositório.
 //
 // Banco-base, montado nesta ordem:

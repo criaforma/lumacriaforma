@@ -336,7 +336,7 @@ describe("banco: dashboard (0008)", { timeout: TEMPO_TESTE }, () => {
     t.igual(
       p.enviadas,
       5,
-      "enviadas: enviada, entregue e lida da Nina, a da tela que saiu e a do celular",
+      "enviadas: enviada, entregue e lida da Luma, a da tela que saiu e a do celular",
     );
     t.igual(p.enviadasPorOrigem, { nina: 3, humano_tela: 1, humano_celular: 1 }, "por origem");
     t.igual(p.conversas, 3, "a conversa só com mensagem que não saiu não conta");
@@ -385,7 +385,7 @@ describe("banco: dashboard (0008)", { timeout: TEMPO_TESTE }, () => {
     const E = await etapas(t);
     const de = SP("2026-10-10T00:00:00");
     const ate = SP("2026-10-12T00:00:00");
-    // A: lead 10:00:00, Nina 10:00:30 (30 s); B: lead 11:00 e 11:00:30, Nina 11:02:00 (90 s, da última)
+    // A: lead 10:00:00, Luma 10:00:30 (30 s); B: lead 11:00 e 11:00:30, Luma 11:02:00 (90 s, da última)
     const A = await lead(t, E, cx, { t0: SP("2026-10-10T10:00:00") });
     const rA = await rodada(t, A.conversa, { fim: SP("2026-10-10T10:00:31") });
     await msg(t, cx, A.conversa, { em: SP("2026-10-10T10:00:00"), rodada: rA });
@@ -396,7 +396,7 @@ describe("banco: dashboard (0008)", { timeout: TEMPO_TESTE }, () => {
     await msg(t, cx, B.conversa, { em: SP("2026-10-10T11:00:00"), rodada: rB });
     await msg(t, cx, B.conversa, { em: SP("2026-10-10T11:00:30"), rodada: rB });
     await msg(t, cx, B.conversa, { lado: "nina", em: SP("2026-10-10T11:02:00"), rodada: rB });
-    // C: dia 11, Nina em 10 s; depois a equipe escreve (a conversa deixa de ser autônoma)
+    // C: dia 11, Luma em 10 s; depois a equipe escreve (a conversa deixa de ser autônoma)
     const C = await lead(t, E, cx, { t0: SP("2026-10-11T09:00:00") });
     const rC = await rodada(t, C.conversa, { fim: SP("2026-10-11T09:00:10") });
     await msg(t, cx, C.conversa, { em: SP("2026-10-11T09:00:00"), rodada: rC });
@@ -526,7 +526,7 @@ describe("banco: dashboard (0008)", { timeout: TEMPO_TESTE }, () => {
     const estado = SP("2026-10-20T12:00:00");
     const t0 = SP("2026-10-02T10:00:00");
     const h = (n: number) => iso(ms(t0) + n * HORA);
-    // L1: Novo → Em qualificação (Nina, 2 h) → Qualificado (equipe, 5 h) → Ganho (equipe, 29 h)
+    // L1: Novo → Em qualificação (Luma, 2 h) → Qualificado (equipe, 5 h) → Ganho (equipe, 29 h)
     const L1 = await lead(t, E, cx, {
       t0,
       caminho: [
@@ -535,7 +535,7 @@ describe("banco: dashboard (0008)", { timeout: TEMPO_TESTE }, () => {
         { para: "ganho", em: h(29), ator: "membro", membro: mAdmin },
       ],
     });
-    // L2: Novo → Em qualificação (Nina, 4 h) → Perdido (10 h)
+    // L2: Novo → Em qualificação (Luma, 4 h) → Perdido (10 h)
     const L2 = await lead(t, E, cx, {
       t0,
       caminho: [
@@ -547,7 +547,7 @@ describe("banco: dashboard (0008)", { timeout: TEMPO_TESTE }, () => {
     const L3 = await lead(t, E, cx, { t0 });
     // L4: em Novo, escreveu no dia 18 (fora da janela, mas antes do instante)
     const L4 = await lead(t, E, cx, { t0 });
-    // L5: Novo → Qualificado direto (Nina, 6 h), escreveu no dia 19
+    // L5: Novo → Qualificado direto (Luma, 6 h), escreveu no dia 19
     const L5 = await lead(t, E, cx, {
       t0,
       caminho: [{ para: "qualificado", em: h(6), ator: "nina" }],
@@ -611,7 +611,7 @@ describe("banco: dashboard (0008)", { timeout: TEMPO_TESTE }, () => {
     t.igual(
       x["Em qualificação"].movimentos,
       { nina: 1, equipe: 1 },
-      "L5 pela Nina, L1 pela equipe",
+      "L5 pela Luma, L1 pela equipe",
     );
     t.igual(x["Qualificado"].movimentos, { nina: 0, equipe: 1 }, "Qualificado");
     for (const e of f.etapas.filter((e: Linha) => e.tipo === "aberta")) {
@@ -740,7 +740,7 @@ describe("banco: dashboard (0008)", { timeout: TEMPO_TESTE }, () => {
 
     const c = await chamar(t, uAdmin, CUSTO, [de, ate]);
     t.igual(c.total, 0.95, "total: resposta + transcrição + onboarding");
-    // a 0014 acrescentou a fala (a voz da Nina) ao porTipo, zerada quando não há chamada de fala
+    // a 0014 acrescentou a fala (a voz da Luma) ao porTipo, zerada quando não há chamada de fala
     t.igual(c.porTipo, { fala: 0, resposta: 0.42, onboarding: 0.5, transcricao: 0.03 }, "por tipo");
     t.igual(c.semPreco, 1, "sem preço");
     t.igual(
@@ -752,8 +752,8 @@ describe("banco: dashboard (0008)", { timeout: TEMPO_TESTE }, () => {
       ],
       "por modelo, do maior para o menor",
     );
-    t.igual(c.conversasComNina, 2, "conversas em que a Nina respondeu");
-    t.igual(c.porConversaUsd, 0.21, "resposta ÷ conversas com a Nina");
+    t.igual(c.conversasComNina, 2, "conversas em que a Luma respondeu");
+    t.igual(c.porConversaUsd, 0.21, "resposta ÷ conversas com a Luma");
     t.igual(c.foraDaCoorteUsd, 0.12, "fora da coorte (0,05) + tempo em Perdido (0,07)");
 
     const f = await chamar(t, uAdmin, FUNIL, [de, ate, null]);
@@ -997,7 +997,7 @@ describe("banco: dashboard (0008)", { timeout: TEMPO_TESTE }, () => {
       caminho: [{ para: "qualificado", em: ha(60 * 24 * 3), ator: "nina" }],
     });
     await msg(t, cx, D.conversa, { em: ha(2) });
-    await msg(t, cx, G.conversa, { em: ha(1) }); // a Nina não está ativa no Ganho
+    await msg(t, cx, G.conversa, { em: ha(1) }); // a Luma não está ativa no Ganho
     await rodada(t, Ee.conversa, { status: "rodando", inicio: ha(0.5) });
     await t.sql(
       `update public.conversas set modo = 'humano', responsavel_id = null, aguardando_humano_desde = $2, motivo_humano = 'sem_credito', nao_lidas = 3 where id = $1`,
@@ -1043,7 +1043,7 @@ describe("banco: dashboard (0008)", { timeout: TEMPO_TESTE }, () => {
     t.igual(Date.parse(a.aguardando.maisAntigaDesde), Date.parse(ha(30)), "a espera mais antiga");
     t.igual(a.aguardando.itens[0].conversaId, A.conversa, "conversaId");
     t.igual(a.naoLidas, { conversas: 2, mensagens: 4 }, "não lidas");
-    t.igual(a.comQuem.nina, 5, "com a Nina: Davi, Eva, Fábio, Gil e Ivo");
+    t.igual(a.comQuem.nina, 5, "com a Luma: Davi, Eva, Fábio, Gil e Ivo");
     t.igual(a.comQuem.membros, [{ membroId: mAtend, nome: "Marina", n: 1 }], "com a equipe");
     t.igual(a.comQuem.celular, 1, "celular");
     t.igual(
@@ -1078,7 +1078,7 @@ describe("banco: dashboard (0008)", { timeout: TEMPO_TESTE }, () => {
       [["Hugo", H.conversa]],
       "o lead e a conversa",
     );
-    t.igual(Date.parse(a.ultimaDaNinaEm), Date.parse(ha(60 * 29)), "última resposta da Nina");
+    t.igual(Date.parse(a.ultimaDaNinaEm), Date.parse(ha(60 * 29)), "última resposta da Luma");
     t.igual(Date.parse(a.ultimaRecebidaEm), Date.parse(ha(1)), "última recebida");
   });
 
