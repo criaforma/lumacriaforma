@@ -194,7 +194,7 @@ describe("AvatarLead", () => {
     const { container } = render(<AvatarLead nome="Ana" selo={selo} />);
     expect(container.firstElementChild).toHaveAttribute("data-com-selo");
     expect(screen.getByTestId("avatar-selo")).toHaveAttribute("data-selo", selo);
-    expect(screen.getByTestId("avatar-selo").querySelector("svg")).not.toBeNull();
+    expect(screen.getByTestId("avatar-selo").querySelector("svg, img")).not.toBeNull();
   });
 
   it("fora do modo decorativo, é uma imagem com o nome e o selo", () => {

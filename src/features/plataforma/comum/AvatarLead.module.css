@@ -129,15 +129,6 @@
   height: 100%;
 }
 
-/* As cores do símbolo da Luma vêm daqui, como na MarcaNina do Layout. */
-.alSeloNina circle {
-  fill: var(--sb-navy);
-}
-
-.alSeloNina path {
-  fill: var(--sb-azul);
-}
-
 /* Contato sem nome (só o telefone): o ícone de pessoa no lugar das iniciais, do tamanho da letra. */
 .alIconeSemNome {
   display: block;

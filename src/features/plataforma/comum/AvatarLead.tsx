@@ -5,6 +5,8 @@ import { cx, type Classes } from "@/components/subido/cx";
 
 import estilos from "./AvatarLead.module.css";
 
+import { MarcaCriaForma } from "@/components/cria-forma/MarcaCriaForma";
+
 const s = estilos as Classes<"alAvatar" | "alIniciais" | "alIconeSemNome" | "alSelo" | "alSeloNina">;
 
 /** As 4 tintas de categoria do Subido: a mesma cor do lead na lista, no cabeçalho, nas mensagens e na ficha. */
@@ -56,14 +58,9 @@ type Props = {
   style?: CSSProperties | undefined;
 };
 
-/** O símbolo da Luma, estático (a arte-mestre do F), para o selo. */
-function MarcaNina() {
-  return (
-    <svg className={s.alSeloNina} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <circle cx="24" cy="24" r="24" />
-      <path d="M24 13a11 11 0 1 1 0 22H13V24a11 11 0 0 1 11-11z" />
-    </svg>
-  );
+/** A marca da Cria Forma no selo do avatar: o ícone oficial, do quadro de identidade. */
+function MarcaSelo() {
+  return <MarcaCriaForma className={s.alSeloNina} decorativo />;
 }
 
 /**
@@ -123,7 +120,7 @@ export function AvatarLead({
       {selo ? (
         <span className={s.alSelo} data-selo={selo} data-testid="avatar-selo">
           {selo === "nina" ? (
-            <MarcaNina />
+            <MarcaSelo />
           ) : selo === "membro" ? (
             iniciaisMembro ? (
               iniciaisMembro.slice(0, 2).toUpperCase()

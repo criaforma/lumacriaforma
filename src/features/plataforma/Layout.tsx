@@ -6,6 +6,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type CSS
 import { Aviso, Botao, BotaoIcone, BotaoLink, Esqueleto } from "@/components/subido";
 import { cx, type Classes } from "@/components/subido/cx";
 import { iniciais as iniciaisDoNome } from "@/components/subido/iniciais";
+import { MarcaCriaForma } from "@/components/cria-forma/MarcaCriaForma";
 import { NinaSimbolo } from "@/components/nina/NinaSimbolo";
 import {
   DURACAO_VOO_LONGO_MS,
@@ -132,16 +133,6 @@ function Icone({ d, className }: { d: string; className?: string }) {
   return (
     <svg className={cx(s.ic, className)} viewBox="0 0 24 24" aria-hidden="true">
       <path d={d} />
-    </svg>
-  );
-}
-
-/** A marca: o símbolo da Luma em SVG (a arte-mestre do F, `.nina-svg`). */
-function MarcaNina({ tamanho = 28 }: { tamanho?: number }) {
-  return (
-    <svg className={s.marca} width={tamanho} height={tamanho} viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="24" />
-      <path d="M24 13a11 11 0 1 1 0 22H13V24a11 11 0 0 1 11-11z" />
     </svg>
   );
 }
@@ -1103,7 +1094,7 @@ function Casca({ identidade }: { identidade: IdentidadeCasca }) {
       <section className={cx(s.plat, st.platRev === "0" && s.rev0, st.platRev === "abre" && s.revAbre)} aria-label="Plataforma da Luma">
         <aside className={s.lado} aria-label="Menu" aria-hidden={fundoOculto} inert={fundoOculto}>
           <div className={s.ladoTopo}>
-            <MarcaNina />
+            <MarcaCriaForma className={s.marca} />
             <span className={s.ladoNome}>Luma</span>
           </div>
           {/* data-dock: o marcador estável do menu (no celular, o dock), para quem precisa escondê-lo
@@ -1203,7 +1194,7 @@ function Casca({ identidade }: { identidade: IdentidadeCasca }) {
             </div>
           </div>
           <div className={s.platTopoM}>
-            <MarcaNina />
+            <MarcaCriaForma className={s.marca} />
             <span className={s.ladoNome}>Luma</span>
             {empresa ? <span className={s.trilhaEmp}>{empresa}</span> : null}
             <div className={s.topoMAcoes}>

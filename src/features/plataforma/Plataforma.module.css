@@ -104,14 +104,6 @@
   flex: none;
 }
 
-.marca circle {
-  fill: var(--sb-navy);
-}
-
-.marca path {
-  fill: var(--sb-azul);
-}
-
 .ladoNome {
   font-size: 1.0625rem;
   font-weight: 600;
