@@ -766,24 +766,30 @@
   cursor: pointer;
 }
 
-.gatilho > [data-estado] {
+/* O ícone dentro do botão (a marca da Cria Forma, um <img>): sem classe nova, para o CSS
+   falar com o elemento direto. A sombra é a de tudo que flutua; o hover só cresce. */
+.gatilho > img {
+  display: block;
+  border-radius: 50%;
   box-shadow: var(--sb-sombra-flutuante);
+  transition: transform 0.18s var(--via-ease-out);
 }
 
-.gatilho:hover > [data-estado] {
-  background: var(--sb-navy-2);
+.gatilho:hover > img {
+  transform: scale(1.06);
 }
 
-/* Ao apertar, só a cor muda: sem escala, o símbolo não sai do lugar dele (decisão 5b). */
-.gatilho:active > [data-estado] {
-  background: var(--sb-navy-2);
+/* Ao apertar, o ícone recua um pouco: a troca é de cor e de tamanho, nunca de lugar —
+   o voo da Luma mede este botão e um deslocamento aqui o faria pousar fora do lugar. */
+.gatilho:active > img {
+  transform: scale(0.98);
 }
 
 .gatilho:focus-visible {
   outline: none;
 }
 
-.gatilho:focus-visible > [data-estado] {
+.gatilho:focus-visible > img {
   box-shadow: var(--sb-anel), var(--sb-sombra-flutuante);
 }
 

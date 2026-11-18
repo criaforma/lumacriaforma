@@ -1300,7 +1300,7 @@ function Casca({ identidade }: { identidade: IdentidadeCasca }) {
             aria-label={st.novidade ? "Fale com a Luma (ela tem novidade)" : "Fale com a Luma"}
             aria-haspopup="dialog"
           >
-            <NinaSimbolo decorativo tamanho={52} estado="acordada" />
+            <MarcaCriaForma tamanho={52} />
             {st.novidade ? <span className={s.gatilhoPonto} aria-hidden="true" /> : null}
           </button>
         ) : null}
