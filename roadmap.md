@@ -15,5 +15,5 @@
 - [x] Fundação sem banco: celular autorizado, troca de papel e instruções da Luma (`src/features/demonstracao/`), com testes.
 - [x] Aplicar a estrutura do banco — autorizado por Poliana; `drizzle/migrations/0000_luma_demonstracao_whatsapp.sql` aplicada, tipos gerados e RLS/RPCs conferidos por leitura.
 - [x] Restringir GRANTs automáticos do ambiente nas quatro tabelas novas — autorização recebida; `0001_luma_demo_acessos_restritos.sql` aplicada e permissões exatas conferidas no banco por leitura.
-- [ ] Integrar demonstração pelo WhatsApp ao webhook e motor — trabalho anterior, fora da entrega da simulação na tela.
+- [ ] Integrar demonstração pelo WhatsApp ao webhook e motor — solicitado por Poliana em 25/11/2026; reaproveitar a conexão atual, empresa selecionada e celular autorizado. Aguardar escolha da IA para este canal.
 - [ ] Verificar isolamento e uma conversa real de teste pelo WhatsApp — depende da implementação e do teste por Poliana.
