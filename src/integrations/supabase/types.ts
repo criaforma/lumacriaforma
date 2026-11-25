@@ -837,6 +837,85 @@ export type Database = {
           },
         ]
       }
+      demo_tela_sessoes: {
+        Row: {
+          contexto: Json
+          criada_em: string
+          criada_por: string
+          empresa_id: string | null
+          empresa_nome: string
+          id: string
+        }
+        Insert: {
+          contexto: Json
+          criada_em?: string
+          criada_por: string
+          empresa_id?: string | null
+          empresa_nome: string
+          id?: string
+        }
+        Update: {
+          contexto?: Json
+          criada_em?: string
+          criada_por?: string
+          empresa_id?: string | null
+          empresa_nome?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "demo_tela_sessoes_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "demo_empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      demo_tela_turnos: {
+        Row: {
+          criada_em: string
+          erro: string | null
+          id: string
+          modo: string
+          pergunta: string
+          respondida_em: string | null
+          resposta: string | null
+          sessao_id: string
+          status: string
+        }
+        Insert: {
+          criada_em?: string
+          erro?: string | null
+          id: string
+          modo: string
+          pergunta: string
+          respondida_em?: string | null
+          resposta?: string | null
+          sessao_id: string
+          status?: string
+        }
+        Update: {
+          criada_em?: string
+          erro?: string | null
+          id?: string
+          modo?: string
+          pergunta?: string
+          respondida_em?: string | null
+          resposta?: string | null
+          sessao_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "demo_tela_turnos_sessao_id_fkey"
+            columns: ["sessao_id"]
+            isOneToOne: false
+            referencedRelation: "demo_tela_sessoes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       etapas: {
         Row: {
           arquivada: boolean

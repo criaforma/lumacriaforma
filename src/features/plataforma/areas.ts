@@ -5,7 +5,7 @@
 
 import type { PapelMembro } from "./exemplo/tipos";
 
-export type AreaId = "chat" | "contatos" | "kanban" | "dashboard" | "equipe" | "contexto" | "configuracao";
+export type AreaId = "chat" | "contatos" | "kanban" | "dashboard" | "equipe" | "contexto" | "demonstracoes" | "configuracao";
 
 export type GrupoArea = "atendimento" | "nina";
 
@@ -23,6 +23,7 @@ export interface Area {
     | "/app/dashboard"
     | "/app/equipe"
     | "/app/contexto"
+    | "/app/demonstracoes"
     | "/app/configuracao";
   grupo: GrupoArea;
   /** `d` do ícone (traço de 24 px, como os do F). */
@@ -128,6 +129,16 @@ export const AREAS: readonly Area[] = [
     },
   },
   {
+    id: "demonstracoes",
+    nome: "Demonstrações",
+    curto: "Demos",
+    rota: "/app/demonstracoes",
+    grupo: "nina",
+    icone: "M3 3h18v14H3zM8 21h8M12 17v4M9 7l6 3-6 3z",
+    descricao: "Empresas e atendimento simulado da Luma.",
+    vazio: { titulo: "Nenhuma empresa cadastrada", texto: "As empresas cadastradas aparecem aqui.", forma: "lista" },
+  },
+  {
     id: "configuracao",
     nome: "Configuração",
     curto: "Config.",
@@ -148,7 +159,7 @@ export const AREAS: readonly Area[] = [
  * Configuração, que some do menu, do dock, dos atalhos da Luma e do tour dele.
  */
 export function areaVisivelPara(id: AreaId, papel: PapelMembro): boolean {
-  return papel === "admin" || id !== "configuracao";
+  return papel === "admin" || (id !== "configuracao" && id !== "demonstracoes");
 }
 
 /** As áreas do menu para o papel, na ordem de sempre (a Configuração é a última: as outras não mudam de lugar). */

@@ -5,6 +5,8 @@
 - [ ] Identificar e corrigir a recusa real — depende de nova tentativa pela tela após a entrega do diagnóstico.
 
 # Demonstração da Luma pelo WhatsApp
+- [x] Simulação na tela: AI Gateway, cadastro de empresas, modos simular/explicar e histórico salvo; conferida autenticada com resposta real, recarga, desktop e celular. 74 testes passaram. Dados fictícios removidos pela tela.
+- [x] Remover permissões automáticas extras do histórico da tela — autorizado por Poliana; migration 0003 aplicada e privilégios exatos conferidos.
 - [x] Definir o canal: WhatsApp já conectado, com Poliana conversando do próprio celular.
 - [x] Definir a escolha da empresa antes da reunião, uma demonstração por vez.
 - [x] Identificar o celular autorizado — número recebido; interpretar como Brasil (+55), DDD 16, sem fixá-lo no código ou incluí-lo em migration.
@@ -13,5 +15,5 @@
 - [x] Fundação sem banco: celular autorizado, troca de papel e instruções da Luma (`src/features/demonstracao/`), com testes.
 - [x] Aplicar a estrutura do banco — autorizado por Poliana; `drizzle/migrations/0000_luma_demonstracao_whatsapp.sql` aplicada, tipos gerados e RLS/RPCs conferidos por leitura.
 - [x] Restringir GRANTs automáticos do ambiente nas quatro tabelas novas — autorização recebida; `0001_luma_demo_acessos_restritos.sql` aplicada e permissões exatas conferidas no banco por leitura.
-- [ ] Implementar a demonstração separada do atendimento real, com explicação da solução e simulação de atendimento, sem misturar informações entre empresas — webhook, motor e tela **Demonstrações**; depende da estrutura aplicada.
+- [ ] Integrar demonstração pelo WhatsApp ao webhook e motor — trabalho anterior, fora da entrega da simulação na tela.
 - [ ] Verificar isolamento e uma conversa real de teste pelo WhatsApp — depende da implementação e do teste por Poliana.

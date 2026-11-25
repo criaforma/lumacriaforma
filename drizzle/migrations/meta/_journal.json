@@ -15,6 +15,20 @@
       "when": 1795632376486,
       "tag": "0001_luma_demo_acessos_restritos",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795635169100,
+      "tag": "0002_luma_demo_tela_historico",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795635361822,
+      "tag": "0003_luma_demo_tela_acessos_restritos",
+      "breakpoints": true
     }
   ]
 }

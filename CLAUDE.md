@@ -94,6 +94,7 @@ Migration nova com dado inicial, gatilho em `auth.users` ou tabela no tempo real
 
 **Deste projeto** (atualizado em 03/11/2026):
 - Segredos manuais: nenhum.
+- Demonstração na tela: usa a IA do Lovable, sem chave manual; após remix, confira os créditos e a disponibilidade do modelo no workspace. Empresas e conversas não vêm na cópia e são cadastradas pela tela Demonstrações. A simulação da tela é separada do WhatsApp.
 - Conectores: nenhum.
 - Tarefas agendadas: nenhuma a pedir.
   - **O worker da mensageria** (`POST /api/public/cron/mensageria`, que roda ~45 s por chamada) é acordado pelo banco: `acordar_motor`, com `net.http_post` e a chave própria de `public.motor`. Isso acontece quando chega mensagem pelo webhook e quando uma tela pede ou vê atraso. No fim de cada chamada, ele se acorda de novo enquanto houver pendência (`docs/spec-motor-acordado.md`).

@@ -146,7 +146,7 @@ afterEach(() => {
 });
 
 describe("casca da plataforma: topo e menu", () => {
-  it("mostra o nome da conta e a empresa da 1ª resposta, e o menu das 7 áreas nos 2 grupos do F", async () => {
+  it("mostra o nome da conta e a empresa da 1ª resposta, e o menu das áreas nos 2 grupos do F", async () => {
     window.sessionStorage.setItem(CHAVE_TOUR_VISTO, "1");
     onboardingConcluido({
       conversa: {
@@ -173,6 +173,7 @@ describe("casca da plataforma: topo e menu", () => {
     ]);
     expect(within(suaNina).getAllByRole("link").map((a) => a.getAttribute("aria-label"))).toEqual([
       "Contexto",
+      "Demonstrações",
       "Configuração",
     ]);
     // a barra de etapas do onboarding não aparece aqui
@@ -435,7 +436,7 @@ describe("casca da plataforma: topo e menu", () => {
     // e o admin vê as 7 áreas no menu (o mesmo <nav> é o dock do celular, com o data-dock)
     const menu = screen.getByRole("navigation", { name: "Áreas da plataforma" });
     expect(menu).toHaveAttribute("data-dock");
-    expect(within(menu).getAllByRole("link")).toHaveLength(7);
+    expect(within(menu).getAllByRole("link")).toHaveLength(8);
     expect(within(menu).getByRole("link", { name: "Configuração" })).toBeInTheDocument();
   });
 
@@ -487,22 +488,22 @@ describe("tour", () => {
     const regiao = await screen.findByRole("region", { name: "Tour da Luma" });
     expect(window.sessionStorage.getItem(CHAVE_TOUR_VISTO)).toBe("1");
     await passar(1300);
-    expect(within(regiao).getByText("1 de 9")).toBeInTheDocument();
-    expect(within(regiao).getByText(/nestas sete áreas/)).toBeInTheDocument();
+    expect(within(regiao).getByText("1 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText(/nestas oito áreas/)).toBeInTheDocument();
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Próximo" }));
 
-    const rotulos = ["Chat", "Contatos", "Kanban", "Dashboard", "Equipe", "Contexto", "Configuração"];
+    const rotulos = ["Chat", "Contatos", "Kanban", "Dashboard", "Equipe", "Contexto", "Demonstrações", "Configuração"];
     for (const [i, rotulo] of rotulos.entries()) {
       fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
       await passar(900);
-      expect(within(regiao).getByText(`${i + 2} de 9`)).toBeInTheDocument();
+      expect(within(regiao).getByText(`${i + 2} de 10`)).toBeInTheDocument();
       expect(within(regiao).getByText(rotulo, { selector: "p" })).toBeInTheDocument();
       expect(router.state.location.pathname).toBe(AREAS[i]!.rota);
     }
 
     fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
     await passar(900);
-    expect(within(regiao).getByText("9 de 9")).toBeInTheDocument();
+    expect(within(regiao).getByText("10 de 10")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/chat");
 
     fireEvent.click(screen.getByRole("button", { name: "Começar a usar" }));
@@ -521,7 +522,7 @@ describe("tour", () => {
     await passar(1300);
     fireEvent.click(screen.getByRole("link", { name: "Dashboard" }));
     await passar(900);
-    expect(within(regiao).getByText("5 de 9")).toBeInTheDocument();
+    expect(within(regiao).getByText("5 de 10")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/dashboard");
   });
 
@@ -745,12 +746,12 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     const router = montar("/app/chat", COM_PAPEL);
     const regiao = await screen.findByRole("region", { name: "Tour da Luma" });
     await passar(1300);
-    // o admin para na Configuração (8 de 9)
-    for (let i = 0; i < 7; i++) {
+    // o admin para na Configuração (8 de 10)
+    for (let i = 0; i < 8; i++) {
       fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
       await passar(900);
     }
-    expect(within(regiao).getByText("8 de 9")).toBeInTheDocument();
+    expect(within(regiao).getByText("9 de 10")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/configuracao");
 
     // virando atendente, a parada fica presa ao fim da lista dele (Pronto) e a rota volta ao Chat
@@ -759,12 +760,12 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     expect(within(regiao).getByText("8 de 8")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/chat");
 
-    // de volta a admin, a parada 8 é a Configuração de novo, e a rota vai junto
+    // de volta a admin, o índice atual aponta à Demonstração, e a rota vai junto
     fireEvent.click(screen.getByRole("button", { name: "virar admin" }));
     await passar(100);
-    expect(within(regiao).getByText("8 de 9")).toBeInTheDocument();
-    expect(within(regiao).getByText("Configuração", { selector: "p" })).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe("/app/configuracao");
+    expect(within(regiao).getByText("8 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("Demonstrações", { selector: "p" })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/app/demonstracoes");
   });
 
   it("a resposta antiga da Luma com 'Abrir a Configuração' perde o botão quando o papel vira atendente", async () => {
@@ -831,7 +832,7 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     // cada parada de área abre a rota dela, na ordem do menu; o fim volta ao Chat
     expect(paradas.slice(1, 7).map((p) => p.area)).toEqual(AREAS.slice(0, 6).map((a) => a.id));
     expect(paradas[7]!.vista).toBe("chat");
-    expect(paradasDoTour("admin")).toHaveLength(9);
+    expect(paradasDoTour("admin")).toHaveLength(10);
   });
 
   it("na parada da Equipe, só o admin ouve que convida a equipe", () => {
@@ -860,8 +861,8 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
       expect(molduraDe(i, atendente)).toEqual(molduraDe(i));
     }
     // o fim fica no meio da área, como no tour do admin
-    expect(posGuia(7, "ativo", false, atendente)).toEqual(posGuia(8, "ativo", false));
-    expect(molduraDe(0)).toMatchObject({ height: "406px" });
+    expect(posGuia(7, "ativo", false, atendente)).toEqual(posGuia(9, "ativo", false));
+    expect(molduraDe(0)).toMatchObject({ height: "448px" });
     expect(molduraDe(0, atendente)).toMatchObject({ height: "364px" });
   });
 

@@ -7,6 +7,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const sql = readFileSync('drizzle/migrations/0000_luma_demonstracao_whatsapp.sql', 'utf8');
 const acessos = readFileSync('drizzle/migrations/0001_luma_demo_acessos_restritos.sql', 'utf8');
+const tela = readFileSync('drizzle/migrations/0002_luma_demo_tela_historico.sql', 'utf8');
+const acessosTela = readFileSync('drizzle/migrations/0003_luma_demo_tela_acessos_restritos.sql', 'utf8');
 const ADMIN = '10000000-0000-0000-0000-000000000001';
 const ATENDENTE = '10000000-0000-0000-0000-000000000002';
 const CONEXAO = '20000000-0000-0000-0000-000000000001';
@@ -61,6 +63,8 @@ beforeEach(async () => {
   `);
   await db.exec(sql);
   await db.exec(acessos);
+  await db.exec(tela);
+  await db.exec(acessosTela);
   await db.query('insert into public.membros values ($1, true, $2), ($3, true, $4)',
     [ADMIN, 'admin', ATENDENTE, 'atendente']);
   await db.query('insert into public.conexoes values ($1, true, now())', [CONEXAO]);
@@ -76,6 +80,8 @@ describe('Demonstração: estrutura e isolamento', () => {
     ['demo_empresas', true, true, true],
     ['demo_sessoes', false, false, false],
     ['demo_mensagens', false, false, false],
+    ['demo_tela_sessoes', true, false, true],
+    ['demo_tela_turnos', true, true, true],
   ] as const)('permissões exatas de %s, sem privilégios automáticos extras', async (tabela, insere, edita, apaga) => {
     const resultado = await db.query<{
       anon: boolean; le: boolean; insere: boolean; edita: boolean; apaga: boolean;

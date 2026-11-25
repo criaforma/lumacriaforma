@@ -31,6 +31,10 @@ Fundação antecede as telas e o atendimento. Tela e atendimento podem ser const
 
 ## Estado
 
+### Simulação na tela
+
+Entregue a tela administrativa `/app/demonstracoes`: cadastro e seleção de empresas, conversas persistidas e alternância entre simular atendimento e explicar solução. Histórico independente do WhatsApp nas migrations 0002 e 0003, com permissões exatas conferidas. AI Gateway com SDK oficial e modelo aprovado `openai/gpt-6.1-sol`; contexto fixado ao iniciar a conversa, últimos 30 turnos respondidos do mesmo modo e reserva idempotente antes de inferência. Falhas não geram reenvio automático. A tela foi exercitada com empresa fictícia e resposta real, persistência após recarregar e largura de celular sem transbordamento. Integração da demonstração no WhatsApp permanece fora desta entrega.
+
 Funcionamento e estrutura aprovados por Poliana em 25/11/2026. Fundação sem banco pronta e testada em `src/features/demonstracao/` (`tipos.ts`, `regras.ts`, `instrucoes.ts`). Estrutura aplicada em `drizzle/migrations/0000_luma_demonstracao_whatsapp.sql`, com tipos regenerados e quatro policies administrativas e treze RPCs conferidos por leitura. A revogação dos GRANTs automáticos excedentes foi autorizada e aplicada em `drizzle/migrations/0001_luma_demo_acessos_restritos.sql`: visitantes sem privilégios, empresas com CRUD administrativo, ajustes sem DELETE e sessões/mensagens apenas para leitura administrativa, mantendo o acesso do motor. Permissões e RLS conferidos no banco por leitura. Testes isolados em `src/test/banco/demonstracao.test.ts` cobrem permissões exatas, sessão única, deduplicação, cancelamento e status. Depois: encaminhamento no webhook (`aplicarEventos`), etapa da demonstração no motor (`rodarCiclo`, com a pendência da demonstração na renovação do toque), tela **Demonstrações** e teste real. A demonstração ainda não está disponível.
 
 Limites conhecidos: a mensagem que chegar do provedor sem o telefone (só com identificador interno) não entra na demonstração; o custo de IA das respostas da demonstração não entra no Dashboard.

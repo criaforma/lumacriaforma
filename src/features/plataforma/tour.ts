@@ -15,7 +15,7 @@ export interface Parada {
 export const PARADAS: readonly Parada[] = [
   {
     rotulo: "O menu",
-    texto: "Este é o seu menu. Tudo o que eu faço por você fica nestas sete áreas. Vou mostrar cada uma.",
+    texto: "Este é o seu menu. Tudo o que eu faço por você fica nestas oito áreas. Vou mostrar cada uma.",
   },
   {
     area: "chat",
@@ -49,6 +49,11 @@ export const PARADAS: readonly Parada[] = [
     texto: "É o que eu sei sobre a sua empresa, do jeito que você me contou.",
   },
   {
+    area: "demonstracoes",
+    rotulo: "Demonstrações",
+    texto: "As empresas que vamos apresentar e as conversas de demonstração ficam aqui.",
+  },
+  {
     area: "configuracao",
     rotulo: "Configuração",
     texto: "O WhatsApp, o cérebro e a chave que você escolheu ficam aqui.",
@@ -63,7 +68,7 @@ export const PARADAS: readonly Parada[] = [
 
 export const ULTIMA_PARADA = PARADAS.length - 1;
 
-const POR_EXTENSO: Record<number, string> = { 6: "seis", 7: "sete" };
+const POR_EXTENSO: Record<number, string> = { 6: "seis", 7: "sete", 8: "oito" };
 
 /** A fala da Equipe para o atendente, que não convida ninguém (spec da Equipe). */
 const EQUIPE_ATENDENTE = "Quem recebe os leads que eu passar. Aqui você vê quem está atendendo agora.";
@@ -80,7 +85,7 @@ export function paradasDoTour(papel: PapelMembro): readonly Parada[] {
   const n = paradas.filter((p) => p.area).length;
   return paradas.map((p, i) =>
     i === 0
-      ? { ...p, texto: p.texto.replace("nestas sete áreas", `nestas ${POR_EXTENSO[n] ?? n} áreas`) }
+      ? { ...p, texto: p.texto.replace("nestas oito áreas", `nestas ${POR_EXTENSO[n] ?? n} áreas`) }
       : p.area === "equipe"
         ? { ...p, texto: EQUIPE_ATENDENTE }
         : p,
@@ -91,14 +96,14 @@ export function paradasDoTour(papel: PapelMembro): readonly Parada[] {
 // título de grupo 36 + 8, item 40 com vão 2, 16 entre grupos. "Atendimento" tem 5 itens
 // (116 a 284, termina em 324); "Sua Luma" começa em 324 + 16 + 44 = 384. A posição de cada item é a
 // do índice da área em AREAS (o menu do atendente só perde o último item).
-export const ITEM_TOP = [116, 158, 200, 242, 284, 384, 426] as const;
+export const ITEM_TOP = [116, 158, 200, 242, 284, 384, 426, 468] as const;
 
 const MOLDURA_MENU_TOPO = 66;
 
 /** A altura da moldura do menu inteiro: até o fim do último item que o papel vê (+ 6). */
 function alturaMolduraMenu(paradas: readonly Parada[]): number {
   const ultimo = paradas.reduce((m, p) => (p.area ? Math.max(m, AREAS.findIndex((a) => a.id === p.area)) : m), 0);
-  return ITEM_TOP[ultimo]! + 40 + 6 - MOLDURA_MENU_TOPO; // 406 com as 7 áreas
+  return (ITEM_TOP[ultimo] ?? 116) + 40 + 6 - MOLDURA_MENU_TOPO;
 }
 
 /** O topo do item do menu que a parada mostra, ou `null` (o menu inteiro ou a área aberta). */

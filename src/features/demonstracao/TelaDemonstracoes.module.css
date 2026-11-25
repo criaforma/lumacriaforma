@@ -1,0 +1,51 @@
+.pagina { padding: 28px; color: var(--sb-tinta); letter-spacing: 0; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.topo h1 { font-size: 28px; font-weight: 600; margin: 0; }
+.topo p { margin: 5px 0 0; color: var(--sb-tinta-2); font-size: 14px; }
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
+.lista { border-right: 1px solid var(--sb-linha-forte); padding-right: 20px; }
+.lista h2 { font-size: 15px; margin: 0 0 16px; }
+.itens { display: grid; gap: 8px; margin-top: 16px; }
+.empresa { width: 100%; justify-content: flex-start; border-radius: 8px; text-align: left; min-height: 58px; height: auto; }
+.empresa span { white-space: normal; overflow-wrap: anywhere; }
+.empresa small { display: block; color: var(--sb-tinta-2); font-weight: 400; font-size: 12px; margin-top: 3px; }
+.ativa { background: var(--sb-azul-claro); }
+.principal { min-width: 0; }
+.cabecalho { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.cabecalho h2 { margin: 0; font-size: 22px; overflow-wrap: anywhere; }
+.cabecalho p { margin: 4px 0 0; font-size: 13px; color: var(--sb-tinta-2); }
+.cabecalho > div:first-child,.painelTopo > div { min-width: 0; overflow-wrap: anywhere; }
+.cabecalho p { overflow-wrap: anywhere; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.formulario { display: grid; gap: 18px; }
+.campos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+.formulario footer { display: flex; gap: 12px; justify-content: flex-end; padding-bottom: 24px; }
+.detalhes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin: 0 0 28px; }
+.detalhes dt { font-size: 12px; color: var(--sb-tinta-2); margin-bottom: 6px; }
+.detalhes dd { margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.painel { border: 1px solid var(--sb-linha-forte); border-radius: 8px; background: var(--sb-branco); overflow: hidden; }
+.painelTopo { padding: 18px 20px; border-bottom: 1px solid var(--sb-linha); display: flex; align-items: center; gap: 12px; }
+.painelTopo img { width: 38px; height: 38px; }
+.painelTopo h3 { margin: 0; font-size: 16px; }
+.painelTopo small { color: var(--sb-tinta-2); font-size: 12px; }
+.modos { display: flex; gap: 6px; flex-wrap: wrap; padding: 16px 20px 0; }
+.espera { min-height: 150px; display: grid; place-content: center; gap: 10px; text-align: center; padding: 24px; color: var(--sb-tinta-2); font-size: 14px; }
+.espera svg { margin: auto; color: var(--sb-azul-texto); }
+.entrada { padding: 16px 20px; border-top: 1px solid var(--sb-linha); display: grid; gap: 12px; }
+.entrada > button { justify-self: end; }
+.vazio { padding: 36px 12px; color: var(--sb-tinta-2); text-align: center; }
+.vazio h2 { color: var(--sb-tinta); font-size: 20px; }
+.aviso { margin-bottom: 16px; color: var(--sb-erro); font-size: 14px; }
+.barraHistorico { padding: 16px 20px 0; display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
+.barraHistorico label { display: grid; gap: 6px; font-size: 12px; flex: 1; min-width: 180px; }
+.barraHistorico select { background: var(--sb-branco); border: 1px solid var(--sb-borda-campo); color: var(--sb-tinta); border-radius: 8px; padding: 10px; width: 100%; min-width: 0; font-size: 14px; }
+.mensagens { max-height: 460px; min-height: 190px; overflow-y: auto; padding: 20px; }
+.turno { display: grid; gap: 12px; margin-bottom: 24px; }
+.pergunta,.resposta { border-radius: 8px; padding: 12px 16px; max-width: 92%; overflow-wrap: anywhere; }
+.pergunta { background: var(--sb-azul-claro); justify-self: end; }
+.resposta { background: var(--sb-canvas); justify-self: start; }
+.turno small { color: var(--sb-tinta-2); font-size: 11px; }
+.turno p { white-space: pre-wrap; font-size: 14px; line-height: 1.7; margin: 6px 0 0; }
+.erroPainel { padding: 12px 20px; color: var(--sb-erro); font-size: 13px; }
+@media (max-width: 1000px) { .layout { grid-template-columns: 200px minmax(0,1fr); gap: 20px; } .pagina { padding: 20px; } .campos,.detalhes { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 650px) { .layout { grid-template-columns: minmax(0,1fr); } .lista { border-right: 0; border-bottom: 1px solid var(--sb-linha-forte); padding: 0 0 16px; } .itens { max-height: 190px; overflow: auto; } .topo,.cabecalho { flex-wrap: wrap; } .pagina { padding: 16px; } }
