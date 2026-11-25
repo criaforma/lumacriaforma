@@ -8,6 +8,13 @@
       "when": 1795631806943,
       "tag": "0000_luma_demonstracao_whatsapp",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795632376486,
+      "tag": "0001_luma_demo_acessos_restritos",
+      "breakpoints": true
     }
   ]
 }

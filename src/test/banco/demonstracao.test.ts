@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const sql = readFileSync('drizzle/migrations/0000_luma_demonstracao_whatsapp.sql', 'utf8');
+const acessos = readFileSync('drizzle/migrations/0001_luma_demo_acessos_restritos.sql', 'utf8');
 const ADMIN = '10000000-0000-0000-0000-000000000001';
 const ATENDENTE = '10000000-0000-0000-0000-000000000002';
 const CONEXAO = '20000000-0000-0000-0000-000000000001';
@@ -59,6 +60,7 @@ beforeEach(async () => {
     alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
   `);
   await db.exec(sql);
+  await db.exec(acessos);
   await db.query('insert into public.membros values ($1, true, $2), ($3, true, $4)',
     [ADMIN, 'admin', ATENDENTE, 'atendente']);
   await db.query('insert into public.conexoes values ($1, true, now())', [CONEXAO]);
@@ -69,6 +71,46 @@ beforeEach(async () => {
 afterEach(async () => { await db.close(); });
 
 describe('Demonstração: estrutura e isolamento', () => {
+  it.each([
+    ['demo_ajustes', true, true, false],
+    ['demo_empresas', true, true, true],
+    ['demo_sessoes', false, false, false],
+    ['demo_mensagens', false, false, false],
+  ] as const)('permissões exatas de %s, sem privilégios automáticos extras', async (tabela, insere, edita, apaga) => {
+    const resultado = await db.query<{
+      anon: boolean; le: boolean; insere: boolean; edita: boolean; apaga: boolean;
+      esvazia: boolean; gatilho: boolean; referencia: boolean; motor: boolean;
+    }>(`select
+      has_table_privilege('anon', $1, 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') as anon,
+      has_table_privilege('authenticated', $1, 'SELECT') as le,
+      has_table_privilege('authenticated', $1, 'INSERT') as insere,
+      has_table_privilege('authenticated', $1, 'UPDATE') as edita,
+      has_table_privilege('authenticated', $1, 'DELETE') as apaga,
+      has_table_privilege('authenticated', $1, 'TRUNCATE') as esvazia,
+      has_table_privilege('authenticated', $1, 'TRIGGER') as gatilho,
+      has_table_privilege('authenticated', $1, 'REFERENCES') as referencia,
+      (has_table_privilege('service_role', $1, 'SELECT')
+        and has_table_privilege('service_role', $1, 'INSERT')
+        and has_table_privilege('service_role', $1, 'UPDATE')
+        and has_table_privilege('service_role', $1, 'DELETE')) as motor`, [`public.${tabela}`]);
+    expect(resultado.rows[0]).toEqual({
+      anon: false, le: true, insere, edita, apaga,
+      esvazia: false, gatilho: false, referencia: false, motor: true,
+    });
+  });
+
+  it('administrador ainda cadastra e edita empresas e celular, mas não grava sessões ou mensagens diretamente', async () => {
+    await comoUsuario(ADMIN, "insert into public.demo_empresas (nome) values ('Nova empresa teste')");
+    expect((await comoUsuario(ADMIN, 'select * from public.demo_empresas')).rows).toHaveLength(2);
+    await comoUsuario(ADMIN, "update public.demo_ajustes set telefone = '5511999990001'");
+    expect((await comoUsuario(ADMIN, 'select telefone from public.demo_ajustes')).rows[0]?.['telefone'])
+      .toBe('5511999990001');
+    await expect(comoUsuario(ADMIN, 'delete from public.demo_ajustes')).rejects.toThrow(/permission denied/);
+    await expect(comoUsuario(ADMIN, 'delete from public.demo_sessoes')).rejects.toThrow(/permission denied/);
+    await expect(comoUsuario(ADMIN, "update public.demo_mensagens set texto = 'Alterada'"))
+      .rejects.toThrow(/permission denied/);
+  });
+
   it('somente administradores leem e editam as empresas', async () => {
     expect((await comoUsuario(ADMIN, 'select * from public.demo_empresas')).rows).toHaveLength(1);
     expect((await comoUsuario(ATENDENTE, 'select * from public.demo_empresas')).rows).toHaveLength(0);
@@ -76,9 +118,9 @@ describe('Demonstração: estrutura e isolamento', () => {
       .rejects.toThrow(/row-level security/);
     await db.exec('set role anon');
     try {
-      expect((await db.query('select * from public.demo_empresas')).rows).toHaveLength(0);
+      await expect(db.query('select * from public.demo_empresas')).rejects.toThrow(/permission denied/);
       await expect(db.query("insert into public.demo_empresas (nome) values ('Proibida')"))
-        .rejects.toThrow(/row-level security/);
+        .rejects.toThrow(/permission denied/);
     } finally { await db.exec('reset role'); }
   });
 
