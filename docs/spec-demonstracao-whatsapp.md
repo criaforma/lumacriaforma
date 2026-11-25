@@ -31,4 +31,6 @@ Fundação antecede as telas e o atendimento. Tela e atendimento podem ser const
 
 ## Estado
 
-Canal, escolha prévia da empresa e uso do celular de Poliana confirmados. Falta fechar o funcionamento proposto antes de escrever código, conforme o fluxo de feature deste projeto. A demonstração ainda não está disponível.
+Funcionamento aprovado por Poliana em 25/11/2026. Fundação sem banco pronta e testada em `src/features/demonstracao/` (`tipos.ts`, `regras.ts`, `instrucoes.ts`). O SQL exato da estrutura está em `.lovable/reviews/demonstracao-estrutura.md` e aguarda autorização antes de ser aplicado. Depois dele: encaminhamento no webhook (`aplicarEventos`), etapa da demonstração no motor (`rodarCiclo`, com a pendência da demonstração na renovação do toque), tela **Demonstrações** e teste real. A demonstração ainda não está disponível.
+
+Limites conhecidos: a mensagem que chegar do provedor sem o telefone (só com identificador interno) não entra na demonstração; o custo de IA das respostas da demonstração não entra no Dashboard.

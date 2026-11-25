@@ -9,7 +9,8 @@
 - [x] Definir a escolha da empresa antes da reunião, uma demonstração por vez.
 - [x] Identificar o celular autorizado — número recebido; interpretar como Brasil (+55), DDD 16, sem fixá-lo no código ou incluí-lo em migration.
 - [x] Organizar funcionamento e critérios de aceite em `docs/spec-demonstracao-whatsapp.md`.
-- [ ] Fechar o funcionamento proposto — aguarda o “ok” de Poliana para a etapa de perguntas, conforme as regras do projeto.
-- [ ] Apresentar e obter autorização para o SQL exato da estrutura necessária, antes de aplicar qualquer migration.
-- [ ] Implementar a demonstração separada do atendimento real, com explicação da solução e simulação de atendimento, sem misturar informações entre empresas — depende do fechamento das perguntas e da estrutura aprovada.
+- [x] Fechar o funcionamento proposto — “ok” de Poliana recebido.
+- [x] Fundação sem banco: celular autorizado, troca de papel e instruções da Luma (`src/features/demonstracao/`), com testes.
+- [ ] Aplicar a estrutura do banco — SQL exato apresentado em `.lovable/reviews/demonstracao-estrutura.md`; aguarda a autorização de Poliana.
+- [ ] Implementar a demonstração separada do atendimento real, com explicação da solução e simulação de atendimento, sem misturar informações entre empresas — webhook, motor e tela **Demonstrações**; depende da estrutura aplicada.
 - [ ] Verificar isolamento e uma conversa real de teste pelo WhatsApp — depende da implementação e do teste por Poliana.
