@@ -11,6 +11,7 @@
 
 - Zernio webhook failures use allowlisted provider codes and fixed Portuguese messages with HTTP status; never forward provider response bodies, to protect connection credentials.
 - Content routes define their own social metadata through the shared route metadata helper, so each area has an explicit title and description without exposing private content.
+- Demonstration database tests apply the generated migration in isolated PGlite with minimal dependency fixtures; remixes lack earlier migration files, and production data must never be changed by tests.
 
 ## Login
 

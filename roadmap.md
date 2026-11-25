@@ -11,6 +11,7 @@
 - [x] Organizar funcionamento e critérios de aceite em `docs/spec-demonstracao-whatsapp.md`.
 - [x] Fechar o funcionamento proposto — “ok” de Poliana recebido.
 - [x] Fundação sem banco: celular autorizado, troca de papel e instruções da Luma (`src/features/demonstracao/`), com testes.
-- [ ] Aplicar a estrutura do banco — SQL exato apresentado em `.lovable/reviews/demonstracao-estrutura.md`; aguarda a autorização de Poliana.
+- [x] Aplicar a estrutura do banco — autorizado por Poliana; `drizzle/migrations/0000_luma_demonstracao_whatsapp.sql` aplicada, tipos gerados e RLS/RPCs conferidos por leitura.
+- [ ] Restringir GRANTs automáticos do ambiente nas quatro tabelas novas — RLS já bloqueia visitantes e atendentes; aguarda autorização para revogar permissões excedentes.
 - [ ] Implementar a demonstração separada do atendimento real, com explicação da solução e simulação de atendimento, sem misturar informações entre empresas — webhook, motor e tela **Demonstrações**; depende da estrutura aplicada.
 - [ ] Verificar isolamento e uma conversa real de teste pelo WhatsApp — depende da implementação e do teste por Poliana.

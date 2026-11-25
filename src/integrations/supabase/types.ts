@@ -628,6 +628,215 @@ export type Database = {
           },
         ]
       }
+      demo_ajustes: {
+        Row: {
+          atualizado_em: string
+          id: boolean
+          telefone: string | null
+        }
+        Insert: {
+          atualizado_em?: string
+          id?: boolean
+          telefone?: string | null
+        }
+        Update: {
+          atualizado_em?: string
+          id?: boolean
+          telefone?: string | null
+        }
+        Relationships: []
+      }
+      demo_empresas: {
+        Row: {
+          atualizado_em: string
+          cliente_ideal: string
+          criado_em: string
+          diferenciais: string
+          empresa_oferta: string
+          horario: string
+          id: string
+          nicho: string
+          nome: string
+          objecoes: string
+          preco: string
+          problema: string
+          tom_voz: string
+        }
+        Insert: {
+          atualizado_em?: string
+          cliente_ideal?: string
+          criado_em?: string
+          diferenciais?: string
+          empresa_oferta?: string
+          horario?: string
+          id?: string
+          nicho?: string
+          nome: string
+          objecoes?: string
+          preco?: string
+          problema?: string
+          tom_voz?: string
+        }
+        Update: {
+          atualizado_em?: string
+          cliente_ideal?: string
+          criado_em?: string
+          diferenciais?: string
+          empresa_oferta?: string
+          horario?: string
+          id?: string
+          nicho?: string
+          nome?: string
+          objecoes?: string
+          preco?: string
+          problema?: string
+          tom_voz?: string
+        }
+        Relationships: []
+      }
+      demo_mensagens: {
+        Row: {
+          conexao_id: string
+          criado_em: string
+          direcao: string
+          entregue_em: string | null
+          enviada_em: string | null
+          enviar_apos: string | null
+          erro: string | null
+          falhou_em: string | null
+          id: string
+          id_externo: string | null
+          id_gateway: string | null
+          lida_em: string | null
+          momento: string
+          ordem: number
+          pego_em: string | null
+          sessao_id: string
+          status: string
+          status_em: string | null
+          tentativas: number
+          texto: string | null
+          tipo: string
+        }
+        Insert: {
+          conexao_id: string
+          criado_em?: string
+          direcao: string
+          entregue_em?: string | null
+          enviada_em?: string | null
+          enviar_apos?: string | null
+          erro?: string | null
+          falhou_em?: string | null
+          id?: string
+          id_externo?: string | null
+          id_gateway?: string | null
+          lida_em?: string | null
+          momento?: string
+          ordem?: number
+          pego_em?: string | null
+          sessao_id: string
+          status: string
+          status_em?: string | null
+          tentativas?: number
+          texto?: string | null
+          tipo?: string
+        }
+        Update: {
+          conexao_id?: string
+          criado_em?: string
+          direcao?: string
+          entregue_em?: string | null
+          enviada_em?: string | null
+          enviar_apos?: string | null
+          erro?: string | null
+          falhou_em?: string | null
+          id?: string
+          id_externo?: string | null
+          id_gateway?: string | null
+          lida_em?: string | null
+          momento?: string
+          ordem?: number
+          pego_em?: string | null
+          sessao_id?: string
+          status?: string
+          status_em?: string | null
+          tentativas?: number
+          texto?: string | null
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "demo_mensagens_sessao_id_fkey"
+            columns: ["sessao_id"]
+            isOneToOne: false
+            referencedRelation: "demo_sessoes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      demo_sessoes: {
+        Row: {
+          ativa: boolean
+          conexao_id: string
+          contexto: Json
+          destino: Json
+          empresa_id: string | null
+          empresa_nome: string
+          encerrada_em: string | null
+          id: string
+          iniciada_em: string
+          iniciada_por: string | null
+          modo: string
+          pego_em: string | null
+          telefone: string
+        }
+        Insert: {
+          ativa?: boolean
+          conexao_id: string
+          contexto: Json
+          destino?: Json
+          empresa_id?: string | null
+          empresa_nome: string
+          encerrada_em?: string | null
+          id?: string
+          iniciada_em?: string
+          iniciada_por?: string | null
+          modo?: string
+          pego_em?: string | null
+          telefone: string
+        }
+        Update: {
+          ativa?: boolean
+          conexao_id?: string
+          contexto?: Json
+          destino?: Json
+          empresa_id?: string | null
+          empresa_nome?: string
+          encerrada_em?: string | null
+          id?: string
+          iniciada_em?: string
+          iniciada_por?: string | null
+          modo?: string
+          pego_em?: string | null
+          telefone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "demo_sessoes_conexao_id_fkey"
+            columns: ["conexao_id"]
+            isOneToOne: false
+            referencedRelation: "conexoes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "demo_sessoes_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "demo_empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       etapas: {
         Row: {
           arquivada: boolean
@@ -1315,6 +1524,65 @@ export type Database = {
         Args: { p_ate: string; p_de: string }
         Returns: Json
       }
+      demo_atualizar_status: {
+        Args: {
+          p_conexao: string
+          p_id: string
+          p_momento: string
+          p_status: string
+        }
+        Returns: number
+      }
+      demo_concluir_envio: {
+        Args: { p_id_externo: string; p_id_gateway: string; p_msg: string }
+        Returns: undefined
+      }
+      demo_concluir_resposta: {
+        Args: {
+          p_entradas: string[]
+          p_modo: string
+          p_respostas: Json
+          p_sessao: string
+        }
+        Returns: number
+      }
+      demo_encerrar: { Args: never; Returns: boolean }
+      demo_falhar_envio: {
+        Args: { p_definitivo: boolean; p_erro: string; p_msg: string }
+        Returns: undefined
+      }
+      demo_falhar_resposta: {
+        Args: {
+          p_definitivo: boolean
+          p_entradas: string[]
+          p_erro: string
+          p_sessao: string
+        }
+        Returns: undefined
+      }
+      demo_fechar_ativa: { Args: never; Returns: number }
+      demo_iniciar: { Args: { p_empresa: string }; Returns: string }
+      demo_pegar_envio: { Args: never; Returns: Json }
+      demo_pegar_trabalho: { Args: never; Returns: Json }
+      demo_registrar_entrada: {
+        Args: {
+          p_conexao: string
+          p_ids: Json
+          p_msg: Json
+          p_telefone: string
+        }
+        Returns: string
+      }
+      demo_registrar_saida: {
+        Args: {
+          p_conexao: string
+          p_ids: Json
+          p_msg: Json
+          p_telefone: string
+        }
+        Returns: boolean
+      }
+      demo_tem_pendencia: { Args: never; Returns: boolean }
       desativar_membro: { Args: { p_membro: string }; Returns: string[] }
       desistir_midia: {
         Args: { p_erro: string; p_msg: string }

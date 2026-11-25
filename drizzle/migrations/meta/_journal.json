@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795631806943,
+      "tag": "0000_luma_demonstracao_whatsapp",
+      "breakpoints": true
+    }
+  ]
 }
