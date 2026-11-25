@@ -29,6 +29,13 @@
       "when": 1795635361822,
       "tag": "0003_luma_demo_tela_acessos_restritos",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795636559035,
+      "tag": "0004_luma_demo_reserva_sem_repeticao",
+      "breakpoints": true
     }
   ]
 }

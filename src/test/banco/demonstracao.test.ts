@@ -9,6 +9,7 @@ const sql = readFileSync('drizzle/migrations/0000_luma_demonstracao_whatsapp.sql
 const acessos = readFileSync('drizzle/migrations/0001_luma_demo_acessos_restritos.sql', 'utf8');
 const tela = readFileSync('drizzle/migrations/0002_luma_demo_tela_historico.sql', 'utf8');
 const acessosTela = readFileSync('drizzle/migrations/0003_luma_demo_tela_acessos_restritos.sql', 'utf8');
+const reserva = readFileSync('drizzle/migrations/0004_luma_demo_reserva_sem_repeticao.sql', 'utf8');
 const ADMIN = '10000000-0000-0000-0000-000000000001';
 const ATENDENTE = '10000000-0000-0000-0000-000000000002';
 const CONEXAO = '20000000-0000-0000-0000-000000000001';
@@ -65,6 +66,7 @@ beforeEach(async () => {
   await db.exec(acessos);
   await db.exec(tela);
   await db.exec(acessosTela);
+  await db.exec(reserva);
   await db.query('insert into public.membros values ($1, true, $2), ($3, true, $4)',
     [ADMIN, 'admin', ATENDENTE, 'atendente']);
   await db.query('insert into public.conexoes values ($1, true, now())', [CONEXAO]);
@@ -75,6 +77,52 @@ beforeEach(async () => {
 afterEach(async () => { await db.close(); });
 
 describe('Demonstração: estrutura e isolamento', () => {
+  it('reserva antes da inferência e não oferece a mesma pergunta duas vezes', async () => {
+    await iniciar();
+    await entrada();
+    await db.exec("update public.demo_mensagens set criado_em = now() - interval '4 seconds'");
+    const trabalho = await db.query<{ trabalho: { mensagens: { tentativas: number }[] } }>(
+      'select public.demo_pegar_trabalho() as trabalho');
+    expect(trabalho.rows[0]?.trabalho.mensagens[0]?.tentativas).toBe(1);
+    expect((await db.query('select erro, tentativas from public.demo_mensagens')).rows[0])
+      .toEqual({ erro: 'geracao_em_andamento', tentativas: 1 });
+    expect((await db.query('select public.demo_pegar_trabalho() as trabalho')).rows[0])
+      .toEqual({ trabalho: null });
+  });
+
+  it('após 90 segundos registra geração incerta sem repetir a tentativa', async () => {
+    await iniciar();
+    await entrada();
+    await db.exec("update public.demo_mensagens set criado_em = now() - interval '4 seconds'");
+    await db.query('select public.demo_pegar_trabalho()');
+    await db.exec("update public.demo_sessoes set pego_em = now() - interval '91 seconds'");
+    expect((await db.query('select public.demo_pegar_trabalho() as trabalho')).rows[0])
+      .toEqual({ trabalho: null });
+    expect((await db.query('select status, erro, tentativas from public.demo_mensagens')).rows[0])
+      .toEqual({ status: 'falhou', erro: 'geracao_incerta', tentativas: 1 });
+    expect((await db.query('select public.demo_pegar_trabalho() as trabalho')).rows[0])
+      .toEqual({ trabalho: null });
+  });
+
+  it('não expira antes de 90 segundos e permite nova pergunta depois da incerteza', async () => {
+    await iniciar();
+    await entrada();
+    await db.exec("update public.demo_mensagens set criado_em = now() - interval '4 seconds'");
+    await db.query('select public.demo_pegar_trabalho()');
+    await db.exec("update public.demo_sessoes set pego_em = now() - interval '89 seconds'");
+    await db.query('select public.demo_pegar_trabalho()');
+    expect((await db.query('select status, erro from public.demo_mensagens')).rows[0])
+      .toEqual({ status: 'pendente', erro: 'geracao_em_andamento' });
+    await db.exec("update public.demo_sessoes set pego_em = now() - interval '91 seconds'");
+    await entrada('entrada-nova');
+    await db.exec("update public.demo_mensagens set criado_em = now() - interval '4 seconds'");
+    const trabalho = await db.query<{ trabalho: { mensagens: { id_externo: string }[] } }>(
+      'select public.demo_pegar_trabalho() as trabalho');
+    expect(trabalho.rows[0]?.trabalho.mensagens.map(m => m.id_externo)).toEqual(['entrada-nova']);
+    expect((await db.query("select tentativas from public.demo_mensagens where id_externo = 'entrada-1'")).rows[0])
+      .toEqual({ tentativas: 1 });
+  });
+
   it.each([
     ['demo_ajustes', true, true, false],
     ['demo_empresas', true, true, true],
