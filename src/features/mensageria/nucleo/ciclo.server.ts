@@ -28,6 +28,7 @@
 // Se o gateway recusar o pedido que cita, sai de novo sem a citação (enviarComCitacao).
 import { responderRodada } from "@/features/mensageria/ia/responder.server";
 import { transcrever } from "@/features/mensageria/ia/transcrever.server";
+import { processarDemoWhatsApp } from "@/features/demonstracao/whatsapp.server";
 
 import { adaptadorDe } from "../gateways";
 import {
@@ -287,6 +288,15 @@ export async function rodarCiclo(opcoes: OpcoesCiclo = {}): Promise<ResumoCiclo>
   }
 
   // 2. Mídias: baixa do gateway e copia para o bucket. Áudio: tenta transcrever.
+  if (!somenteEnvios && cabe(FOLGA_RODADA_MS)) {
+    try {
+      resumo.rodadas.respondidas += await processarDemoWhatsApp(fimEm);
+    } catch (erro) {
+      anotar("rodadas", erro);
+      resumo.rodadas.falhas++;
+    }
+  }
+
   if (!somenteEnvios && opcoes.midias !== false) {
     try {
       let pegas = 0;

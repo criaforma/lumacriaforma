@@ -15,7 +15,8 @@
 - [x] Fundação sem banco: celular autorizado, troca de papel e instruções da Luma (`src/features/demonstracao/`), com testes.
 - [x] Aplicar a estrutura do banco — autorizado por Poliana; `drizzle/migrations/0000_luma_demonstracao_whatsapp.sql` aplicada, tipos gerados e RLS/RPCs conferidos por leitura.
 - [x] Restringir GRANTs automáticos do ambiente nas quatro tabelas novas — autorização recebida; `0001_luma_demo_acessos_restritos.sql` aplicada e permissões exatas conferidas no banco por leitura.
-- [ ] Integrar demonstração pelo WhatsApp ao webhook e motor — Cérebro da Luma escolhido por Poliana; manter a IA da tela sem mudança. Reaproveitar conexão atual, empresa selecionada e celular autorizado.
+- [x] Concluir confirmação do celular, escolha/ativação em Demonstrações e processamento com Cérebro; IA da tela preservada. Testes isolados e tela autenticada: celular salvo, empresa fictícia ativada, recarga e encerramento conferidos, sem envio real; empresa fictícia removida.
 - [x] Proteger a reserva de respostas do WhatsApp contra repetição automática após interrupção — autorizado por Poliana; migration 0004 aplicada e função/permissões conferidas por leitura.
 - [x] Preparar consultas administrativas de sessão/mensagens e cadastro validado do celular; 13 testes passaram, sem gravar dados reais.
-- [ ] Verificar isolamento e uma conversa real de teste pelo WhatsApp — depende da implementação e do teste por Poliana.
+- [x] Verificar isolamento, reserva sem repetição, Cérebro sem ferramentas e callbacks nas duas ordens com testes isolados.
+- [ ] Publicar com autorização e verificar uma conversa real de teste pelo WhatsApp — depende da publicação e de mensagem enviada por Poliana do celular autorizado. Demonstração deixada encerrada.

@@ -11,6 +11,7 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 import { ehOrigemDePrevia } from "./origem";
+import { demoTemPendencia } from "@/features/demonstracao/whatsapp.server";
 
 export type ResultadoToque = "tocado" | "recente" | "sem_endereco" | "falhou";
 export type ResultadoPreparo = "pronta" | "preparada" | "falhou";
@@ -169,14 +170,16 @@ function momento(v: unknown): number | null {
 /** O que o motor tem pela frente (motor_pendencias), pelo supabaseAdmin. Falha = null. */
 export async function pendenciasDoMotor(): Promise<PendenciasMotor | null> {
   try {
-    const { data, error } = await supabaseAdmin.rpc("motor_pendencias");
+    const [{ data, error }, demo] = await Promise.all([
+      supabaseAdmin.rpc("motor_pendencias"), demoTemPendencia(),
+    ]);
     if (error) {
       console.error("motor_pendencias_falhou", codigo(error));
       return null;
     }
     const linha = (Array.isArray(data) ? data[0] : data) as Record<string, unknown> | undefined;
     return {
-      proximoEm: momento(linha?.["proximo_em"]),
+      proximoEm: demo ? Date.now() : momento(linha?.["proximo_em"]),
       vencidoDesde: momento(linha?.["vencido_desde"]),
       atrasadoDesde: momento(linha?.["atrasado_desde"]),
     };

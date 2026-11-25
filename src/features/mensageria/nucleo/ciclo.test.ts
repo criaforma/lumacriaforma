@@ -67,6 +67,9 @@ vi.mock("./midia.server", async (original) => ({
   urlAssinada: m.urlAssinada,
 }));
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: {} }));
+vi.mock("@/features/demonstracao/whatsapp.server", () => ({
+  processarDemoWhatsApp: vi.fn().mockResolvedValue(0), encaminharEventoDemo: vi.fn().mockResolvedValue(false),
+}));
 // a espera entre bolhas avança o relógio falso, sem esperar de verdade
 const esperas: number[] = [];
 vi.mock("./espera", () => ({

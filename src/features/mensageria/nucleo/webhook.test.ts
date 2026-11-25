@@ -92,6 +92,7 @@ const falso = vi.hoisted(() => {
 });
 
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: falso.supabaseAdmin }));
+vi.mock("@/features/demonstracao/whatsapp.server", () => ({ encaminharEventoDemo: vi.fn().mockResolvedValue(false) }));
 
 const CONEXAO_ID = "11111111-1111-4111-8111-111111111111";
 const conexao: ConexaoServidor = {
@@ -144,6 +145,7 @@ vi.mock("../gateways", () => ({
 }));
 
 const { processarWebhook, limparPayload, codigoDoErro } = await import("./webhook.server");
+const { encaminharEventoDemo } = await import("@/features/demonstracao/whatsapp.server");
 
 const entrada: Evento = {
   tipo: "entrada",
@@ -163,6 +165,21 @@ function pedido(corpo: unknown, token = "certo", metodo = "POST") {
 
 const rpcsDe = (nome: string) => falso.estado.rpcs.filter((r) => r.nome === nome);
 
+it("entrada da demonstração fica no inbox e não cria atendimento real", async () => {
+  vi.mocked(encaminharEventoDemo).mockResolvedValue(true);
+  const r = await processarWebhook(pedido({ eventos: [entrada] }), "zapi", CONEXAO_ID);
+  expect(r.status).toBe(200);
+  expect(falso.estado.eventos).toHaveLength(1);
+  expect(rpcsDe("registrar_entrada")).toHaveLength(0);
+});
+
+it("falha no encaminhamento da demonstração nunca cai no atendimento real", async () => {
+  vi.mocked(encaminharEventoDemo).mockRejectedValue(new Error("demo_entrada_falhou"));
+  const r = await processarWebhook(pedido({ eventos: [entrada] }), "zapi", CONEXAO_ID);
+  expect(r.status).toBe(500);
+  expect(rpcsDe("registrar_entrada")).toHaveLength(0);
+});
+
 function primeira<T>(lista: T[]): T {
   const x = lista[0];
   if (x === undefined) throw new Error("lista vazia");
@@ -170,6 +187,7 @@ function primeira<T>(lista: T[]): T {
 }
 
 beforeEach(() => {
+  vi.mocked(encaminharEventoDemo).mockReset().mockResolvedValue(false);
   falso.estado.eventos = [];
   falso.estado.proximoId = 1;
   falso.estado.rpcs = [];

@@ -17,6 +17,8 @@ const falso = vi.hoisted(() => {
 });
 
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: falso.supabaseAdmin }));
+const demo = vi.hoisted(() => ({ pendente: vi.fn().mockResolvedValue(false) }));
+vi.mock("@/features/demonstracao/whatsapp.server", () => ({ demoTemPendencia: demo.pendente }));
 
 type Motor = typeof import("./motor.server");
 /** Um módulo novo por teste: o preparo lembrado (1 h por instância) não vaza entre os testes. */
@@ -24,7 +26,16 @@ let motor: Motor;
 
 const nomes = () => falso.estado.rpcs.map((r) => r.nome);
 
+it("demonstração pendente renova o motor mesmo sem trabalho no atendimento comum", async () => {
+  demo.pendente.mockResolvedValue(true);
+  falso.estado.responder = () => ({ data: [{ proximo_em: null, vencido_desde: null, atrasado_desde: null }], error: null });
+  const pendencias = await motor.pendenciasDoMotor();
+  expect(pendencias?.proximoEm).not.toBeNull();
+  expect(motor.deveRenovarToque(pendencias, false)).toBe(true);
+});
+
 beforeEach(async () => {
+  demo.pendente.mockResolvedValue(false);
   vi.resetModules();
   motor = await import("./motor.server");
   falso.estado.rpcs = [];

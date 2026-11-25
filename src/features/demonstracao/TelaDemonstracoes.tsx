@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Building2, Pencil, Plus, Save, Trash2 } from "lucide-react";
 import { AreaTexto, Botao, Campo, Pagina } from "@/components/subido";
 import { PainelSimulacao } from "./PainelSimulacao";
+import { WhatsAppDemo } from "./WhatsAppDemo";
 import { usePapel } from "@/features/plataforma/papel";
 import { CAMPOS_EMPRESA_DEMO, MAX_CAMPO_EMPRESA, MAX_NOME_EMPRESA } from "./tipos";
 import { empresaSchema, empresaVazia, type DadosEmpresa, type EmpresaDemo } from "./empresa";
@@ -65,6 +66,7 @@ function Empresas() {
         </div>
       </aside>
       <section className={s['principal']}>
+        <WhatsAppDemo empresaId={empresa?.id ?? null} nome={empresa?.nome ?? null} />
         {rascunho ? <form className={s['formulario']} onSubmit={e => { e.preventDefault(); void gravar(); }}>
           <h2>{editandoId ? "Editar empresa" : "Nova empresa"}</h2>
           <Campo id="demo-nome" rotulo="Nome da empresa" value={rascunho.nome} required maxLength={MAX_NOME_EMPRESA} onChange={e => setRascunho({ ...rascunho, nome: e.target.value })} />

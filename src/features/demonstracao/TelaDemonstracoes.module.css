@@ -47,5 +47,14 @@
 .turno small { color: var(--sb-tinta-2); font-size: 11px; }
 .turno p { white-space: pre-wrap; font-size: 14px; line-height: 1.7; margin: 6px 0 0; }
 .erroPainel { padding: 12px 20px; color: var(--sb-erro); font-size: 13px; }
+.whatsapp { border-top: 1px solid var(--sb-linha-forte); border-bottom: 1px solid var(--sb-linha-forte); padding: 20px 0; margin-bottom: 28px; min-width: 0; }
+.whatsapp h2 { display: flex; align-items: center; gap: 8px; }
+.celular { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.celular > div { flex: 1; min-width: 180px; max-width: 380px; }
+.confirmacao,.whatsappEstado p { color: var(--sb-tinta-2); font-size: 13px; overflow-wrap: anywhere; }
+.whatsappEstado strong { color: var(--sb-tinta); }
+.troca { border-left: 3px solid var(--sb-azul-texto); margin-top: 16px; padding-left: 16px; }
+.whatsapp .mensagens { padding: 20px 0 0; }
+.whatsapp .acoes > button { height: auto; min-height: 40px; white-space: normal; overflow-wrap: anywhere; text-align: left; max-width: 100%; }
 @media (max-width: 1000px) { .layout { grid-template-columns: 200px minmax(0,1fr); gap: 20px; } .pagina { padding: 20px; } .campos,.detalhes { grid-template-columns: minmax(0,1fr); } }
 @media (max-width: 650px) { .layout { grid-template-columns: minmax(0,1fr); } .lista { border-right: 0; border-bottom: 1px solid var(--sb-linha-forte); padding: 0 0 16px; } .itens { max-height: 190px; overflow: auto; } .topo,.cabecalho { flex-wrap: wrap; } .pagina { padding: 16px; } }

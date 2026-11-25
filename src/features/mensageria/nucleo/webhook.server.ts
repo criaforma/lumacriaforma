@@ -8,6 +8,7 @@
 // toque no motor com a origem do pedido (o endereço publicado), com teto de 1,5 s e sem mudar a
 // resposta. A reentrega duplicada não toca.
 import { adaptadorDe } from "../gateways";
+import { encaminharEventoDemo } from "@/features/demonstracao/whatsapp.server";
 import {
   atualizarStatus,
   atualizarStatusConexao,
@@ -87,6 +88,7 @@ export async function aplicarEventos(
 ): Promise<{ pendente: boolean }> {
   let pendente = false;
   for (const ev of eventos) {
+    if (await encaminharEventoDemo(ev, conexao, "ids" in ev ? idsNormalizados(ev.ids) : [])) continue;
     switch (ev.tipo) {
       case "entrada":
         await registrarEntrada(

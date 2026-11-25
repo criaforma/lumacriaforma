@@ -13,7 +13,7 @@
 - Content routes define their own social metadata through the shared route metadata helper, so each area has an explicit title and description without exposing private content.
 - Demonstration database tests apply the generated migration in isolated PGlite with minimal dependency fixtures; remixes lack earlier migration files, and production data must never be changed by tests.
 - Screen demonstrations use authenticated admin-only functions, immutable company snapshots and separate persisted sessions from WhatsApp; reserve each turn before AI inference and never automatically replay unknown outcomes, to prevent real customer effects and duplicate generation.
-- WhatsApp demonstration administration reuses the existing demo tables and authenticated admin checks; activate message processing only after the durable no-replay reservation is applied, to keep interrupted inference from repeating.
+- WhatsApp demonstrations intercept verified inbox events before ordinary contacts, reuse admin-only demo RPCs and the configured response model without tools or SDK retries, and renew the motor for pending demo reservations; this isolates customers and prevents ambiguous generation or send replay.
 
 ## Login
 
